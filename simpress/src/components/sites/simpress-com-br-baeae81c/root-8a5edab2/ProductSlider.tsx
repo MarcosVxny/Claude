@@ -51,14 +51,14 @@ export function ProductSlider() {
       <button
         aria-label="Anterior"
         onClick={prev}
-        className="sp-arrow absolute left-[calc(51.4%+16px)] top-1/2 hidden -translate-y-1/2 xl:flex"
+        className="sp-arrow absolute left-[calc(clamp(15px,4.1vw,78px)+(100%-2*clamp(15px,4.1vw,78px))*0.514+16px)] top-1/2 hidden -translate-y-1/2 xl:flex"
       >
         <ChevronIcon dir="left" />
       </button>
       <button
         aria-label="Próximo"
         onClick={next}
-        className="sp-arrow absolute right-[46px] top-1/2 hidden -translate-y-1/2 xl:flex"
+        className="sp-arrow absolute right-[calc(clamp(15px,4.1vw,78px)+16px)] top-1/2 hidden -translate-y-1/2 xl:flex"
       >
         <ChevronIcon dir="right" />
       </button>
