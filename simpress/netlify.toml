@@ -1,0 +1,10 @@
+# Netlify configuration for the Basel Area clone (static export).
+# Used when the site is connected to Netlify via Git.
+# For drag-and-drop, just drop the generated `out/` folder onto Netlify Drop.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
