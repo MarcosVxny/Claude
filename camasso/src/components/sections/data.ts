@@ -48,8 +48,10 @@ export const HERO = {
   title: "Nossas soluções em identificação",
   text: "Desenvolvemos soluções completas de identificação para tornar seus processos mais organizados, seguros e eficientes.",
   image: "/img/hero-atendimento.jpg",
+  bg: "/img/sede.jpg",
 };
 
+/** (não usado na home) */
 export const TRUST = [
   { big: `Desde ${COMPANY.since}`, small: "no mercado de identificação e impressão" },
   { big: "+10 mil", small: "produtos por mês" },
@@ -58,6 +60,40 @@ export const TRUST = [
 ];
 
 const P = "/img/produtos";
+
+/** Cards de soluções da home (5, como no Simpress: SimPrinter, SimMobile, SimPc...). */
+export const SOLUTIONS = [
+  {
+    name: "Pulseiras",
+    tag: "Identificação hospitalar",
+    text: "Pulseiras Premium, Soft, Classificação de Risco, Neonatal e Cartucho. Resistentes a água e álcool, com fabricação própria.",
+    href: "/pulseiras/",
+  },
+  {
+    name: "Etiquetas",
+    tag: "Etiquetas e unitarização",
+    text: "Etiquetas térmicas autoadesivas em Couché, BOPP e Poliéster, e embalagens de unitarização compatíveis com SisnacMed e Mea Modul.",
+    href: "/etiquetas/",
+  },
+  {
+    name: "Impressoras",
+    tag: "Impressoras e ribbons",
+    text: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com ribbons Cera, Misto e Resina e suporte técnico nacional.",
+    href: "/impressoras/",
+  },
+  {
+    name: "PDV e Totens",
+    tag: "Atendimento e autoatendimento",
+    text: "Terminais de ponto de venda e totens interativos com tela touch, Android e conectividade completa, em comodato.",
+    href: "/pdvs/",
+  },
+  {
+    name: "Telas Interativas",
+    tag: "Tecnologia e inovação",
+    text: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
+    href: "/telas-interativas/",
+  },
+];
 
 export const CATEGORIES = [
   {

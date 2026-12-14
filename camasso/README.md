@@ -1,6 +1,6 @@
 # Site Camasso (fase 1: home)
 
-Layout base: estrutura do site Simpress (header, herói, cards, segmentos, slider, formulário, rodapé),
+Layout: mesma estrutura do site Simpress (com estilo Hypper), paleta e dados da Camasso.
 com estilo Hypper e margens largas. Conteúdo: site atual da Camasso.
 
 ## Rodar

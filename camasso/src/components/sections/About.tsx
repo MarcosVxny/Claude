@@ -2,7 +2,7 @@ import { ABOUT } from "./data";
 
 export function About() {
   return (
-    <section id="sobre" className="cm-section bg-cm-muted">
+    <section id="sobre" className="cm-section bg-white">
       <div className="cm-container grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div className="overflow-hidden rounded-[14px]">
           <img src={ABOUT.image} alt="Equipe Camasso em operação" loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />

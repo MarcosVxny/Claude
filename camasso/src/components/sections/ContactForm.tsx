@@ -40,7 +40,7 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contato" className="cm-section bg-white">
+    <section id="contato" className="cm-section bg-cm-muted">
       <div className="cm-container grid gap-10 xl:grid-cols-2 xl:gap-20">
         <div>
           <p className="cm-eyebrow">Contato</p>
@@ -73,7 +73,7 @@ export function ContactForm() {
             </li>
           </ul>
         </div>
-        <form onSubmit={onSubmit} className="cm-card w-full max-w-[653px] p-8 xl:justify-self-end xl:p-10">
+        <form onSubmit={onSubmit} className="cm-card !bg-white w-full max-w-[653px] p-8 xl:justify-self-end xl:p-10">
           <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
             <Field label="Seu nome" name="nome" required />
             <Field label="Empresa" name="empresa" />
