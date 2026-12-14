@@ -11,12 +11,12 @@ const SOCIAL = [
   { href: "https://www.instagram.com/simpress/", icon: <InstagramIcon />, label: "Instagram" },
 ];
 
-const linkCls = "block text-[16px] leading-6 text-white/60 transition-colors hover:text-white";
+const linkCls = "block text-[15px] leading-6 text-white/70 transition-colors hover:text-white";
 
 export function Footer() {
   return (
     <footer id="footer" className="bg-sp-footer text-white">
-      <div className="px-5 pb-[40px] pt-[70px] xl:px-10">
+      <div className="sp-container pb-[40px] pt-[70px] lg:pt-[100px]">
         <div className="flex flex-wrap items-center gap-x-[66px] gap-y-4">
           <img src={`${S}/simpress-outsourcing-de-impressao-e-gestao-de-documentos-logo-branco.svg`} alt="Simpress An HP Company" width={280} height={80} className="h-20 w-[280px]" />
           <div className="text-white/70">Fique por dentro das nossas novidades!</div>
@@ -32,7 +32,7 @@ export function Footer() {
               </option>
             ))}
           </select>
-          <button type="submit" className="sp-btn sp-grad px-[30px] text-white">
+          <button type="submit" className="sp-btn sp-grad px-[30px] py-[17px]">
             Cadastrar
           </button>
         </form>
@@ -42,10 +42,10 @@ export function Footer() {
             <div key={ci}>
               {col.map((g, gi) => (
                 <div key={g.title} className={gi > 0 ? "mt-10" : ""}>
-                  <h3 className="mb-[10px] text-[17px] font-semibold leading-[23.8px] text-white">{g.title}</h3>
-                  <ul className="space-y-[10px]">
+                  <h3 className="mb-[14px] text-[18px] font-medium leading-[24px] text-white">{g.title}</h3>
+                  <ul className="space-y-3">
                     {g.links.map((l) => {
-                      const cls = `${linkCls} ${"indent" in l && l.indent ? "pl-[29px]" : ""} ${"bold" in l && l.bold ? "!font-semibold !text-white !text-[17px]" : ""}`;
+                      const cls = `${linkCls} ${"indent" in l && l.indent ? "pl-[29px]" : ""} ${"bold" in l && l.bold ? "!font-medium !text-white !text-[17px]" : ""}`;
                       return (
                         <li key={l.label}>
                           {"href" in l && l.href ? (
@@ -69,14 +69,14 @@ export function Footer() {
               ))}
               {ci === 3 && (
                 <div className="mt-10">
-                  <h3 className="mb-5 text-[17px] font-semibold leading-[23.8px] text-white">Redes Sociais</h3>
+                  <h3 className="mb-5 text-[18px] font-medium leading-[24px] text-white">Redes Sociais</h3>
                   <div className="flex gap-[15px]">
                     {SOCIAL.map((s) => (
                       <a
                         key={s.label}
                         href={s.href}
                         aria-label={s.label}
-                        className="flex size-8 items-center justify-center rounded-full bg-white shadow-[-5px_-5px_15px_0_rgba(255,255,255,0.03),4px_4px_12px_0_rgba(0,0,0,0.2)]"
+                        className="flex size-9 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80"
                       >
                         {s.icon}
                       </a>
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="px-5 pb-10 pt-5 text-center text-[14px] leading-[21px] text-white/60">
+      <div className="sp-container border-t border-white/10 pb-10 pt-6 text-center text-[14px] leading-[21px] text-white/60">
         © Simpress . Todos os Direitos Reservados. By{" "}
         <a href="https://next4.com.br/" className="text-white">
           Next4

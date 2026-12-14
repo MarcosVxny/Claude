@@ -4,10 +4,10 @@ export function BlogAndSeals() {
   const seals = [...SEALS, ...SEALS];
   return (
     <>
-      <section id="blog" className="bg-white py-[70px]">
+      <section id="blog" className="sp-section bg-white">
         <div className="px-5 text-center">
-          <h2 className="text-[20px] font-semibold leading-7 text-sp-navy">Blog</h2>
-          <div className="mb-5 text-[44px] font-semibold leading-[52.8px] text-sp-navy">Artigos recentes</div>
+          <h2 className="sp-eyebrow">Blog</h2>
+          <div className="sp-h2 mb-8">Artigos recentes</div>
           <div className="sp-card mx-auto flex size-[110px] items-center justify-center !p-10">
             <span
               className="block size-6 rounded-full border-2 border-sp-muted border-t-sp-text"
@@ -16,7 +16,7 @@ export function BlogAndSeals() {
           </div>
         </div>
       </section>
-      <section className="overflow-hidden bg-white py-5">
+      <section className="overflow-hidden bg-white pb-[70px] lg:pb-[100px]">
         <div className="flex w-max" style={{ animation: "sp-marquee 45s linear infinite" }}>
           {seals.map((s, i) => (
             <div key={i} className="flex w-[310px] shrink-0 justify-center">

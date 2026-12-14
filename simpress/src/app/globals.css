@@ -130,15 +130,19 @@
 }
 
 /* ============================================================
-   Simpress — brand foundation (site: simpress-com-br-baeae81c)
+   Simpress — estilo visual baseado no Hypper Brands
+   (somente aparência: tokens, tipografia, espaçamentos, cards, botões)
    ============================================================ */
 @theme {
-  --font-sans: var(--font-titillium), "Titillium Web", Arial, sans-serif;
-  --color-sp-navy: #002e6e;
-  --color-sp-indigo: #18118d;
-  --color-sp-text: #555371;
-  --color-sp-muted: #eeeeee;
-  --color-sp-footer: #002d6f;
+  --font-sans: var(--font-neue-haas), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-abc-whyte), "Helvetica Neue", Arial, sans-serif;
+  --color-sp-dark: #0a2c4a;
+  --color-sp-navy: #0a2c4a;
+  --color-sp-indigo: #0a2c4a;
+  --color-sp-text: rgb(10 44 74 / 0.7);
+  --color-sp-muted: #f8f9fa;
+  --color-sp-footer: #061e33;
+  --color-sp-green: #7dd758;
 }
 
 @layer base {
@@ -146,77 +150,201 @@
     scroll-behavior: smooth;
   }
   body {
-    font-family: var(--font-titillium), "Titillium Web", Arial, sans-serif;
+    font-family: var(--font-neue-haas), "Helvetica Neue", Arial, sans-serif;
     font-size: 16px;
-    line-height: 24px;
-    color: #555371;
+    line-height: 1.4;
+    color: #0a2c4a;
     background: #fff;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
 @layer components {
-  .sp-grad {
-    background-color: #8400db;
-    background-image: linear-gradient(51deg, #7141f1 50%, #4d6bd8 75%, #3183e2 100%);
+  /* container 1440px, gutter 15px / 30px */
+  .sp-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 15px;
   }
-  .sp-card {
-    background: #fff;
-    border-radius: 45px 0 45px 45px;
-    box-shadow: 1px 5px 5px 5px rgba(161, 161, 161, 0.22);
-    padding: 40px;
+  @media (min-width: 640px) {
+    .sp-container {
+      padding-inline: 30px;
+    }
+  }
+  /* seções: 70px mobile / 100px desktop */
+  .sp-section {
+    padding-block: 70px;
+  }
+  @media (min-width: 1024px) {
+    .sp-section {
+      padding-block: 100px;
+    }
+  }
+
+  /* títulos em ABC Whyte Inktrap, peso 400, tracking negativo */
+  .sp-h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -2.4px;
+    line-height: 0.98;
+    font-size: clamp(42px, 30px + 3.2vw, 76px);
+  }
+  .sp-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -1.28px;
+    line-height: 1.05;
+    font-size: clamp(32px, 22.69px + 1.92vw, 55px);
+    color: #0a2c4a;
+  }
+  .sp-h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+    font-size: clamp(26px, 20px + 1vw, 34px);
+    color: #0a2c4a;
+  }
+  .sp-lead {
+    font-size: 16px;
+    line-height: 22.4px;
+    color: rgb(10 44 74 / 0.7);
+  }
+  .sp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(10 44 74 / 0.6);
+  }
+  .sp-eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #7dd758;
+  }
+  .sp-eyebrow--light {
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  /* botão primário: verde, texto navy, pílula */
+  .sp-grad {
+    background: #7dd758;
+    color: #061e33;
   }
   .sp-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 48px;
-    border: 2px solid transparent;
-    border-radius: 500px;
-    font-weight: 600;
-    line-height: 44px;
+    min-height: 50px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
     text-align: center;
     cursor: pointer;
-    transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out,
-      filter 0.2s ease-in-out;
+    transition: filter 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
   .sp-btn:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.1);
   }
+
+  /* card: raio 12-14px, borda fina, sombra suave */
+  .sp-card {
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 0.08);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(6, 30, 51, 0.05);
+    padding: 32px;
+    transition: box-shadow 0.3s ease;
+  }
+  a.sp-card:hover,
+  .sp-card:hover {
+    box-shadow: 0 18px 44px rgba(6, 30, 51, 0.12);
+  }
+
+  /* link com sublinhado verde */
+  .sp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0a2c4a;
+    border-bottom: 2px solid #7dd758;
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .sp-link:hover {
+    opacity: 0.8;
+  }
+
+  /* setas de carrossel */
+  .sp-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #fff;
+    color: #0a2c4a;
+    border: 1px solid rgb(0 0 0 / 0.08);
+    box-shadow: 0 4px 14px rgba(6, 30, 51, 0.16);
+    transition: transform 0.2s;
+  }
+  .sp-arrow:hover {
+    transform: scale(1.06);
+  }
+
   .sp-field {
     display: block;
     width: 100%;
-    height: 48px;
-    padding: 10px;
+    height: 50px;
+    padding: 10px 14px;
     margin-bottom: 15px;
-    background: #f1f5fe;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    border-radius: 20px 0 20px 20px;
-    color: #555371;
+    background: #f8f9fa;
+    border: 1px solid rgb(10 44 74 / 0.14);
+    border-radius: 12px;
+    color: #0a2c4a;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
   .sp-field:focus {
-    border-color: #18118d;
+    border-color: #7dd758;
+    box-shadow: 0 0 0 3px rgb(125 215 88 / 0.25);
   }
   .sp-label {
     display: block;
+    margin-bottom: 4px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 21px;
-    color: #18118d;
+    color: #0a2c4a;
   }
   .sp-foot-field {
     width: 100%;
-    height: 48px;
-    padding: 0 15px;
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    border-radius: 20px;
+    height: 50px;
+    padding: 0 16px;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 12px;
     color: #fff;
     outline: none;
+    transition: border-color 0.2s;
+  }
+  .sp-foot-field:focus {
+    border-color: #7dd758;
   }
   .sp-foot-field::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgb(255 255 255 / 0.5);
   }
 }
 

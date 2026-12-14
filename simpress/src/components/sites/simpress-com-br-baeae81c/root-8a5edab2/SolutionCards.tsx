@@ -2,17 +2,14 @@ import { SOLUTIONS, S } from "./data";
 
 export function SolutionCards() {
   return (
-    <section id="solucoes" className="bg-sp-muted py-[70px]">
-      <div className="grid gap-10 px-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:px-10">
+    <section id="solucoes" className="sp-section bg-sp-muted">
+      <div className="sp-container grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {SOLUTIONS.map((s) => (
-          <a key={s.name} href={s.href} className="sp-card block">
+          <a key={s.name} href={s.href} className="sp-card flex flex-col !p-8">
             <img src={`${S}/${s.logo}`} alt={s.name} className="h-[35px] w-[157px] object-contain object-left" />
-            <strong className="mt-[9px] block text-[14px] font-bold leading-[19.6px] text-[#4f5163]">{s.name}</strong>
-            <p className="mt-5 text-[16px] leading-6 text-sp-text">{s.text}</p>
-            <span className="relative mt-0 inline-flex h-12 items-center pr-4 font-semibold leading-[44px] text-sp-indigo">
-              Saiba mais
-              <span className="sp-grad absolute right-0 top-[26px] size-1 rounded-full p-[2px]" />
-            </span>
+            <strong className="mt-3 block text-[14px] font-medium leading-[19.6px] text-sp-dark">{s.name}</strong>
+            <p className="mt-4 flex-1 text-[15px] leading-[22px] text-sp-text">{s.text}</p>
+            <span className="sp-link mt-6 self-start">Saiba mais</span>
           </a>
         ))}
       </div>

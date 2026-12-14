@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
-import { Titillium_Web } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const titillium = Titillium_Web({
-  variable: "--font-titillium",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "600", "700"],
+const neueHaas = localFont({
+  variable: "--font-neue-haas",
+  src: [
+    { path: "./fonts/NeueHaasGroteskText-Roman.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/NeueHaasGroteskText-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/NeueHaasGroteskText-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  display: "swap",
+});
+
+const abcWhyte = localFont({
+  variable: "--font-abc-whyte",
+  src: [
+    { path: "./fonts/ABCWhyteInktrap-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ABCWhyteInktrap-Medium.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
 });
 
@@ -20,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${titillium.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${neueHaas.variable} ${abcWhyte.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
