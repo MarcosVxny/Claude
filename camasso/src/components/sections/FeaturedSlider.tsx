@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCarousel } from "./useCarousel";
 import { FEATURED, wa } from "./data";
@@ -14,11 +13,7 @@ const INTERVAL = 8000;
 const TEXTURE = "radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.4px)";
 
 export function FeaturedSlider() {
-  const { index, go, next, prev } = useCarousel(FEATURED.length - 1, INTERVAL);
-  const [seen, setSeen] = useState<number[]>([0]);
-  useEffect(() => {
-    setSeen((s) => (s.includes(index) ? s : [...s, index]));
-  }, [index]);
+  const { index, next, prev } = useCarousel(FEATURED.length - 1, INTERVAL);
   return (
     <section className="cm-section relative bg-white">
       <div className="cm-container relative">
@@ -49,22 +44,6 @@ export function FeaturedSlider() {
                   />
                   <span aria-hidden className="absolute inset-y-0 left-0 w-[3px]" style={{ backgroundColor: ACCENTS[n] }} />
                   <div className="w-full max-w-[520px]">
-                    <div className="mb-4 flex items-center gap-3">
-                      <div className="flex flex-1 gap-1.5" role="tablist" aria-label="Escolher destaque">
-                        {FEATURED.map((f, k) => (
-                          <button
-                            key={f.title}
-                            role="tab"
-                            aria-selected={k === index}
-                            aria-label={f.title}
-                            onClick={() => go(k)}
-                            className="relative h-2 flex-1 overflow-hidden rounded-full transition-colors duration-500"
-                            style={{ backgroundColor: seen.includes(k) ? ACCENTS[k] : "rgba(255,255,255,0.18)", opacity: k === index ? 1 : 0.55 }}
-                          >
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                     <h3 className="cm-h3 !text-white">{p.title}</h3>
                     <p className="mb-4 mt-3 text-[18px] leading-[27px] text-white/90">{p.text}</p>
                     <ul className="mb-6 list-disc pl-[24px] text-[16px] leading-[27px] text-white/90 marker:text-[var(--c)]">
