@@ -36,7 +36,7 @@ export function Hero() {
   const m = HERO.messages[i];
 
   return (
-    <section className="relative isolate flex min-h-[600px] items-center justify-center overflow-hidden bg-cm-footer text-white xl:min-h-[calc(100vh-76px)]">
+    <section className="relative isolate flex min-h-[600px] items-center justify-center overflow-hidden bg-cm-footer text-white xl:min-h-screen">
       <video
         ref={videoRef}
         className="absolute inset-0 -z-20 size-full object-cover"
@@ -53,7 +53,7 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(90%_80%_at_50%_50%,rgba(6,31,30,0.62)_0%,rgba(6,31,30,0.86)_100%)]"
       />
-      <div className="cm-container w-full py-[80px] text-center">
+      <div className="cm-container w-full pb-[80px] pt-[156px] text-center">
         <div className="mx-auto flex min-h-[260px] max-w-[980px] flex-col items-center justify-center sm:min-h-[240px]" aria-live="off">
           <p key={`p${i}`} className="cm-fade mb-5 text-[17px] italic text-white/70 xl:text-[19px]">
             {m.pain}

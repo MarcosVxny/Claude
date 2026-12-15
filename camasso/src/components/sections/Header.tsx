@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { LINKS, NAV, WA_DEFAULT } from "./data";
@@ -13,12 +13,28 @@ const CONTACT_SUB = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  // No topo: fundo transparente sobre o vídeo, com texto claro. Ao rolar: vidro branco translúcido.
+  const light = !scrolled && !open;
+  const ink = light ? "text-white" : "text-cm-dark";
   return (
-    <div className="sticky top-0 z-50 shadow-[0_4px_24px_rgba(6,31,30,0.08)]">
-      <header className="bg-white/[0.96] backdrop-blur-[8px]">
+    <div className="fixed inset-x-0 top-0 z-50">
+      <header
+        className={`transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+          light
+            ? "bg-transparent"
+            : "bg-white/70 shadow-[0_4px_24px_rgba(6,31,30,0.08)] backdrop-blur-xl backdrop-saturate-150"
+        } ${open ? "!bg-white" : ""}`}
+      >
         <div className="cm-container flex h-[76px] items-center">
           <a href="/" className="flex shrink-0 items-center" aria-label="Camasso, página inicial">
-            <img src="/img/brand/logo-camasso.png" alt="Camasso" className="h-[34px] w-auto xl:h-[40px]" />
+            <img src="/img/brand/logo-camasso.png" alt="Camasso" className={`h-[34px] w-auto transition-[filter] duration-300 xl:h-[40px] ${light ? "brightness-0 invert" : ""}`} />
           </a>
           <nav className="ml-auto hidden items-center gap-8 xl:flex" aria-label="Principal">
             <ul className="flex gap-7">
@@ -27,7 +43,7 @@ export function Header() {
                   <li key={n.label} className="group relative">
                     <a
                       href={n.href}
-                      className="flex h-[76px] items-center gap-1 border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none text-cm-dark transition-colors group-hover:border-cm-green group-focus-within:border-cm-green"
+                      className={`flex h-[76px] items-center gap-1 border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none ${ink} transition-colors group-hover:border-cm-green group-focus-within:border-cm-green`}
                     >
                       {n.label}
                       <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -46,7 +62,7 @@ export function Header() {
                   <li key={n.label}>
                     <a
                       href={n.href}
-                      className="flex h-[76px] items-center border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none text-cm-dark transition-colors hover:border-cm-green"
+                      className={`flex h-[76px] items-center border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none ${ink} transition-colors hover:border-cm-green`}
                     >
                       {n.label}
                     </a>
@@ -61,7 +77,7 @@ export function Header() {
           <button
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
-            className="ml-auto text-cm-dark xl:hidden"
+            className={`ml-auto ${ink} xl:hidden`}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
