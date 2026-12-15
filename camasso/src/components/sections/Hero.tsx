@@ -36,7 +36,7 @@ export function Hero() {
   const m = HERO.messages[i];
 
   return (
-    <section className="relative isolate flex min-h-[600px] items-center justify-center overflow-hidden bg-cm-footer text-white xl:min-h-[calc(100vh-112px)]">
+    <section className="relative isolate flex min-h-[600px] items-center justify-center overflow-hidden bg-cm-footer text-white xl:min-h-[calc(100vh-76px)]">
       <video
         ref={videoRef}
         className="absolute inset-0 -z-20 size-full object-cover"
