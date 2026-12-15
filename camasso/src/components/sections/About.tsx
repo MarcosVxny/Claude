@@ -8,7 +8,6 @@ export function About() {
           <img src={ABOUT.image} alt="Equipe Camasso em operação" loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />
         </div>
         <div>
-          <p className="cm-eyebrow">{ABOUT.eyebrow}</p>
           <h2 className="cm-h2 mb-6">{ABOUT.title}</h2>
           <p className="cm-lead max-w-[560px]">{ABOUT.text}</p>
           <dl className="mt-8 flex gap-12">

@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { LINKS, NAV, WA_DEFAULT } from "./data";
+
+const CONTACT_SUB = [
+  { label: "Suporte", href: "/suporte/" },
+  { label: "Área do cliente", href: LINKS.areaCliente },
+  { label: "Trabalhe conosco", href: LINKS.trabalheConosco },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -15,23 +22,38 @@ export function Header() {
           </a>
           <nav className="ml-auto hidden items-center gap-8 xl:flex" aria-label="Principal">
             <ul className="flex gap-7">
-              {NAV.map((n) => (
-                <li key={n.label}>
-                  <a
-                    href={n.href}
-                    className="flex h-[76px] items-center border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none text-cm-dark transition-colors hover:border-cm-green"
-                  >
-                    {n.label}
-                  </a>
-                </li>
-              ))}
+              {NAV.map((n) =>
+                n.label === "Contato" ? (
+                  <li key={n.label} className="group relative">
+                    <a
+                      href={n.href}
+                      className="flex h-[76px] items-center gap-1 border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none text-cm-dark transition-colors group-hover:border-cm-green group-focus-within:border-cm-green"
+                    >
+                      {n.label}
+                      <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                    </a>
+                    <ul className="invisible absolute right-0 top-full min-w-[220px] translate-y-1 rounded-b-xl border border-black/5 bg-white py-2 opacity-0 shadow-[0_12px_32px_rgba(6,31,30,0.14)] transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                      {CONTACT_SUB.map((s) => (
+                        <li key={s.label}>
+                          <a href={s.href} className="block px-5 py-2.5 text-[15px] font-medium text-cm-dark transition-colors hover:bg-cm-muted hover:text-cm-green-dark">
+                            {s.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li key={n.label}>
+                    <a
+                      href={n.href}
+                      className="flex h-[76px] items-center border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none text-cm-dark transition-colors hover:border-cm-green"
+                    >
+                      {n.label}
+                    </a>
+                  </li>
+                ),
+              )}
             </ul>
-            <a
-              href={LINKS.areaCliente}
-              className="text-[15px] font-medium text-cm-dark underline decoration-cm-green decoration-2 underline-offset-[6px] transition-opacity hover:opacity-70"
-            >
-              Área do cliente
-            </a>
             <a href={WA_DEFAULT} className="cm-btn cm-btn-primary !min-h-[44px] !px-[22px] !py-[13px]">
               Falar no WhatsApp
             </a>
@@ -55,10 +77,12 @@ export function Header() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={LINKS.areaCliente} className="block py-3 text-[18px] font-medium text-cm-dark">
-                  Área do cliente
-                </a>
+              <li className="mt-1 border-t border-black/5 pt-2">
+                {CONTACT_SUB.map((s) => (
+                  <a key={s.label} href={s.href} className="block py-2 pl-4 text-[16px] font-medium text-cm-dark/80">
+                    {s.label}
+                  </a>
+                ))}
               </li>
             </ul>
             <a href={WA_DEFAULT} className="cm-btn cm-btn-primary mt-3 w-full">

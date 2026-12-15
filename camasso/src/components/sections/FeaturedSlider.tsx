@@ -10,7 +10,6 @@ export function FeaturedSlider() {
     <section className="cm-section relative bg-white">
       <div className="cm-container relative">
         <div className="mb-10 lg:mb-14">
-          <p className="cm-eyebrow">Destaques</p>
           <h2 className="cm-h2">Tecnologia e inovação para a sua operação</h2>
         </div>
         <div className="relative">

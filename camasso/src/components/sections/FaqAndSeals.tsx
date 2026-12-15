@@ -9,7 +9,6 @@ export function FaqAndSeals() {
       <section id="faq" className="cm-section bg-white">
         <div className="cm-container grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div>
-            <p className="cm-eyebrow">FAQ</p>
             <h2 className="cm-h2">Dúvidas comuns</h2>
             <p className="cm-lead mt-5 max-w-[420px]">Não achou o que procurava? Nosso time responde pelo WhatsApp.</p>
             <a href={wa("Olá! Tenho uma dúvida sobre os produtos da Camasso.")} className="cm-btn cm-btn-primary mt-6">

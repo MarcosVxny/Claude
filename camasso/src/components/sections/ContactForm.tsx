@@ -44,7 +44,6 @@ export function ContactForm() {
     <section id="contato" className="cm-section bg-cm-muted">
       <div className="cm-container grid gap-10 xl:grid-cols-2 xl:gap-20">
         <div>
-          <p className="cm-eyebrow">Contato</p>
           <h2 className="cm-h2 mb-6">Fale com os nossos especialistas</h2>
           <p className="cm-lead max-w-[520px]">
             Conte o que você precisa e receba um orçamento personalizado. Atendemos compra, locação e comodato de equipamentos, em todo o Brasil.

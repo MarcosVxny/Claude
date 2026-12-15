@@ -14,7 +14,6 @@ export function Segments() {
   return (
     <section id="segmentos" className="cm-section relative bg-white">
       <div className="cm-container text-center">
-        <p className="cm-eyebrow !mb-4 !normal-case !tracking-normal !text-[15px]">Soluções para a sua área de atuação</p>
         <h2 className="cm-h2 mb-10">Segmentos</h2>
       </div>
       <div className="cm-container relative">

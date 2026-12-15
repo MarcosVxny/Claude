@@ -37,7 +37,6 @@ export function Solutions() {
       <div className="cm-container">
         <div className="mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="cm-eyebrow">Soluções</p>
             <h2 className="cm-h2 max-w-[640px]">Escolha por onde começar</h2>
           </div>
           <div className="w-full max-w-[360px]" aria-live="polite">

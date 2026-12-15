@@ -54,7 +54,6 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-[radial-gradient(90%_80%_at_50%_50%,rgba(6,31,30,0.62)_0%,rgba(6,31,30,0.86)_100%)]"
       />
       <div className="cm-container w-full py-[80px] text-center">
-        <p className="cm-eyebrow cm-eyebrow--light justify-center">{HERO.eyebrow}</p>
         <div className="mx-auto flex min-h-[260px] max-w-[980px] flex-col items-center justify-center sm:min-h-[240px]" aria-live="off">
           <p key={`p${i}`} className="cm-fade mb-5 text-[17px] italic text-white/70 xl:text-[19px]">
             {m.pain}
