@@ -45,13 +45,36 @@ export const TOPBAR = [
 ];
 
 export const HERO = {
-  title: "Nossas soluções em identificação",
-  text: "Desenvolvemos soluções completas de identificação para tornar seus processos mais organizados, seguros e eficientes.",
-  image: "/img/hero-atendimento.jpg",
-  bg: "/img/sede.jpg",
+  eyebrow: "A Camasso resolve",
+  text: "Pulseiras, etiquetas, impressoras, PDVs e totens com fabricação própria, comodato e suporte técnico em todo o Brasil.",
+  cta: { label: "Conhecer soluções", href: "#solucoes" },
+  video: "/video/camasso-hero.mp4",
+  poster: "/video/camasso-hero-poster.jpg",
+  // Dor do cliente (linha pequena) e benefício (título). Textos de rascunho, baseados no site atual: revisar.
+  messages: [
+    {
+      pain: "Pulseira que solta, apaga ou borra?",
+      benefit: "Pulseiras resistentes a água e álcool, com fechamento inviolável.",
+    },
+    {
+      pain: "Custo alto para ter impressoras e manutenção?",
+      benefit: "Impressoras em comodato: sem custo de aquisição e com suporte técnico nacional.",
+    },
+    {
+      pain: "Operação parada por falta de suprimento?",
+      benefit: "Etiquetas e ribbons de fabricação própria, com reposição e entrega para todo o Brasil.",
+    },
+    {
+      pain: "Fila e demora no atendimento?",
+      benefit: "PDVs e totens de autoatendimento que agilizam o balcão e o caixa.",
+    },
+    {
+      pain: "Insegurança na identificação de pacientes e produtos?",
+      benefit: "Rastreabilidade e identificação segura, com operação certificada ISO.",
+    },
+  ],
 };
 
-/** (não usado na home) */
 export const TRUST = [
   { big: `Desde ${COMPANY.since}`, small: "no mercado de identificação e impressão" },
   { big: "+10 mil", small: "produtos por mês" },
@@ -68,30 +91,49 @@ export const SOLUTIONS = [
     tag: "Identificação hospitalar",
     text: "Pulseiras Premium, Soft, Classificação de Risco, Neonatal e Cartucho. Resistentes a água e álcool, com fabricação própria.",
     href: "/pulseiras/",
+    color: "#0fb34b",
+    image: "",
   },
   {
     name: "Etiquetas",
     tag: "Etiquetas e unitarização",
     text: "Etiquetas térmicas autoadesivas em Couché, BOPP e Poliéster, e embalagens de unitarização compatíveis com SisnacMed e Mea Modul.",
     href: "/etiquetas/",
+    color: "#7dd758",
+    image: "",
   },
   {
     name: "Impressoras",
     tag: "Impressoras e ribbons",
     text: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com ribbons Cera, Misto e Resina e suporte técnico nacional.",
     href: "/impressoras/",
+    color: "#14c8a8",
+    image: "",
   },
   {
     name: "PDV e Totens",
     tag: "Atendimento e autoatendimento",
     text: "Terminais de ponto de venda e totens interativos com tela touch, Android e conectividade completa, em comodato.",
     href: "/pdvs/",
+    color: "#34d399",
+    image: "",
   },
   {
     name: "Telas Interativas",
     tag: "Tecnologia e inovação",
     text: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
     href: "/telas-interativas/",
+    color: "#a3e635",
+    image: "",
+  },
+  {
+    // Texto provisório: a Camasso ainda não tem página de notebooks no site atual. Revisar.
+    name: "Notebooks",
+    tag: "Computadores e mobilidade",
+    text: "Notebooks para a operação da sua empresa, em compra ou locação, com a estrutura de atendimento e suporte da Camasso.",
+    href: "/notebooks/",
+    color: "#22c55e",
+    image: "",
   },
 ];
 
@@ -150,24 +192,28 @@ export const CATEGORIES = [
 export const SEGMENTS = [
   {
     icon: "hospital",
+    image: "",
     title: "Hospitais e clínicas",
     text: "Identificação segura de pacientes com pulseiras, etiquetas hospitalares e impressoras térmicas, incluindo neonatal e Protocolo de Manchester.",
     href: "/pulseiras/",
   },
   {
     icon: "factory",
+    image: "",
     title: "Indústria",
     text: "Etiquetas e ribbons para rastreabilidade, código de barras e identificação de produtos, com impressoras industriais em comodato.",
     href: "/etiquetas/",
   },
   {
     icon: "store",
+    image: "",
     title: "Comércio e varejo",
     text: "PDVs, totens de autoatendimento, etiquetas de preço e balança para agilizar o atendimento no balcão e no caixa.",
     href: "/pdvs/",
   },
   {
     icon: "calendar",
+    image: "",
     title: "Eventos",
     text: "Pulseiras de identificação e controle de acesso, com impressão rápida de nome e código de barras ou QR Code.",
     href: "/pulseiras/",

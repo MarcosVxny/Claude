@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Factory, Hospital, Store } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 import { useCarousel } from "./useCarousel";
 import { SEGMENTS } from "./data";
 
 const PER_VIEW = 3;
 const GAP = 24;
-const ICONS = { hospital: Hospital, factory: Factory, store: Store, calendar: CalendarDays };
 
 export function Segments() {
   const max = Math.max(0, SEGMENTS.length - PER_VIEW);
@@ -24,14 +24,14 @@ export function Segments() {
             style={{ transform: `translateX(calc(-1 * ${index} * (100% + ${GAP}px) / ${PER_VIEW}))` }}
           >
             {SEGMENTS.map((s) => {
-              const Icon = ICONS[s.icon];
               return (
                 <li key={s.title} className="flex w-[80vw] shrink-0 sm:w-[calc((100%-24px)/2)] xl:w-[calc((100%-48px)/3)]">
-                  <div className="cm-card flex w-full flex-col p-8">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-cm-muted text-cm-green-dark">
-                      <Icon size={28} strokeWidth={1.6} />
-                    </span>
-                    <h3 className="cm-h3 mt-5">{s.title}</h3>
+                  <div className="cm-card flex w-full flex-col overflow-hidden">
+                    <div className="aspect-[16/9] w-full">
+                      <ImagePlaceholder src={s.image} alt={s.title} label={`Imagem: ${s.title}`} />
+                    </div>
+                    <div className="flex flex-1 flex-col p-8">
+                    <h3 className="cm-h3">{s.title}</h3>
                     <p className="mt-4 text-[15px] leading-[22px] text-cm-text">{s.text}</p>
                     <div className="mt-auto pt-6">
                       <a href={s.href} className="cm-btn cm-btn-primary !gap-3 !py-[14px] pl-[24px] pr-[8px]">
@@ -40,6 +40,7 @@ export function Segments() {
                           <ArrowRight size={14} />
                         </span>
                       </a>
+                    </div>
                     </div>
                   </div>
                 </li>

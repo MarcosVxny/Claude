@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 import { CERTS, FAQ, wa } from "./data";
 
 export function FaqAndSeals() {
@@ -14,6 +15,9 @@ export function FaqAndSeals() {
             <a href={wa("Olá! Tenho uma dúvida sobre os produtos da Camasso.")} className="cm-btn cm-btn-primary mt-6">
               Tirar dúvida no WhatsApp
             </a>
+            <div className="mt-8 aspect-[4/3] max-w-[420px] overflow-hidden rounded-[14px]">
+              <ImagePlaceholder alt="Atendimento Camasso" label="Imagem: atendimento ao cliente" />
+            </div>
           </div>
           <div className="divide-y divide-black/10 rounded-[14px] border border-black/[0.08] bg-white">
             {FAQ.map((f) => (
