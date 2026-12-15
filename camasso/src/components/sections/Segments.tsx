@@ -22,7 +22,7 @@ export function Segments() {
             className="flex gap-6 text-left transition-transform duration-500 ease-out max-xl:!translate-x-0 max-xl:overflow-x-auto"
             style={{ transform: `translateX(calc(-1 * ${index} * (100% + ${GAP}px) / ${PER_VIEW}))` }}
           >
-            {SEGMENTS.map((s, n) => (
+            {SEGMENTS.map((s) => (
               <li key={s.title} className="flex w-[80vw] shrink-0 sm:w-[calc((100%-24px)/2)] xl:w-[calc((100%-48px)/3)]">
                 <a
                   href={s.href}
@@ -33,10 +33,6 @@ export function Segments() {
                       <ImagePlaceholder src={s.image} alt={s.title} label={`Imagem: ${s.title}`} />
                     </div>
                     <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#061f1e]/45 to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-full bg-[#061f1e]/80 px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-white backdrop-blur-sm">
-                      <span className="text-cm-green">{String(n + 1).padStart(2, "0")}</span>
-                      <span className="text-white/50"> / {SEGMENTS.length}</span>
-                    </span>
                   </div>
                   <div className="flex flex-1 flex-col px-7 pb-7 pt-6">
                     <span className="mb-4 h-[3px] w-8 rounded-full bg-cm-green transition-all duration-500 group-hover:w-14" />
