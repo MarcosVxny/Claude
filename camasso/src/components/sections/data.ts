@@ -85,14 +85,16 @@ export const TRUST = [
 const P = "/img/produtos";
 
 /** Cards de soluções da home (5, como no Simpress: SimPrinter, SimMobile, SimPc...). */
+// Ordem pensada para que cards vizinhos nunca tenham tons de cor parecidos
+// (verde, azul, amarelo, menta, roxo, lima, azul, pêssego, lavanda).
 export const SOLUTIONS = [
   { label: "Identificação hospitalar", name: "Pulseiras", text: "Premium, Soft, Neonatal e mais.", href: "/pulseiras/", image: "/img/solucoes/pulseiras.jpg" },
   { label: "Rastreabilidade", name: "Etiquetas", text: "Couché, BOPP e Poliéster.", href: "/etiquetas/", image: "/img/solucoes/etiquetas.jpg" },
-  { label: "Em comodato", name: "Impressoras", text: "Etiqueta, pulseira e cupom.", href: "/impressoras/", image: "/img/solucoes/impressoras.jpg" },
-  { label: "Impressão térmica", name: "Ribbons", text: "Cera, misto e resina.", href: "/ribbons/", image: "/img/solucoes/ribbons.jpg" },
-  { label: "Farmácia hospitalar", name: "Unitarização", text: "Embalagens para unitarizadoras.", href: "/unitarizacao/", image: "/img/solucoes/unitarizacao.jpg" },
   { label: "Atendimento", name: "PDVs", text: "Terminais touch com impressora.", href: "/pdvs/", image: "/img/solucoes/pdvs.jpg" },
+  { label: "Impressão térmica", name: "Ribbons", text: "Cera, misto e resina.", href: "/ribbons/", image: "/img/solucoes/ribbons.jpg" },
   { label: "Autoatendimento", name: "Totens", text: "Triagem e check-in sem fila.", href: "/totens/", image: "/img/solucoes/totens.jpg" },
+  { label: "Farmácia hospitalar", name: "Unitarização", text: "Embalagens para unitarizadoras.", href: "/unitarizacao/", image: "/img/solucoes/unitarizacao.jpg" },
+  { label: "Em comodato", name: "Impressoras", text: "Etiqueta, pulseira e cupom.", href: "/impressoras/", image: "/img/solucoes/impressoras.jpg" },
   { label: "Tecnologia e inovação", name: "Telas Interativas", text: "4K touch, de 43 a 86 polegadas.", href: "/telas-interativas/", image: "/img/solucoes/telas-interativas.jpg" },
   { label: "Compra ou locação", name: "Notebooks", text: "Para a operação da sua empresa.", href: "/notebooks/", image: "/img/solucoes/notebooks.jpg" },
 ];
