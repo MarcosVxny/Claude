@@ -9,15 +9,12 @@ export function FeaturedSlider() {
   return (
     <section className="cm-section relative bg-white">
       <div className="cm-container relative">
-        <div className="mb-10 lg:mb-14">
-          <h2 className="cm-h2">Tecnologia e inovação para a sua operação</h2>
-        </div>
         <div className="relative">
         <div className="overflow-hidden rounded-[14px]">
           <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${index * 100}%)` }}>
             {FEATURED.map((p) => (
-              <div key={p.title} className="grid w-full shrink-0 xl:min-h-[480px] xl:grid-cols-[51.4%_1fr]" style={{ backgroundColor: p.bg }}>
-                <div className="flex items-center px-6 py-12 text-white xl:px-0 xl:py-0 xl:pl-[72px] xl:pr-[96px]">
+              <div key={p.title} className="grid w-full shrink-0 xl:min-h-[400px] xl:grid-cols-[51.4%_1fr]" style={{ backgroundColor: p.bg }}>
+                <div className="flex items-center px-6 py-12 text-white xl:px-0 xl:py-12 xl:pl-[72px] xl:pr-[96px]">
                   <div className="w-full max-w-[520px]">
                     <h3 className="cm-h3 !text-white">{p.title}</h3>
                     <p className="mb-5 mt-4 text-[18px] leading-[27px] text-white/90">{p.text}</p>
@@ -42,8 +39,8 @@ export function FeaturedSlider() {
                     </div>
                   </div>
                 </div>
-                <div className="flex h-[320px] items-center justify-center bg-[#eef4f6] xl:h-auto">
-                  <img src={p.image} alt={p.title} loading="lazy" className="size-full object-contain" />
+                <div className="relative h-[280px] bg-[#eef4f6] xl:h-auto">
+                  <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 size-full object-contain p-6" />
                 </div>
               </div>
             ))}
