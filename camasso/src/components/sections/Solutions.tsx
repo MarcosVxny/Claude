@@ -1,108 +1,79 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { useRef, useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { SOLUTIONS } from "./data";
 
 export function Solutions() {
-  const [seen, setSeen] = useState<Set<number>>(new Set());
-  const refs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const total = SOLUTIONS.length;
+  const track = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
 
-  const mark = (n: number) =>
-    setSeen((s) => {
-      if (s.has(n)) return s;
-      const x = new Set(s);
-      x.add(n);
-      return x;
-    });
-
-  // Marca como "explorado" quando o card aparece bem na tela (vale também no celular, sem hover).
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) mark(Number((e.target as HTMLElement).dataset.n));
-        }),
-      { threshold: 0.7 },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
   }, []);
 
-  return (
-    <section id="solucoes" className="cm-section bg-cm-muted">
-      <div className="cm-container">
-        <div className="mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="cm-h2 max-w-[640px]">Escolha por onde começar</h2>
-          </div>
-        </div>
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-          {SOLUTIONS.map((s, n) => {
-            const isSeen = seen.has(n);
-            return (
+  const move = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  return (
+    <section id="solucoes" className="cm-section bg-cm-muted !pb-[70px]">
+      <div className="cm-container">
+        <h2 className="mb-8 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:mb-10 lg:text-[40px]">
+          <span className="text-cm-green-dark">Soluções.</span> Escolha por onde começar.
+        </h2>
+      </div>
+
+      <div className="relative">
+        <ul
+          ref={track}
+          onScroll={update}
+          className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 lg:gap-5"
+          style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}
+        >
+          {SOLUTIONS.map((s) => (
+            <li key={s.name} className="w-[78vw] shrink-0 snap-start sm:w-[340px] lg:w-[400px] 2xl:w-[calc((100%-3*20px)/4.25)]">
               <a
-                key={s.name}
                 href={s.href}
-                data-n={n}
-                ref={(el) => {
-                  refs.current[n] = el;
-                }}
-                onPointerEnter={() => mark(n)}
-                onFocus={() => mark(n)}
-                onPointerMove={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-                }}
-                style={{ ["--c" as string]: s.color }}
-                className="group relative isolate flex flex-col overflow-hidden rounded-[14px] bg-[radial-gradient(120%_90%_at_100%_0%,#0f6b45_0%,#0a2a2a_48%,#061f1e_100%)] text-white shadow-[0_12px_32px_rgba(6,31,30,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(6,31,30,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.16)]"
               >
-                {/* brilho verde que acompanha o mouse */}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  style={{
-                    background:
-                      "radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 38%, transparent), transparent 62%)",
-                  }}
+                <img
+                  src={s.image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                 />
-                <div className="flex flex-1 flex-col p-7">
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="h-[3px] w-8 rounded-full transition-all duration-500 group-hover:w-16" style={{ backgroundColor: s.color }} />
-                    <span
-                      className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em]"
-                      style={{ borderColor: s.color, color: s.color }}
-                    >
-                      {isSeen ? <Check size={12} strokeWidth={3} /> : null}
-                      {isSeen ? "Explorado" : `Fase ${String(n + 1).padStart(2, "0")}`}
-                    </span>
-                  </div>
-                  <span className="text-[26px] font-semibold leading-none tracking-[-0.03em]">{s.name}</span>
-                  <strong className="mt-3 block text-[14px] font-semibold leading-[19px]">{s.tag}</strong>
-                  <p className="mt-4 flex-1 text-[15px] leading-[23px] text-white/75">{s.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-3 text-[15px] font-semibold">
-                    Saiba mais
-                    <span
-                      className="flex size-8 items-center justify-center rounded-full text-[#061f1e] transition-transform group-hover:translate-x-1"
-                      style={{ backgroundColor: s.color }}
-                    >
-                      <ArrowRight size={14} />
-                    </span>
-                  </span>
+                <div className="relative p-6 text-cm-dark sm:p-7">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-cm-dark/70">{s.label}</p>
+                  <h3 className="mt-1 text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[28px]">{s.name}</h3>
+                  <p className="mt-2 text-[15px] leading-[21px] text-cm-dark/80">{s.text}</p>
                 </div>
-                {/* barra de "XP": enche ao passar o mouse e fica cheia depois de explorada */}
-                <span className="block h-1.5 w-full bg-white/10" aria-hidden>
-                  <span
-                    className="block h-full transition-all duration-700 ease-out group-hover:w-full motion-reduce:transition-none"
-                    style={{ backgroundColor: s.color, width: isSeen ? "100%" : "12%" }}
-                  />
+                <span className="absolute bottom-5 right-5 flex size-9 items-center justify-center rounded-full bg-cm-dark/85 text-white backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                  <ArrowRight size={16} />
+                  <span className="sr-only">Saiba mais sobre {s.name}</span>
                 </span>
               </a>
-            );
-          })}
+            </li>
+          ))}
+        </ul>
+
+        <div className="cm-container mt-6 hidden justify-end gap-3 lg:flex">
+          <button aria-label="Anterior" onClick={() => move(-1)} disabled={edge.start} className="cm-arrow !static !translate-y-0 disabled:opacity-35">
+            <ChevronLeft size={18} />
+          </button>
+          <button aria-label="Próximo" onClick={() => move(1)} disabled={edge.end} className="cm-arrow !static !translate-y-0 disabled:opacity-35">
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
     </section>

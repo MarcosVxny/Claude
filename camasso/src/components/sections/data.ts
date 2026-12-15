@@ -86,49 +86,15 @@ const P = "/img/produtos";
 
 /** Cards de soluções da home (5, como no Simpress: SimPrinter, SimMobile, SimPc...). */
 export const SOLUTIONS = [
-  {
-    name: "Pulseiras",
-    tag: "Identificação hospitalar",
-    text: "Pulseiras Premium, Soft, Classificação de Risco, Neonatal e Cartucho. Resistentes a água e álcool, com fabricação própria.",
-    href: "/pulseiras/",
-    color: "#0fb34b",
-  },
-  {
-    name: "Etiquetas",
-    tag: "Etiquetas e unitarização",
-    text: "Etiquetas térmicas autoadesivas em Couché, BOPP e Poliéster, e embalagens de unitarização compatíveis com SisnacMed e Mea Modul.",
-    href: "/etiquetas/",
-    color: "#7dd758",
-  },
-  {
-    name: "Impressoras",
-    tag: "Impressoras e ribbons",
-    text: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com ribbons Cera, Misto e Resina e suporte técnico nacional.",
-    href: "/impressoras/",
-    color: "#14c8a8",
-  },
-  {
-    name: "PDV e Totens",
-    tag: "Atendimento e autoatendimento",
-    text: "Terminais de ponto de venda e totens interativos com tela touch, Android e conectividade completa, em comodato.",
-    href: "/pdvs/",
-    color: "#34d399",
-  },
-  {
-    name: "Telas Interativas",
-    tag: "Tecnologia e inovação",
-    text: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
-    href: "/telas-interativas/",
-    color: "#a3e635",
-  },
-  {
-    // Texto provisório: a Camasso ainda não tem página de notebooks no site atual. Revisar.
-    name: "Notebooks",
-    tag: "Computadores e mobilidade",
-    text: "Notebooks para a operação da sua empresa, em compra ou locação, com a estrutura de atendimento e suporte da Camasso.",
-    href: "/notebooks/",
-    color: "#22c55e",
-  },
+  { label: "Identificação hospitalar", name: "Pulseiras", text: "Premium, Soft, Neonatal e mais.", href: "/pulseiras/", image: "/img/solucoes/pulseiras.jpg" },
+  { label: "Rastreabilidade", name: "Etiquetas", text: "Couché, BOPP e Poliéster.", href: "/etiquetas/", image: "/img/solucoes/etiquetas.jpg" },
+  { label: "Em comodato", name: "Impressoras", text: "Etiqueta, pulseira e cupom.", href: "/impressoras/", image: "/img/solucoes/impressoras.jpg" },
+  { label: "Impressão térmica", name: "Ribbons", text: "Cera, misto e resina.", href: "/ribbons/", image: "/img/solucoes/ribbons.jpg" },
+  { label: "Farmácia hospitalar", name: "Unitarização", text: "Embalagens para unitarizadoras.", href: "/unitarizacao/", image: "/img/solucoes/unitarizacao.jpg" },
+  { label: "Atendimento", name: "PDVs", text: "Terminais touch com impressora.", href: "/pdvs/", image: "/img/solucoes/pdvs.jpg" },
+  { label: "Autoatendimento", name: "Totens", text: "Triagem e check-in sem fila.", href: "/totens/", image: "/img/solucoes/totens.jpg" },
+  { label: "Tecnologia e inovação", name: "Telas Interativas", text: "4K touch, de 43 a 86 polegadas.", href: "/telas-interativas/", image: "/img/solucoes/telas-interativas.jpg" },
+  { label: "Compra ou locação", name: "Notebooks", text: "Para a operação da sua empresa.", href: "/notebooks/", image: "/img/solucoes/notebooks.jpg" },
 ];
 
 export const CATEGORIES = [
