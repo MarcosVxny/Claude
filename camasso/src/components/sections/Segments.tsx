@@ -32,14 +32,6 @@ export function Segments() {
                     <div className="flex flex-1 flex-col p-8">
                     <h3 className="cm-h3">{s.title}</h3>
                     <p className="mt-4 text-[15px] leading-[22px] text-cm-text">{s.text}</p>
-                    <ul className="mt-4 space-y-1.5 border-t border-black/5 pt-4 text-[14px] leading-[20px] text-cm-dark">
-                      {s.items.map((it) => (
-                        <li key={it} className="flex gap-2">
-                          <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-cm-green" />
-                          {it}
-                        </li>
-                      ))}
-                    </ul>
                     <div className="mt-auto pt-6">
                       <a href={s.href} className="cm-btn cm-btn-primary !gap-3 !py-[14px] pl-[24px] pr-[8px]">
                         Saiba mais
