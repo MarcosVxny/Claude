@@ -92,7 +92,6 @@ export const SOLUTIONS = [
     text: "Pulseiras Premium, Soft, Classificação de Risco, Neonatal e Cartucho. Resistentes a água e álcool, com fabricação própria.",
     href: "/pulseiras/",
     color: "#0fb34b",
-    image: "",
   },
   {
     name: "Etiquetas",
@@ -100,7 +99,6 @@ export const SOLUTIONS = [
     text: "Etiquetas térmicas autoadesivas em Couché, BOPP e Poliéster, e embalagens de unitarização compatíveis com SisnacMed e Mea Modul.",
     href: "/etiquetas/",
     color: "#7dd758",
-    image: "",
   },
   {
     name: "Impressoras",
@@ -108,7 +106,6 @@ export const SOLUTIONS = [
     text: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com ribbons Cera, Misto e Resina e suporte técnico nacional.",
     href: "/impressoras/",
     color: "#14c8a8",
-    image: "",
   },
   {
     name: "PDV e Totens",
@@ -116,7 +113,6 @@ export const SOLUTIONS = [
     text: "Terminais de ponto de venda e totens interativos com tela touch, Android e conectividade completa, em comodato.",
     href: "/pdvs/",
     color: "#34d399",
-    image: "",
   },
   {
     name: "Telas Interativas",
@@ -124,7 +120,6 @@ export const SOLUTIONS = [
     text: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
     href: "/telas-interativas/",
     color: "#a3e635",
-    image: "",
   },
   {
     // Texto provisório: a Camasso ainda não tem página de notebooks no site atual. Revisar.
@@ -133,7 +128,6 @@ export const SOLUTIONS = [
     text: "Notebooks para a operação da sua empresa, em compra ou locação, com a estrutura de atendimento e suporte da Camasso.",
     href: "/notebooks/",
     color: "#22c55e",
-    image: "",
   },
 ];
 

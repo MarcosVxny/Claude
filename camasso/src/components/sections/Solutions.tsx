@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { ImagePlaceholder } from "./ImagePlaceholder";
 import { SOLUTIONS, wa } from "./data";
 
 export function Solutions() {
@@ -69,7 +68,7 @@ export function Solutions() {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-5">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
           {SOLUTIONS.map((s, n) => {
             const isSeen = seen.has(n);
             return (
@@ -99,10 +98,7 @@ export function Solutions() {
                       "radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 38%, transparent), transparent 62%)",
                   }}
                 />
-                <div className="aspect-[16/9] w-full overflow-hidden">
-                  <ImagePlaceholder src={s.image} alt={s.name} label={`Imagem: ${s.name}`} />
-                </div>
-                <div className="flex flex-1 flex-col p-7 xl:p-8">
+                <div className="flex flex-1 flex-col p-7">
                   <div className="mb-5 flex items-center justify-between">
                     <span className="h-[3px] w-8 rounded-full transition-all duration-500 group-hover:w-16" style={{ backgroundColor: s.color }} />
                     <span
@@ -113,7 +109,7 @@ export function Solutions() {
                       {isSeen ? "Explorado" : `Fase ${String(n + 1).padStart(2, "0")}`}
                     </span>
                   </div>
-                  <span className="text-[28px] font-semibold leading-none tracking-[-0.03em]">{s.name}</span>
+                  <span className="text-[26px] font-semibold leading-none tracking-[-0.03em]">{s.name}</span>
                   <strong className="mt-3 block text-[14px] font-semibold leading-[19px]">{s.tag}</strong>
                   <p className="mt-4 flex-1 text-[15px] leading-[23px] text-white/75">{s.text}</p>
                   <span className="mt-6 inline-flex items-center gap-3 text-[15px] font-semibold">
