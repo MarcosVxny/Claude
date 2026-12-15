@@ -10,12 +10,8 @@ const ACCENTS = ["#0fb34b", "#7dd758", "#14c8a8", "#a3e635"];
 const INTERVAL = 8000;
 
 // Textura: grade de pontos + faixas diagonais finas + ruído, sobre o verde.
-const TEXTURE = [
-  "radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.4px)",
-  "repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px)",
-].join(",");
-const NOISE =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+// Textura discreta: só uma grade de pontos bem suave sobre o verde.
+const TEXTURE = "radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.4px)";
 
 export function FeaturedSlider() {
   const { index, go, next, prev } = useCarousel(FEATURED.length - 1, INTERVAL);
@@ -41,26 +37,19 @@ export function FeaturedSlider() {
                   }}
                 >
                   {/* textura */}
-                  <span aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundImage: TEXTURE, backgroundSize: "22px 22px, auto" }} />
-                  <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: NOISE }} />
+                  <span aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundImage: TEXTURE, backgroundSize: "24px 24px" }} />
                   {/* cor da fase + brilho que acompanha o mouse */}
                   <span
                     aria-hidden
                     className="pointer-events-none absolute inset-0 -z-10"
                     style={{
                       background:
-                        "radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%), radial-gradient(360px circle at var(--mx, 70%) var(--my, 20%), color-mix(in srgb, var(--c) 22%, transparent), transparent 65%)",
+                        "radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), radial-gradient(320px circle at var(--mx, 70%) var(--my, 20%), color-mix(in srgb, var(--c) 10%, transparent), transparent 65%)",
                     }}
                   />
-                  <span aria-hidden className="absolute inset-y-0 left-0 w-[5px]" style={{ backgroundColor: ACCENTS[n] }} />
+                  <span aria-hidden className="absolute inset-y-0 left-0 w-[3px]" style={{ backgroundColor: ACCENTS[n] }} />
                   <div className="w-full max-w-[520px]">
                     <div className="mb-4 flex items-center gap-3">
-                      <span
-                        className="rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em]"
-                        style={{ borderColor: ACCENTS[n], color: ACCENTS[n] }}
-                      >
-                        Fase {String(n + 1).padStart(2, "0")}
-                      </span>
                       <div className="flex flex-1 gap-1.5" role="tablist" aria-label="Escolher destaque">
                         {FEATURED.map((f, k) => (
                           <button
