@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { SOLUTIONS, wa } from "./data";
+import { SOLUTIONS } from "./data";
 
 export function Solutions() {
   const [seen, setSeen] = useState<Set<number>>(new Set());
@@ -30,40 +30,12 @@ export function Solutions() {
     return () => io.disconnect();
   }, []);
 
-  const done = seen.size === total;
-
   return (
     <section id="solucoes" className="cm-section bg-cm-muted">
       <div className="cm-container">
         <div className="mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="cm-h2 max-w-[640px]">Escolha por onde começar</h2>
-          </div>
-          <div className="w-full max-w-[360px]" aria-live="polite">
-            <div className="mb-2 flex items-center justify-between text-[14px] font-medium text-cm-dark">
-              <span>Categorias exploradas</span>
-              <span>
-                {seen.size}/{total}
-              </span>
-            </div>
-            <div className="flex gap-1.5" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={seen.size} aria-label="Progresso de exploração">
-              {SOLUTIONS.map((s, n) => (
-                <span
-                  key={s.name}
-                  className="h-2 flex-1 rounded-full transition-colors duration-500"
-                  style={{ backgroundColor: seen.has(n) ? s.color : "rgba(10,42,42,0.12)" }}
-                />
-              ))}
-            </div>
-            <p className="mt-2 min-h-[22px] text-[14px] text-cm-text">
-              {done ? (
-                <a href={wa("Olá! Vi todas as soluções da Camasso e quero um orçamento.")} className="cm-link !text-[14px]">
-                  Você viu tudo! Peça seu orçamento
-                </a>
-              ) : (
-                "Passe o mouse ou role para descobrir cada solução."
-              )}
-            </p>
           </div>
         </div>
 
