@@ -5,7 +5,7 @@ import { useCarousel } from "./useCarousel";
 import { FEATURED, wa } from "./data";
 
 // Cor de destaque de cada "fase" (mesma paleta dos cards de soluções).
-const ACCENTS = ["#0fb34b", "#7dd758", "#14c8a8", "#a3e635"];
+const ACCENTS = ["#0fb34b", "#7dd758", "#14c8a8", "#34d399", "#a3e635", "#22c55e", "#0fb34b"];
 const INTERVAL = 8000;
 
 // Textura: grade de pontos + faixas diagonais finas + ruído, sobre o verde.
@@ -69,7 +69,7 @@ export function FeaturedSlider() {
                   </div>
                 </div>
                 <div className="relative h-[280px] bg-[#eef4f6] xl:h-auto">
-                  <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 size-full object-contain p-6" />
+                  <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 size-full object-cover" />
                 </div>
               </div>
             ))}
