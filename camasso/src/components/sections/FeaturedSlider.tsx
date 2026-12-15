@@ -61,13 +61,6 @@ export function FeaturedSlider() {
                             className="relative h-2 flex-1 overflow-hidden rounded-full transition-colors duration-500"
                             style={{ backgroundColor: seen.includes(k) ? ACCENTS[k] : "rgba(255,255,255,0.18)", opacity: k === index ? 1 : 0.55 }}
                           >
-                            {k === index && (
-                              <span
-                                key={index}
-                                className="cm-timer absolute inset-y-0 left-0 bg-white/60"
-                                style={{ animationDuration: `${INTERVAL}ms` }}
-                              />
-                            )}
                           </button>
                         ))}
                       </div>
