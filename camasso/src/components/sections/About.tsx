@@ -10,11 +10,11 @@ export function About() {
   return (
     <section id="sobre" className="cm-section bg-cm-muted">
       <SectionTitle lead="Camasso." rest="Inovação em cada detalhe da produção." />
-      <div className="cm-container grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className="overflow-hidden rounded-[22px]">
-          <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />
+      <div className="cm-container grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="relative min-h-[280px] overflow-hidden rounded-[22px] sm:min-h-[360px] lg:min-h-[480px]">
+          <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="absolute inset-0 size-full object-cover" />
         </div>
-        <div>
+        <div className="flex flex-col justify-center rounded-[22px] bg-white p-8 shadow-[0_2px_14px_rgba(6,31,30,0.05)] lg:p-12">
           <p className="cm-lead max-w-[560px]">{ABOUT.text}</p>
           {valores && (
             <p className="mt-5 max-w-[560px] text-[16px] leading-[24px] text-cm-text">
