@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { SectionTitle } from "./SectionTitle";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
@@ -46,11 +47,7 @@ export function AppleCarousel({
 
   return (
     <section id={id} className={`cm-section ${bg} !pb-[70px]`}>
-      <div className="cm-container">
-        <h2 className="mb-8 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:mb-10 lg:text-[40px]">
-          <span className="text-cm-green-dark">{lead}</span> {rest}
-        </h2>
-      </div>
+      <SectionTitle lead={lead} rest={rest} />
       <ul
         ref={track}
         onScroll={update}

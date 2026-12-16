@@ -320,7 +320,7 @@ export const ABOUT = {
   eyebrow: "Quem somos",
   title: "Inovação em cada detalhe da produção.",
   text: "A Camasso é uma empresa versátil e consolidada que se destaca em soluções para identificação. Com uma estrutura própria e dinâmica, atende com excelência a todo o território nacional.",
-  image: "/img/equipe.jpg",
+  image: "/img/camasso-fachada.jpg",
   stats: [
     { big: `Desde ${COMPANY.since}`, small: "no mercado" },
     { big: "+10 mil", small: "produtos por mês" },

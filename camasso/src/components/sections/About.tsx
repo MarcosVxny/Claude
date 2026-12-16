@@ -1,3 +1,4 @@
+import { SectionTitle } from "./SectionTitle";
 import { ABOUT } from "./data";
 
 export function About() {
@@ -8,12 +9,12 @@ export function About() {
   ];
   return (
     <section id="sobre" className="cm-section bg-cm-muted">
+      <SectionTitle lead="Camasso." rest="Inovação em cada detalhe da produção." />
       <div className="cm-container grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="overflow-hidden rounded-[22px]">
-          <img src={ABOUT.image} alt="Equipe Camasso em operação" loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />
+          <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="aspect-[4/3] h-auto w-full object-cover" />
         </div>
         <div>
-          <h2 className="cm-h2 mb-6">{ABOUT.title}</h2>
           <p className="cm-lead max-w-[560px]">{ABOUT.text}</p>
           {valores && (
             <p className="mt-5 max-w-[560px] text-[16px] leading-[24px] text-cm-text">

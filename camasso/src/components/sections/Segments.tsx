@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
+import { SectionTitle } from "./SectionTitle";
 import { SEGMENTS } from "./data";
 
 const AUTOPLAY_MS = 6500;
@@ -38,11 +39,7 @@ export function Segments() {
 
   return (
     <section id="segmentos" className="cm-section overflow-hidden bg-white !pb-[56px]">
-      <div className="cm-container">
-        <h2 className="mb-8 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:mb-10 lg:text-[40px]">
-          <span className="text-cm-green-dark">Segmentos.</span> Que atendemos.
-        </h2>
-      </div>
+      <SectionTitle lead="Segmentos." rest="Que atendemos." />
 
       <ul className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
         {SEGMENTS.map((s, n) => {

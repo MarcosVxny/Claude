@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { SectionTitle } from "./SectionTitle";
 import { COMPANY, INTERESTS, LINKS, MODELS, wa } from "./data";
 
 function Field({ label, name, type = "text", required = false, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
@@ -41,9 +42,9 @@ export function ContactForm() {
 
   return (
     <section id="contato" className="cm-section bg-white">
+      <SectionTitle lead="Contato." rest="Fale com os nossos especialistas." />
       <div className="cm-container grid gap-10 xl:grid-cols-2 xl:gap-20">
         <div>
-          <h2 className="cm-h2 mb-6">Fale com os nossos especialistas</h2>
           <p className="cm-lead max-w-[520px]">
             Conte o que você precisa e receba um orçamento personalizado. Atendemos compra, locação e comodato de equipamentos, em todo o Brasil.
           </p>
