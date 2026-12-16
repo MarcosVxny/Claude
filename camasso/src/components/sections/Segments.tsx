@@ -1,33 +1,110 @@
-import { ArrowRight } from "lucide-react";
-import { AppleCarousel, CARD_W } from "./AppleCarousel";
-import { ImagePlaceholder } from "./ImagePlaceholder";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { SEGMENTS } from "./data";
 
+const AUTOPLAY_MS = 6500;
+
+// Versão horizontal da imagem (telas largas); a vertical 4:5 é usada no celular.
+const wide = (src: string) => src.replace("/img/segmentos/", "/img/segmentos-wide/");
+
+/**
+ * Segmentos em destaque, no estilo "slides da Apple TV": slide central grande, vizinhos aparecendo
+ * nas laterais, texto e botão sobre a imagem, pontos e botão de pausa embaixo.
+ */
 export function Segments() {
+  const max = SEGMENTS.length - 1;
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const prevI = useRef(0);
+  useEffect(() => {
+    prevI.current = i;
+  }, [i]);
+  const N = SEGMENTS.length;
+  const half = Math.floor(N / 2);
+  // posição circular de cada slide em relação ao ativo: -5..5 (o carrossel nunca "acaba")
+  const rel = (n: number, cur: number) => ((((n - cur + half) % N) + N) % N) - half;
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setI((v) => (v >= max ? 0 : v + 1)), AUTOPLAY_MS);
+    return () => clearTimeout(t);
+  }, [i, paused, max]);
+
   return (
-    <AppleCarousel id="segmentos" bg="bg-white" lead="Segmentos." rest="Que atendemos.">
-      {SEGMENTS.map((s) => (
-        <li key={s.title} className={CARD_W}>
-          <a
-            href={s.href}
-            className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[#c9cfcd] shadow-[0_2px_14px_rgba(6,31,30,0.08)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.22)]"
-          >
-            <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none">
-              <ImagePlaceholder src={s.image} alt="" label={`Imagem: ${s.title}`} />
-            </div>
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#061f1e]/90 via-[#061f1e]/55 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 pr-16 text-white sm:p-7 sm:pr-16">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/70">Segmento</p>
-              <h3 className="mt-1 text-[24px] font-semibold leading-[1.12] tracking-[-0.02em] sm:text-[26px]">{s.title}</h3>
-              <p className="mt-2 line-clamp-3 text-[14px] leading-[20px] text-white/80">{s.text}</p>
-            </div>
-            <span className="absolute bottom-5 right-5 flex size-9 items-center justify-center rounded-full bg-white/90 text-cm-dark backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-              <ArrowRight size={16} />
-              <span className="sr-only">Saiba mais sobre {s.title}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </AppleCarousel>
+    <section id="segmentos" className="cm-section overflow-hidden bg-white !pb-[56px]">
+      <div className="cm-container">
+        <h2 className="mb-8 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:mb-10 lg:text-[40px]">
+          <span className="text-cm-green-dark">Segmentos.</span> Que atendemos.
+        </h2>
+      </div>
+
+      <ul className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
+        {SEGMENTS.map((s, n) => {
+          const o = rel(n, i);
+          const active = o === 0;
+          // só anima quando o slide anda pouco; ao dar a volta no carrossel ele "salta" fora da tela
+          const animate = Math.abs(o - rel(n, prevI.current)) <= 2;
+          return (
+            <li
+              key={s.title}
+              aria-hidden={!active}
+              onClick={() => !active && setI(n)}
+              style={{ transform: `translateX(calc(${o} * (100% + 12px)))` }}
+              className={`absolute inset-0 overflow-hidden rounded-[22px] bg-[#c9cfcd] motion-reduce:transition-none ${
+                animate ? "transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,0.8,0.28,1)]" : ""
+              } ${active ? "opacity-100" : Math.abs(o) === 1 ? "cursor-pointer opacity-45 hover:opacity-70" : "pointer-events-none opacity-0"}`}
+            >
+              <picture>
+                <source media="(min-width: 640px)" srcSet={wide(s.image)} />
+                <img src={s.image} alt="" loading={n < 2 || n === N - 1 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
+              </picture>
+              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#061f1e]/85 via-[#061f1e]/40 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-white sm:flex-row sm:items-center sm:gap-5 sm:p-8">
+                <a
+                  href={s.href}
+                  tabIndex={active ? 0 : -1}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[15px] font-medium text-cm-dark transition-transform hover:scale-[1.03]"
+                >
+                  Saiba mais <ArrowRight size={15} />
+                </a>
+                <div className="max-w-[820px]">
+                  <strong className="block text-[17px] font-semibold leading-[22px] sm:text-[19px]">{s.title}</strong>
+                  <p className="mt-0.5 line-clamp-2 text-[14px] leading-[20px] text-white/85 sm:text-[15px]">{s.text}</p>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="cm-container relative mt-6 flex h-10 items-center justify-center">
+        <ul className="flex items-center gap-2" role="tablist" aria-label="Escolher segmento">
+          {SEGMENTS.map((s, n) => (
+            <li key={s.title}>
+              <button
+                role="tab"
+                aria-selected={n === i}
+                aria-label={s.title}
+                onClick={() => setI(n)}
+                className={`block rounded-full transition-all duration-300 ${n === i ? "h-2 w-7 bg-cm-dark" : "size-2 bg-cm-dark/25 hover:bg-cm-dark/50"}`}
+              />
+            </li>
+          ))}
+        </ul>
+        <button
+          aria-label={paused ? "Retomar rotação" : "Pausar rotação"}
+          onClick={() => setPaused((p) => !p)}
+          className="absolute right-[clamp(15px,4.1vw,78px)] flex size-9 items-center justify-center rounded-full bg-cm-dark/10 text-cm-dark transition-colors hover:bg-cm-dark/20"
+        >
+          {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
+        </button>
+      </div>
+    </section>
   );
 }

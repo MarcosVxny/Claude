@@ -2,14 +2,12 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Solutions } from "@/components/sections/Solutions";
 import { Segments } from "@/components/sections/Segments";
-import { FeaturedSlider } from "@/components/sections/FeaturedSlider";
-import { ContactForm } from "@/components/sections/ContactForm";
+import { Outsourcing } from "@/components/sections/Outsourcing";
 import { About } from "@/components/sections/About";
-import { FaqAndSeals } from "@/components/sections/FaqAndSeals";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { Footer } from "@/components/sections/Footer";
 
-// Mesma ordem do site Simpress: Header, Hero, Soluções, Segmentos, Produtos (slider),
-// Formulário, bloco final (FAQ + selos) e Footer. "Quem somos" fica como bloco extra.
+// Estrutura da home: Hero → Cards de soluções → Segmentos → Outsourcing → Empresa → Formulário → Rodapé.
 export default function Home() {
   return (
     <>
@@ -18,10 +16,9 @@ export default function Home() {
         <Hero />
         <Solutions />
         <Segments />
-        <FeaturedSlider />
-        <ContactForm />
+        <Outsourcing />
         <About />
-        <FaqAndSeals />
+        <ContactForm />
       </main>
       <Footer />
     </>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { ImagePlaceholder } from "./ImagePlaceholder";
 import { COMPANY, INTERESTS, LINKS, MODELS, wa } from "./data";
 
 function Field({ label, name, type = "text", required = false, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
@@ -41,7 +40,7 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contato" className="cm-section bg-cm-muted">
+    <section id="contato" className="cm-section bg-white">
       <div className="cm-container grid gap-10 xl:grid-cols-2 xl:gap-20">
         <div>
           <h2 className="cm-h2 mb-6">Fale com os nossos especialistas</h2>
@@ -72,9 +71,6 @@ export function ContactForm() {
               <span>{COMPANY.addressLines.join(", ")}</span>
             </li>
           </ul>
-          <div className="mt-8 aspect-[16/9] max-w-[520px] overflow-hidden rounded-[14px]">
-            <ImagePlaceholder alt="Equipe Camasso" label="Imagem: equipe / atendimento" />
-          </div>
         </div>
         <form onSubmit={onSubmit} className="cm-card !bg-white w-full max-w-[653px] p-8 xl:justify-self-end xl:p-10">
           <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
