@@ -319,21 +319,21 @@ export const FEATURED = [
 export const ABOUT = {
   eyebrow: "Quem somos",
   title: "Inovação em cada detalhe da produção.",
-  text: "A Camasso é uma empresa versátil e consolidada que se destaca em soluções para identificação. Com uma estrutura própria e dinâmica, atende com excelência a todo o território nacional.",
+  text: "Somos uma empresa versátil e consolidada, referência em soluções para identificação. Com estrutura própria e dinâmica, atendemos com excelência todo o território nacional.",
   image: "/img/camasso-fachada.jpg",
   stats: [
     { big: `Desde ${COMPANY.since}`, small: "no mercado" },
     { big: "+10 mil", small: "produtos por mês" },
   ],
   pillars: [
-    { title: "Valores", text: "Ética, transparência, inovação, foco no cliente, trabalho em equipe, perseverança e superação." },
+    { title: "Nossos valores", text: "Ética, transparência, inovação, foco no cliente, trabalho em equipe, perseverança e superação." },
     {
       title: "Missão",
-      text: "Implementar soluções em produtos e serviços que gerem agilidade e economia a nossos clientes, com qualidade e excelência em atendimento.",
+      text: "Implementamos soluções em produtos e serviços que geram agilidade e economia para os nossos clientes, com qualidade e excelência no atendimento.",
     },
     {
       title: "Visão",
-      text: "Inovar e destacar-se como referência no mercado, trazendo a melhor experiência e maior confiabilidade aos nossos clientes e parceiros.",
+      text: "Queremos inovar e ser referência no mercado, trazendo a melhor experiência e a maior confiabilidade aos nossos clientes e parceiros.",
     },
   ],
 };

@@ -3,12 +3,12 @@ import { SectionTitle } from "./SectionTitle";
 import { ABOUT, CERTS } from "./data";
 
 const AUTHORITY = [
-  { icon: Building2, label: "Estrutura própria em Barueri, SP" },
-  { icon: Globe2, label: "Atendimento em todo o território nacional" },
-  { icon: ShieldCheck, label: "Gestão certificada ISO 9001, 14001 e 45001" },
+  { icon: Building2, label: "Nossa estrutura própria em Barueri, SP" },
+  { icon: Globe2, label: "Atendemos todo o território nacional" },
+  { icon: ShieldCheck, label: "Somos certificados ISO 9001, 14001 e 45001" },
 ];
 
-const valores = ABOUT.pillars.find((p) => p.title === "Valores");
+const valores = ABOUT.pillars.find((p) => p.title === "Nossos valores");
 
 const CARDS = [
   { big: ABOUT.stats[0].big, title: ABOUT.stats[0].small },
