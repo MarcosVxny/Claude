@@ -23,7 +23,7 @@ export function Blog() {
       />
       <ul className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 lg:gap-5" style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}>
         {POSTS.map((p) => (
-          <li key={p.title} className={CARD_W} data-reveal style={{ ["--d" as string]: `${POSTS.indexOf(p) * 80}ms` }}>
+          <li key={p.title} className={CARD_W} data-reveal="card" style={{ ["--d" as string]: `${POSTS.indexOf(p) * 80}ms` }}>
             <a href={p.href} className="lift group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
               <div className="aspect-[16/10]">
                 <ImagePlaceholder alt="" label="Imagem: blog" />

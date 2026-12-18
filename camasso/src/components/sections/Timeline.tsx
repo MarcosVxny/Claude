@@ -54,13 +54,15 @@ export function Timeline() {
         <ol className="relative flex w-max snap-x pr-[30vw]">
           <span
             aria-hidden
-            className="tl-line absolute inset-x-0 top-[13px] h-[3px] rounded-full bg-gradient-to-r from-cm-green-dark/45 from-85% to-transparent"
-          />
+            className="tl-line absolute inset-x-0 top-[13px] h-[4px] rounded-full bg-gradient-to-r from-cm-green-dark/45 from-85% to-transparent"
+          >
+            <span className="tl-run" />
+          </span>
           {ITEMS.map((i, n) => {
             const last = n === ITEMS.length - 1;
             return (
               <li key={i.year} className="tl-item relative w-[236px] shrink-0 snap-start pr-6 sm:w-[268px]" style={{ ["--d" as string]: `${n * 130}ms` }}>
-                <span aria-hidden className={`tl-dot relative z-10 block size-7 rounded-full border-[5px] border-cm-green-dark ${last ? "bg-cm-green" : "bg-white"}`} />
+                <span aria-hidden className={`tl-dot relative z-10 block size-7 rounded-full border-[5px] border-cm-green-dark ${last ? "tl-dot-next bg-cm-green" : "bg-white"}`} />
                 <p className="mt-5 text-[22px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{i.year}</p>
                 <h3 className="mt-2.5 text-[16px] font-semibold leading-[21px] text-cm-dark">{i.title}</h3>
                 <p className="mt-1.5 text-[14px] leading-[21px] text-cm-text">{i.text}</p>

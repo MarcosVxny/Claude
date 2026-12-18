@@ -6,7 +6,7 @@ export function Solutions() {
   return (
     <AppleCarousel id="solucoes" bg="bg-cm-muted" lead="Soluções." rest="Escolha por onde começar.">
       {SOLUTIONS.map((s) => (
-        <li key={s.name} className={CARD_W} data-reveal style={{ ["--d" as string]: `${SOLUTIONS.indexOf(s) * 70}ms` }}>
+        <li key={s.name} className={CARD_W} data-reveal="card" style={{ ["--d" as string]: `${SOLUTIONS.indexOf(s) * 70}ms` }}>
           <a
             href={s.href}
             className="lift group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.16)]"
@@ -15,7 +15,7 @@ export function Solutions() {
               src={s.image}
               alt=""
               loading="lazy"
-              className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+              className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08] motion-reduce:transition-none"
             />
             <div className="relative p-6 text-cm-dark sm:p-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-cm-dark/70">{s.label}</p>
