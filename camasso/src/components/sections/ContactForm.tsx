@@ -41,7 +41,7 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contato" className="cm-section bg-cm-muted">
+    <section id="contato" className="cm-section bg-cm-muted !pb-[72px] lg:!pb-[96px]">
       <SectionTitle lead="Contato." rest="Fale com os nossos especialistas." />
       <div className="cm-container grid gap-10 xl:grid-cols-2 xl:gap-20">
         <div>

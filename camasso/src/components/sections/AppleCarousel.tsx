@@ -46,7 +46,7 @@ export function AppleCarousel({
   };
 
   return (
-    <section id={id} className={`cm-section ${bg} !pb-[70px]`}>
+    <section id={id} className={`cm-section ${bg} !pt-[56px] lg:!pt-[72px]`}>
       <SectionTitle lead={lead} rest={rest} />
       <ul
         ref={track}

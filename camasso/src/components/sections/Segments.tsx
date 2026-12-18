@@ -38,7 +38,7 @@ export function Segments() {
   }, [i, paused, max]);
 
   return (
-    <section id="segmentos" className="cm-section overflow-hidden bg-cm-muted !pb-[56px]">
+    <section id="segmentos" className="cm-section overflow-hidden bg-cm-muted">
       <SectionTitle
         lead="Segmentos."
         rest="Que atendemos."
