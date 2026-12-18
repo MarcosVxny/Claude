@@ -32,7 +32,7 @@ export function Hero() {
     <section className="relative isolate flex min-h-[560px] items-end justify-center overflow-hidden bg-cm-footer text-white xl:min-h-screen">
       <video
         ref={videoRef}
-        className="absolute inset-0 -z-20 size-full object-cover"
+        className="hero-video absolute inset-0 -z-20 size-full object-cover"
         src={HERO.video}
         poster={HERO.poster}
         autoPlay
@@ -45,7 +45,7 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061f1e]/70 via-[#061f1e]/15 to-[#061f1e]/35" />
       <div className="cm-container flex w-full flex-col items-center gap-6 pb-[72px] text-center">
         <h1 className="sr-only">Camasso: soluções para identificação, impressão e atendimento</h1>
-        <a href={HERO.cta.href} className="cm-btn !bg-cm-green !text-cm-footer">
+        <a href={HERO.cta.href} className="hero-cta cm-btn !bg-cm-green !text-cm-footer">
           {HERO.cta.label}
           <ArrowRight size={16} />
         </a>

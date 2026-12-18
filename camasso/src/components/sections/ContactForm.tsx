@@ -44,7 +44,7 @@ export function ContactForm() {
     <section id="contato" className="cm-section bg-cm-muted !pb-[72px] lg:!pb-[96px]">
       <SectionTitle lead="Contato." rest="Fale com os nossos especialistas." />
       <div className="cm-container grid gap-10 xl:grid-cols-2 xl:gap-20">
-        <div>
+        <div data-reveal>
           <p className="cm-lead max-w-[520px]">
             Conte o que você precisa e receba um orçamento personalizado. Atendemos compra, locação e comodato de equipamentos, em todo o Brasil.
           </p>
@@ -73,7 +73,7 @@ export function ContactForm() {
             </li>
           </ul>
         </div>
-        <form onSubmit={onSubmit} className="cm-card !bg-white w-full max-w-[653px] p-8 xl:justify-self-end xl:p-10">
+        <form data-reveal style={{ ["--d" as string]: "150ms" }} onSubmit={onSubmit} className="cm-card !bg-white w-full max-w-[653px] p-8 xl:justify-self-end xl:p-10">
           <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
             <Field label="Seu nome" name="nome" required />
             <Field label="Empresa" name="empresa" />

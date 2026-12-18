@@ -11,11 +11,11 @@ export function About() {
   return (
     <section id="sobre" className="cm-section bg-cm-muted">
       <div className="cm-container grid gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
-        <div className="relative min-h-[260px] overflow-hidden rounded-[22px] sm:min-h-[340px] lg:min-h-[420px]">
+        <div data-reveal className="relative min-h-[260px] overflow-hidden rounded-[22px] sm:min-h-[340px] lg:min-h-[420px]">
           <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="absolute inset-0 size-full object-cover" />
         </div>
 
-        <div className="flex flex-col justify-between gap-6">
+        <div data-reveal style={{ ["--d" as string]: "150ms" }} className="flex flex-col justify-between gap-6">
           <div>
             <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-green-dark sm:text-[32px] lg:text-[40px]">Quem somos?</h2>
             <p className="mt-4 text-[17px] leading-[26px] text-cm-dark lg:text-[18px] lg:leading-[28px]">{ABOUT.text}</p>

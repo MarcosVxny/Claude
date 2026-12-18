@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import { ScrollReveal } from "@/components/sections/ScrollReveal";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 
 export const metadata: Metadata = {
@@ -13,8 +14,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className="h-full antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-ready')" }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <ScrollReveal />
         <WhatsAppFloat />
       </body>
     </html>

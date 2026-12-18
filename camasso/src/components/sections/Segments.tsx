@@ -21,7 +21,7 @@ function SegmentIcons() {
   return (
     <div aria-hidden className="hidden shrink-0 items-center gap-3 lg:flex">
       {DECOR.map((Icon, i) => (
-        <span key={i} className="flex size-[52px] items-center justify-center rounded-full bg-white text-cm-green-dark shadow-[0_2px_14px_rgba(6,31,30,0.07)]">
+        <span key={i} data-reveal style={{ ["--d" as string]: `${i * 70}ms` }} className="flex size-[52px] items-center justify-center rounded-full bg-white text-cm-green-dark shadow-[0_2px_14px_rgba(6,31,30,0.07)]">
           <Icon size={22} strokeWidth={1.7} />
         </span>
       ))}
@@ -61,7 +61,7 @@ export function Segments() {
         description="Do hospital ao varejo, da indústria à educação: levamos identificação, impressão e atendimento para onde a sua operação acontece."
       />
 
-      <ul className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
+      <ul data-reveal className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
         {SEGMENTS.map((s, n) => {
           const o = rel(n, i);
           const active = o === 0;

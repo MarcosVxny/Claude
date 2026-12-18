@@ -6,10 +6,10 @@ export function Solutions() {
   return (
     <AppleCarousel id="solucoes" bg="bg-cm-muted" lead="Soluções." rest="Escolha por onde começar.">
       {SOLUTIONS.map((s) => (
-        <li key={s.name} className={CARD_W}>
+        <li key={s.name} className={CARD_W} data-reveal style={{ ["--d" as string]: `${SOLUTIONS.indexOf(s) * 70}ms` }}>
           <a
             href={s.href}
-            className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.16)]"
+            className="lift group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.16)]"
           >
             <img
               src={s.image}
