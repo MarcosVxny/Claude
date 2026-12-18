@@ -7,7 +7,7 @@ const POINTS = ["Sem custo de aquisição dos equipamentos", "Manutenção e sup
 
 export function Outsourcing() {
   return (
-    <section id="outsourcing" className="cm-section bg-white">
+    <section id="outsourcing" className="cm-section bg-cm-muted">
       <SectionTitle lead="Outsourcing." rest="Você usa, a Camasso cuida do resto." />
       <div className="cm-container">
         <div className="grid overflow-hidden rounded-[22px] bg-[radial-gradient(120%_90%_at_100%_0%,#0f6b45_0%,#0a2a2a_50%,#061f1e_100%)] text-white lg:grid-cols-[1.05fr_1fr]">

@@ -38,8 +38,12 @@ export function Segments() {
   }, [i, paused, max]);
 
   return (
-    <section id="segmentos" className="cm-section overflow-hidden bg-white !pb-[56px]">
-      <SectionTitle lead="Segmentos." rest="Que atendemos." />
+    <section id="segmentos" className="cm-section overflow-hidden bg-cm-muted !pb-[56px]">
+      <SectionTitle
+        lead="Segmentos."
+        rest="Que atendemos."
+        description="Do hospital ao varejo, da indústria aos órgãos públicos: levamos identificação, impressão e atendimento para onde a sua operação acontece, com a solução certa para cada rotina."
+      />
 
       <ul className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
         {SEGMENTS.map((s, n) => {
