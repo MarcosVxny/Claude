@@ -56,7 +56,7 @@ export function AppleCarousel({
       >
         {children}
       </ul>
-      <div className="cm-container mt-6 hidden justify-end gap-3 lg:flex">
+      <div className="cm-container mt-2 hidden h-10 justify-end gap-3 lg:-mb-12 lg:flex">
         <button aria-label="Anterior" onClick={() => move(-1)} disabled={edge.start} className="cm-arrow disabled:opacity-35">
           <ChevronLeft size={18} />
         </button>
