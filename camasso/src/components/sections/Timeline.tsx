@@ -15,23 +15,20 @@ const ITEMS: { year: string; title: string; text: string; tone: Tone }[] = [
   { year: "2026", title: "Nova planta fabril", text: "Início da fábrica em Serra (ES).", tone: "light" },
 ];
 
+// Cores do material da linha do tempo: verde-escuro #00604f, verde-claro #1be07a e branco, sempre com contorno verde-escuro.
 const CARD: Record<Tone, string> = {
-  light: "bg-white text-cm-dark border border-cm-green-dark/25",
-  dark: "bg-cm-green-dark text-white",
-  bright: "bg-cm-green text-cm-footer",
+  light: "bg-white text-[#00604f] border-2 border-[#00604f]",
+  dark: "bg-[#00604f] text-white border-2 border-[#00604f]",
+  bright: "bg-[#1be07a] text-[#00604f] border-2 border-[#00604f]",
 };
-const PILL: Record<Tone, string> = {
-  light: "bg-white text-cm-green-dark border border-cm-green-dark/40",
-  dark: "bg-cm-green-dark text-white",
-  bright: "bg-cm-green text-cm-footer",
-};
+const PILL = CARD;
 
 function Card({ i }: { i: (typeof ITEMS)[number] }) {
   return (
-    <div className={`flex h-[200px] flex-col rounded-[16px] p-3.5 text-center ${CARD[i.tone]}`}>
-      <p className="text-[13px] font-bold uppercase leading-[16px] tracking-[0.02em]">{i.title}</p>
-      <span aria-hidden className="mx-auto my-2.5 h-px w-4/5 bg-current opacity-30" />
-      <p className="text-[11px] font-bold uppercase leading-[14px] tracking-[0.01em] opacity-90">{i.text}</p>
+    <div className={`flex h-[210px] flex-col justify-center rounded-[18px] p-3.5 text-center ${CARD[i.tone]}`}>
+      <p className="text-[14px] font-extrabold uppercase leading-[17px] tracking-[0.01em]">{i.title}</p>
+      <span aria-hidden className="mx-auto my-3 h-[2px] w-full bg-current opacity-80" />
+      <p className="text-[12px] font-extrabold uppercase leading-[15px] tracking-[0.01em]">{i.text}</p>
     </div>
   );
 }
@@ -43,32 +40,32 @@ export function Timeline() {
 
       {/* Desktop: zigue-zague com conectores tracejados, como no material da linha do tempo */}
       <div className="cm-container hidden xl:block">
-        <ol className="relative h-[508px]">
+        <ol className="relative h-[594px]">
           {ITEMS.map((i, n) => {
             const top = n % 2 === 0;
-            const pillTop = top ? 0 : 274;
-            const cardTop = pillTop + 34;
+            const pillTop = top ? 0 : 342;
+            const cardTop = pillTop + 42;
             const last = n === ITEMS.length - 1;
             return (
               <li key={i.year}>
                 <span
-                  className={`absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[13px] font-bold ${PILL[i.tone]}`}
+                  className={`absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-6 py-1.5 text-[16px] font-extrabold leading-[20px] ${PILL[i.tone]}`}
                   style={{ left: `${n * 10 + 5}%`, top: pillTop }}
                 >
                   {i.year}
                 </span>
-                <div className="absolute" style={{ left: `calc(${n * 10}% + 6px)`, width: "calc(10% - 12px)", top: cardTop }}>
+                <div className="absolute" style={{ left: `calc(${n * 10}% + 4px)`, width: "calc(10% - 8px)", top: cardTop }}>
                   <Card i={i} />
                 </div>
                 {!last && (
                   <span
                     aria-hidden
-                    className={`absolute border-r-2 border-dashed border-cm-green-dark/45 ${top ? "rounded-tr-[28px] border-t-2" : "rounded-br-[28px] border-b-2"}`}
+                    className={`absolute border-r-[3px] border-dashed border-[#00604f] ${top ? "rounded-tr-[40px] border-t-[3px]" : "rounded-br-[40px] border-b-[3px]"}`}
                     style={{
-                      left: `calc(${(n + 1) * 10}% - 6px)`,
-                      width: "calc(5% + 6px)",
-                      top: top ? 134 : 234,
-                      height: top ? 140 : 174,
+                      left: `calc(${(n + 1) * 10}% - 4px)`,
+                      width: "calc(5% + 4px)",
+                      top: top ? 147 : 252,
+                      height: top ? 195 : 237,
                     }}
                   />
                 )}
