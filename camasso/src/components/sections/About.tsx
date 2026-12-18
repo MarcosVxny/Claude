@@ -10,20 +10,22 @@ const CARDS = [
 export function About() {
   return (
     <section id="sobre" className="cm-section bg-cm-muted">
-      <div className="cm-container grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
-        <div className="relative min-h-[280px] overflow-hidden rounded-[22px] sm:min-h-[360px] lg:min-h-[460px]">
+      <div className="cm-container grid gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
+        <div className="relative min-h-[260px] overflow-hidden rounded-[22px] sm:min-h-[340px] lg:min-h-[420px]">
           <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="absolute inset-0 size-full object-cover" />
         </div>
 
-        <div>
-          <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
-            <span className="text-cm-green-dark">Quem somos?</span>
-          </h2>
-          <p className="mt-5 text-[17px] leading-[26px] text-cm-dark lg:text-[18px] lg:leading-[28px]">{ABOUT.text}</p>
-          <p className="mt-4 text-[15px] leading-[24px] text-cm-text lg:text-[16px]">Desde 2006 no mercado, produzimos mais de 10 mil produtos por mês.</p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="flex flex-col justify-between gap-6">
+          <div>
+            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-green-dark sm:text-[32px] lg:text-[40px]">Quem somos?</h2>
+            <p className="mt-4 text-[17px] leading-[26px] text-cm-dark lg:text-[18px] lg:leading-[28px]">{ABOUT.text}</p>
+            <p className="mt-3 text-[15px] leading-[24px] text-cm-text lg:text-[16px]">
+              Desde 2006 desenvolvemos e produzimos pulseiras, etiquetas e soluções de identificação, com fábrica própria e mais de 10 mil produtos por mês.
+            </p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-3">
             {CARDS.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col gap-3 rounded-[18px] bg-white p-5 shadow-[0_2px_14px_rgba(6,31,30,0.05)]">
+              <li key={label} className="flex flex-col justify-between gap-4 rounded-[18px] bg-white p-5 shadow-[0_2px_14px_rgba(6,31,30,0.05)] lg:min-h-[132px]">
                 <span className="flex size-10 items-center justify-center rounded-full bg-cm-green-dark text-white">
                   <Icon size={19} strokeWidth={1.8} />
                 </span>
