@@ -42,7 +42,7 @@ export function Segments() {
       <SectionTitle
         lead="Segmentos."
         rest="Que atendemos."
-        description="Do hospital ao varejo, da indústria aos órgãos públicos: levamos identificação, impressão e atendimento para onde a sua operação acontece, com a solução certa para cada rotina."
+        description="Do hospital ao varejo, da indústria aos órgãos públicos e à educação: levamos identificação, impressão e atendimento para onde a sua operação acontece. Cada segmento tem rotinas, exigências e riscos próprios, e por isso montamos a solução certa para cada um, com produtos, suporte técnico e reposição de insumos em todo o Brasil."
       />
 
       <ul className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
