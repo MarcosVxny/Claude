@@ -28,10 +28,10 @@ const PILL: Record<Tone, string> = {
 
 function Card({ i }: { i: (typeof ITEMS)[number] }) {
   return (
-    <div className={`flex h-[168px] flex-col rounded-[16px] p-4 text-center ${CARD[i.tone]}`}>
+    <div className={`flex h-[200px] flex-col rounded-[16px] p-3.5 text-center ${CARD[i.tone]}`}>
       <p className="text-[13px] font-bold uppercase leading-[16px] tracking-[0.02em]">{i.title}</p>
       <span aria-hidden className="mx-auto my-2.5 h-px w-4/5 bg-current opacity-30" />
-      <p className="text-[12px] font-medium leading-[16px] opacity-90">{i.text}</p>
+      <p className="text-[11px] font-bold uppercase leading-[14px] tracking-[0.01em] opacity-90">{i.text}</p>
     </div>
   );
 }
@@ -41,19 +41,37 @@ export function Timeline() {
     <section id="historia" className="cm-section bg-cm-muted">
       <SectionTitle lead="Mais de 20 anos" rest="de história." />
 
-      {/* Desktop: linha do tempo em zigue-zague */}
+      {/* Desktop: zigue-zague com conectores tracejados, como no material da linha do tempo */}
       <div className="cm-container hidden xl:block">
-        <ol className="relative grid grid-cols-10 gap-3">
-          <span aria-hidden className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-cm-green-dark/35" />
+        <ol className="relative h-[508px]">
           {ITEMS.map((i, n) => {
             const top = n % 2 === 0;
+            const pillTop = top ? 0 : 274;
+            const cardTop = pillTop + 34;
+            const last = n === ITEMS.length - 1;
             return (
-              <li key={i.year} className="relative h-[420px]">
-                <div aria-hidden className={`absolute left-1/2 w-0 -translate-x-px border-l-2 border-dashed border-cm-green-dark/35 ${top ? "top-[168px] h-[42px]" : "top-[210px] h-[42px]"}`} />
-                <div className={`absolute inset-x-0 ${top ? "top-0" : "bottom-0"}`}>
+              <li key={i.year}>
+                <span
+                  className={`absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[13px] font-bold ${PILL[i.tone]}`}
+                  style={{ left: `${n * 10 + 5}%`, top: pillTop }}
+                >
+                  {i.year}
+                </span>
+                <div className="absolute" style={{ left: `calc(${n * 10}% + 6px)`, width: "calc(10% - 12px)", top: cardTop }}>
                   <Card i={i} />
                 </div>
-                <span className={`absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-bold ${PILL[i.tone]}`}>{i.year}</span>
+                {!last && (
+                  <span
+                    aria-hidden
+                    className={`absolute border-r-2 border-dashed border-cm-green-dark/45 ${top ? "rounded-tr-[28px] border-t-2" : "rounded-br-[28px] border-b-2"}`}
+                    style={{
+                      left: `calc(${(n + 1) * 10}% - 6px)`,
+                      width: "calc(5% + 6px)",
+                      top: top ? 134 : 234,
+                      height: top ? 140 : 174,
+                    }}
+                  />
+                )}
               </li>
             );
           })}
