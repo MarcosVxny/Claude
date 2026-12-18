@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Factory, FlaskConical, GraduationCap, HeartPulse, Pause, Pill, Play, ShoppingCart, Truck, Utensils } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { SEGMENTS } from "./data";
 
@@ -14,6 +14,21 @@ const wide = (src: string) => src.replace("/img/segmentos/", "/img/segmentos-wid
  * Segmentos em destaque, no estilo "slides da Apple TV": slide central grande, vizinhos aparecendo
  * nas laterais, texto e botão sobre a imagem, pontos e botão de pausa embaixo.
  */
+const DECOR = [HeartPulse, Pill, FlaskConical, Truck, Factory, ShoppingCart, Utensils, GraduationCap];
+
+/** Ícones dos segmentos, apenas decoração ao lado do título. */
+function SegmentIcons() {
+  return (
+    <div aria-hidden className="hidden shrink-0 items-center gap-3 lg:flex">
+      {DECOR.map((Icon, i) => (
+        <span key={i} className="flex size-[52px] items-center justify-center rounded-full bg-white text-cm-green-dark shadow-[0_2px_14px_rgba(6,31,30,0.07)]">
+          <Icon size={22} strokeWidth={1.7} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function Segments() {
   const max = SEGMENTS.length - 1;
   const [i, setI] = useState(0);
@@ -40,6 +55,7 @@ export function Segments() {
   return (
     <section id="segmentos" className="cm-section overflow-hidden bg-cm-muted">
       <SectionTitle
+        aside={<SegmentIcons />}
         lead="Segmentos."
         rest="Que atendemos."
         description="Do hospital ao varejo, da indústria aos órgãos públicos e à educação: levamos identificação, impressão e atendimento para onde a sua operação acontece. Cada segmento tem rotinas e exigências próprias, e montamos a solução certa para cada um, com suporte e reposição de insumos em todo o Brasil."

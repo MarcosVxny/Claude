@@ -1,18 +1,23 @@
+import type { ReactNode } from "react";
+
 /** Título padrão das seções: parte em destaque (verde) + parte em cinza, alinhado à margem do conteúdo.
  *  Com `description`, o texto aparece abaixo do título, ocupando a largura do conteúdo. */
 export function SectionTitle({
   lead,
   rest,
   description,
+  aside,
   className = "",
 }: {
   lead: string;
   rest: string;
   description?: string;
+  aside?: ReactNode;
   className?: string;
 }) {
   return (
-    <div className="cm-container mb-8 lg:mb-10">
+    <div className="cm-container mb-8 lg:mb-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+      <div>
       <h2
         className={`text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px] ${className}`}
       >
@@ -21,6 +26,8 @@ export function SectionTitle({
       {description && (
         <p className="mt-4 text-balance text-[15px] leading-[23px] text-cm-text lg:mt-5 lg:max-w-[50%] lg:text-[16px] lg:leading-[25px]">{description}</p>
       )}
+      </div>
+      {aside}
     </div>
   );
 }

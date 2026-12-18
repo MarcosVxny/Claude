@@ -167,11 +167,11 @@
     padding-inline: clamp(15px, 4.1vw, 78px);
   }
   .cm-section {
-    padding-block: 28px;
+    padding-block: 34px;
   }
   @media (min-width: 1024px) {
     .cm-section {
-      padding-block: 36px;
+      padding-block: 46px;
     }
   }
 
