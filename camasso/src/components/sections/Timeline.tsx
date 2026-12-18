@@ -1,3 +1,7 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 
 const ITEMS: { year: string; title: string; text: string }[] = [
@@ -14,48 +18,66 @@ const ITEMS: { year: string; title: string; text: string }[] = [
 ];
 
 export function Timeline() {
+  const track = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
+  }, []);
+
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  const move = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
+  };
+
   return (
     <section id="historia" className="cm-section bg-cm-muted">
       <SectionTitle lead="Mais de 20 anos" rest="de história." />
 
-      {/* Desktop: linha horizontal, círculos sobre a linha e texto abaixo */}
-      <div className="cm-container hidden xl:block">
-        <ol data-reveal="line" className="relative grid grid-cols-10 gap-x-4">
-          <span aria-hidden className="tl-line absolute left-[5%] right-[5%] top-[13px] h-[3px] rounded-full bg-cm-green-dark/40" />
+      {/* Linha horizontal que segue para a direita: círculos sobre a linha e texto abaixo */}
+      <div
+        ref={track}
+        onScroll={update}
+        data-reveal="line"
+        className="cm-container no-scrollbar overflow-x-auto scroll-smooth"
+        style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}
+      >
+        <ol className="relative flex w-max snap-x pr-[30vw]">
+          <span
+            aria-hidden
+            className="tl-line absolute inset-x-0 top-[13px] h-[3px] rounded-full bg-gradient-to-r from-cm-green-dark/45 from-85% to-transparent"
+          />
           {ITEMS.map((i, n) => {
             const last = n === ITEMS.length - 1;
             return (
-              <li key={i.year} className="tl-item relative flex flex-col items-center text-center" style={{ ["--d" as string]: `${n * 130}ms` }}>
-                <span
-                  aria-hidden
-                  className={`tl-dot relative z-10 size-7 rounded-full border-[5px] border-cm-green-dark ${last ? "bg-cm-green" : "bg-white"}`}
-                />
-                <p className="mt-5 text-[20px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{i.year}</p>
-                <h3 className="mt-2.5 text-[15px] font-semibold leading-[20px] text-cm-dark">{i.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-[19px] text-cm-text">{i.text}</p>
+              <li key={i.year} className="tl-item relative w-[236px] shrink-0 snap-start pr-6 sm:w-[268px]" style={{ ["--d" as string]: `${n * 130}ms` }}>
+                <span aria-hidden className={`tl-dot relative z-10 block size-7 rounded-full border-[5px] border-cm-green-dark ${last ? "bg-cm-green" : "bg-white"}`} />
+                <p className="mt-5 text-[22px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{i.year}</p>
+                <h3 className="mt-2.5 text-[16px] font-semibold leading-[21px] text-cm-dark">{i.title}</h3>
+                <p className="mt-1.5 text-[14px] leading-[21px] text-cm-text">{i.text}</p>
               </li>
             );
           })}
         </ol>
       </div>
 
-      {/* Tablet e celular: linha vertical */}
-      <ol data-reveal="line" className="cm-container relative space-y-7 xl:hidden">
-        <span aria-hidden className="absolute bottom-2 top-2 w-[3px] rounded-full bg-cm-green-dark/40" style={{ left: "calc(clamp(15px,4.1vw,78px) + 12px)" }} />
-        {ITEMS.map((i, n) => {
-          const last = n === ITEMS.length - 1;
-          return (
-            <li key={i.year} className="tl-item relative flex items-start gap-5" style={{ ["--d" as string]: `${n * 90}ms` }}>
-              <span aria-hidden className={`tl-dot relative z-10 mt-0.5 size-[27px] shrink-0 rounded-full border-[5px] border-cm-green-dark ${last ? "bg-cm-green" : "bg-white"}`} />
-              <div>
-                <p className="text-[20px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{i.year}</p>
-                <h3 className="mt-2 text-[16px] font-semibold leading-[22px] text-cm-dark">{i.title}</h3>
-                <p className="mt-1 text-[14px] leading-[21px] text-cm-text">{i.text}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <div className="cm-container mt-6 hidden justify-end gap-3 lg:flex">
+        <button aria-label="Anterior" onClick={() => move(-1)} disabled={edge.start} className="cm-arrow disabled:opacity-35">
+          <ChevronLeft size={18} />
+        </button>
+        <button aria-label="Próximo" onClick={() => move(1)} disabled={edge.end} className="cm-arrow disabled:opacity-35">
+          <ChevronRight size={18} />
+        </button>
+      </div>
     </section>
   );
 }
