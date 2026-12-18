@@ -19,7 +19,7 @@ export function SectionTitle({
         <span className="text-cm-green-dark">{lead}</span> {rest}
       </h2>
       {description && (
-        <p className="mt-4 text-pretty text-[15px] leading-[23px] text-cm-text lg:mt-5 lg:max-w-[50%] lg:text-[16px] lg:leading-[25px]">{description}</p>
+        <p className="mt-4 text-balance text-[15px] leading-[23px] text-cm-text lg:mt-5 lg:max-w-[50%] lg:text-[16px] lg:leading-[25px]">{description}</p>
       )}
     </div>
   );
