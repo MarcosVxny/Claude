@@ -10,9 +10,9 @@ export function Outsourcing() {
     <section id="outsourcing" className="cm-section bg-cm-muted">
       <SectionTitle
         center
-        lead="Outsourcing."
-        rest="Você usa, a Camasso cuida do resto."
-        description="Impressoras, PDVs, totens e telas em comodato, com manutenção, suporte técnico em todo o Brasil e reposição de insumos."
+        big
+        lead="Outsourcing"
+        description="Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico em todo o Brasil."
       />
       <div className="cm-container">
         <div className="relative isolate overflow-hidden rounded-[22px] text-white">
