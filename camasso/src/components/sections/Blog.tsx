@@ -1,0 +1,45 @@
+import { ArrowRight } from "lucide-react";
+import { ImagePlaceholder } from "./ImagePlaceholder";
+import { SectionTitle } from "./SectionTitle";
+
+const CARD_W = "w-[78vw] shrink-0 snap-start sm:w-[300px] lg:w-[340px] 2xl:w-[calc((100%-3*20px)/4.25)]";
+
+// Rascunho: títulos e resumos de exemplo, a serem substituídos pelos artigos reais.
+const POSTS = [
+  { tag: "Pulseiras", title: "Como escolher a pulseira de identificação ideal", text: "Material, tamanho e impressão: o que avaliar para o seu hospital ou evento.", href: "/blog/" },
+  { tag: "Etiquetas", title: "Etiqueta térmica direta ou transferência térmica?", text: "Entenda a diferença e qual combina com a durabilidade que você precisa.", href: "/blog/" },
+  { tag: "Ribbons", title: "Ribbon de cera, misto ou resina: qual usar", text: "Cada ribbon atende uma superfície e uma exigência de resistência.", href: "/blog/" },
+  { tag: "Outsourcing", title: "Outsourcing de impressão: quando vale a pena", text: "Menos custo de aquisição e mais previsibilidade para a sua operação.", href: "/blog/" },
+  { tag: "Autoatendimento", title: "Totens e PDVs: autoatendimento que acelera a fila", text: "Como o autoatendimento melhora a experiência no varejo e nos serviços.", href: "/blog/" },
+];
+
+export function Blog() {
+  return (
+    <section id="blog" className="cm-section bg-cm-muted">
+      <SectionTitle
+        lead="Blog."
+        rest="Conteúdo para a sua operação."
+        description="Guias práticos sobre identificação, etiquetas, ribbons e autoatendimento, escritos por quem vive isso todos os dias."
+      />
+      <ul className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 lg:gap-5" style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}>
+        {POSTS.map((p) => (
+          <li key={p.title} className={CARD_W}>
+            <a href={p.href} className="group block overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
+              <div className="aspect-[16/10]">
+                <ImagePlaceholder alt="" label="Imagem: blog" />
+              </div>
+              <div className="p-5">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-cm-green-dark">{p.tag}</p>
+                <h3 className="mt-2 text-[18px] font-semibold leading-[24px] tracking-[-0.01em] text-cm-dark">{p.title}</h3>
+                <p className="mt-2 line-clamp-2 text-[14px] leading-[21px] text-cm-text">{p.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-cm-green-dark">
+                  Ler artigo <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
