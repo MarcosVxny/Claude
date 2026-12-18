@@ -19,7 +19,7 @@ export function Blog() {
       <SectionTitle
         lead="Blog."
         rest="Conteúdo para a sua operação."
-        description="Guias práticos sobre identificação, etiquetas, ribbons e autoatendimento, escritos por quem vive isso todos os dias."
+        description="Guias práticos sobre identificação, etiquetas, ribbons e autoatendimento."
       />
       <ul className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 lg:gap-5" style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}>
         {POSTS.map((p) => (
