@@ -1,35 +1,88 @@
-import { Building2, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ABOUT } from "./data";
 
-const CARDS = [
-  { icon: Building2, label: "Estrutura própria em Barueri, SP" },
-  { icon: Globe2, label: "Atendemos todo o território nacional" },
-  { icon: ShieldCheck, label: "Certificados ISO 9001, 14001 e 45001" },
+const NUMBERS = [
+  { big: "2006", small: "ano de fundação", dark: true },
+  { big: "+10 mil", small: "produtos por mês", dark: false },
+  { big: "3", small: "certificações ISO", dark: false },
+  { big: "Brasil", small: "atendimento nacional", dark: true },
 ];
+
+function Cta({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} className="mt-6 inline-flex items-center gap-2">
+      <span className="rounded-full bg-cm-green px-5 py-2.5 text-[14px] font-semibold text-cm-dark">{children}</span>
+      <span className="flex size-10 items-center justify-center rounded-full bg-cm-dark text-white">
+        <ArrowUpRight size={16} />
+      </span>
+    </a>
+  );
+}
 
 export function About() {
   return (
     <section id="sobre" className="cm-section bg-cm-muted">
-      <div className="cm-container grid gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
-        <div data-reveal className="relative min-h-[260px] overflow-hidden rounded-[22px] sm:min-h-[340px] lg:min-h-[420px]">
-          <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="absolute inset-0 size-full object-cover" />
+      <div className="cm-container flex flex-col gap-14 lg:gap-20">
+        {/* Bloco 1: texto à esquerda, imagem à direita */}
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
+            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
+              <span className="text-cm-green-dark">Quem somos.</span> Uma história em movimento.
+            </h2>
+            <p className="mt-4 text-[16px] leading-[25px] text-cm-dark">{ABOUT.text}</p>
+            <p className="mt-3 text-[15px] leading-[24px] text-cm-text">
+              Desde 2006 desenvolvemos e produzimos pulseiras, etiquetas e soluções de identificação, com fábrica própria em Barueri, SP.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-6 border-t border-cm-dark/10 pt-6">
+              {ABOUT.stats.map((s) => (
+                <div key={s.big}>
+                  <span className="mb-2 block h-[2px] w-5 bg-cm-green" />
+                  <p className="text-[20px] font-semibold text-cm-dark">{s.big}</p>
+                  <p className="mt-1 text-[13px] leading-[18px] text-cm-text">{s.small}</p>
+                </div>
+              ))}
+            </div>
+            <Cta href="#contato">Fale conosco</Cta>
+          </div>
+          <div data-reveal style={{ ["--d" as string]: "150ms" }} className="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+            <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          </div>
         </div>
 
-        <div data-reveal style={{ ["--d" as string]: "150ms" }} className="flex flex-col justify-between gap-6">
-          <div>
-            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-green-dark sm:text-[32px] lg:text-[40px]">Quem somos?</h2>
-            <p className="mt-4 text-[17px] leading-[26px] text-cm-dark lg:text-[18px] lg:leading-[28px]">{ABOUT.text}</p>
-            <p className="mt-3 text-[15px] leading-[24px] text-cm-text lg:text-[16px]">
-              Desde 2006 desenvolvemos e produzimos pulseiras, etiquetas e soluções de identificação, com fábrica própria e mais de 10 mil produtos por mês.
-            </p>
+        {/* Bloco 2: imagem à esquerda, texto à direita */}
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[18px] lg:order-1">
+            <img src="/img/equipe.jpg" alt="Equipe da Camasso" loading="lazy" className="absolute inset-0 size-full object-cover" />
           </div>
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {CARDS.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col justify-between gap-4 rounded-[18px] bg-white p-5 shadow-[0_2px_14px_rgba(6,31,30,0.05)] lg:min-h-[132px]">
-                <span className="flex size-10 items-center justify-center rounded-full bg-cm-green-dark text-white">
-                  <Icon size={19} strokeWidth={1.8} />
-                </span>
-                <span className="text-[14px] font-medium leading-[20px] text-cm-dark">{label}</span>
+          <div data-reveal style={{ ["--d" as string]: "150ms" }} className="lg:order-2 lg:max-w-[460px]">
+            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
+              <span className="text-cm-green-dark">Nosso propósito.</span>
+            </h2>
+            <p className="mt-4 text-[16px] leading-[25px] text-cm-dark">
+              Levar identificação com qualidade e agilidade para quem opera, produz e atende: da pulseira à impressora, do projeto à entrega.
+            </p>
+            <p className="mt-3 text-[15px] leading-[24px] text-cm-text">
+              Investimos em tecnologia e processos certificados ISO 9001, 14001 e 45001 para entregar o mesmo padrão em cada pedido.
+            </p>
+            <Cta href="#contato">Fale conosco</Cta>
+          </div>
+        </div>
+
+        {/* Números */}
+        <div>
+          <h2 data-reveal className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
+            <span className="text-cm-green-dark">Nossos números.</span>
+          </h2>
+          <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {NUMBERS.map((n, i) => (
+              <li
+                key={n.small}
+                data-reveal="card"
+                style={{ ["--d" as string]: `${i * 70}ms` }}
+                className={`flex min-h-[110px] flex-col justify-between rounded-[14px] p-5 lg:min-h-[130px] ${n.dark ? "bg-cm-dark text-white" : "bg-cm-green text-cm-dark"}`}
+              >
+                <span className="text-[30px] font-semibold leading-none tracking-[-0.02em] lg:text-[38px]">{n.big}</span>
+                <span className="text-[13px] leading-[18px] opacity-80">{n.small}</span>
               </li>
             ))}
           </ul>
