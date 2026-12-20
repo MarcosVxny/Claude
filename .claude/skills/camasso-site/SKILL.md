@@ -1,0 +1,44 @@
+---
+name: camasso-site
+description: Atualiza o site da Camasso (pasta camasso/, Next.js) seguindo o padrão visual e de estrutura já aprovado pelo Marcos: seções da home, regra de títulos, espaçamento, cores, animações. Usar quando pedirem para ajustar, criar ou entregar qualquer parte do site da Camasso. Ao terminar, a própria skill se atualiza com as novas regras.
+---
+
+# Skill: site da Camasso
+
+Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, `trailingSlash`, React 19, Tailwind v4, lucide-react, Inter). Branch de trabalho: a que a sessão indicar (nunca criar PR sem pedido). Idioma: português do Brasil. O Marcos quer ver o resultado, não explicações longas.
+
+## Fluxo padrão de cada pedido
+1. Ler o arquivo da seção em `camasso/src/components/sections/` antes de editar. Textos e dados ficam em `data.ts`; imagens em `camasso/public/img/`.
+2. Editar. Seguir o mockup do Marcos **à risca** quando houver (ele já reclamou de desvio). Em dúvida real, escolher o mais próximo do mockup e dizer o que foi interpretado.
+3. Rodar `bash .claude/skills/camasso-site/scripts/entrega.sh vNN` (tsc + build + zip). Para ver o resultado: `node .claude/skills/camasso-site/scripts/shot.js camasso/out / <saida.png> 1920 1` (também 390 para celular). Olhar a imagem antes de dizer que está pronto.
+4. Commitar com os trailers da sessão, dar push na branch, enviar o zip (`camasso-site-fase1-vNN.zip`, numeração sequencial) com `SendUserFile`. Manter `git status` limpo (zips ficam na pasta de rascunho, nunca no repositório).
+5. **Atualizar esta skill** (seção "Regras aprovadas" e "Estado atual") se o pedido criou ou mudou uma regra. Commitar junto.
+
+Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
+
+## Regras aprovadas (não quebrar)
+- **Cores**: verde `#0fb34b` (`cm-green`), verde botão `#008542` (`cm-green-dark`), escuro `#0a2a2a` (`cm-dark`), rodapé `#061f1e`, fundo `#f4f8f6` (`cm-muted`). O site inteiro usa o fundo cinza-esverdado `cm-muted`; sem alternar branco/cinza entre seções. Sem pastéis aleatórios; cards brancos sobre o fundo.
+- **Títulos de seção**: componente `SectionTitle` (parte em destaque verde, negrito + resto em cinza, alinhado à esquerda na margem do container). Variantes: `description` (texto abaixo, máx. 50% da largura, no máximo 2 linhas), `aside` (conteúdo à direita), `center` e `big` (Outsourcing). Nunca criar `h2` solto fora desse padrão sem pedido.
+- **Descrições sob título**: curtas (≈ 2 linhas), nunca com palavra solta na última linha.
+- **Margens**: `.cm-container` (gutter `clamp(15px,4.1vw,78px)`). Carrosséis têm o primeiro card alinhado à margem (`scrollPaddingInline`) e o último cortado na borda.
+- **Espaçamento vertical**: `.cm-section` com padding 34px (mobile) / 46px (desktop); primeira seção após o Hero e última antes do rodapé com respiro maior. Setas de carrossel ficam dentro do respiro (`lg:-mb-12`), sem aumentar o espaço.
+- **Sem**: etiquetas/“eyebrow” acima de títulos, gamificação, barras de progresso, temporizadores, textura exagerada, numeração em círculo, “Fase”.
+- **Header**: fixo, transparente sobre o Hero (texto branco), vidro branco ao rolar; logo isolada à esquerda, menu à direita; “Contato” com submenu (Suporte, Área do cliente, Trabalhe conosco); sem barra de horário.
+- **Hero**: vídeo em loop com overlay e só o botão “Conhecer soluções” + botão de pausa. Sem textos rotativos.
+- **Animações**: entrada ao rolar via `data-reveal` (+ `ScrollReveal`), cards com `data-reveal="card"`, linha do tempo com luz correndo. **Sem** efeito de subir no hover dos cards (causava tremor ao rolar). Respeitar `prefers-reduced-motion`.
+- **Texto da empresa**: primeira pessoa do plural (“Somos…”, “Atendemos…”).
+- **Dados reais**: WhatsApp +55 11 97536-1817, tel. (11) 5567-7200, comercial@camasso.com.br, Estrada dos Romeiros 2008, Vila São Silvestre, Barueri-SP 04378-000, CNPJ 10.822.670/0001-47, seg–sex 8h–18h, área do cliente https://camasso.tomticket.com/, vagas https://www.linkedin.com/company/camasso/jobs/. Fundação 2006. Não inventar dados novos; marcar rascunho quando for texto de exemplo.
+
+## Ordem da home (`app/page.tsx`)
+Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segmentos (carrossel estilo Apple TV, 11 banners 16:9; título + descrição + 8 ícones decorativos à direita) → Outsourcing (título grande central + descrição + banner de imagem) → Quem somos (foto à esquerda; título, 2 parágrafos, 3 cards com ícone) → Linha do tempo (10 marcos 2006–2026, carrossel horizontal com linha contínua e setas) → Blog (cards de exemplo) → Contato (texto + formulário que monta mensagem de WhatsApp) → Rodapé.
+
+## Estado atual / pendências
+- Imagem do Outsourcing ainda é cinza (`ImagePlaceholder`). Blog com textos de exemplo e link `/blog/` inexistente.
+- Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
+- FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
+- Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
+- Última versão entregue: v46.
+
+## Ferramentas
+- `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
+- `scripts/entrega.sh vNN`: `tsc --noEmit`, `next build` e zip em `$SCRATCH` (padrão `/tmp/claude-0/s/242978703464/scratchpad`) sem `node_modules`, `.next`, `out`.
