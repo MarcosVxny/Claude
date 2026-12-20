@@ -48,7 +48,7 @@ export function Timeline() {
         ref={track}
         onScroll={update}
         data-reveal="line"
-        className="cm-container no-scrollbar overflow-x-auto scroll-smooth"
+        className="cm-container no-scrollbar overflow-x-auto overflow-y-hidden scroll-smooth"
         style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}
       >
         <ol className="relative flex w-max snap-x pr-[30vw]">

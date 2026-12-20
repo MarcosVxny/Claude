@@ -51,7 +51,7 @@ export function AppleCarousel({
       <ul
         ref={track}
         onScroll={update}
-        className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 lg:gap-5"
+        className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-2 lg:gap-5"
         style={{ scrollPaddingInline: "clamp(15px, 4.1vw, 78px)" }}
       >
         {children}
