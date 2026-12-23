@@ -68,7 +68,16 @@ export function About() {
             />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
+/** Valores e números: vêm depois da linha do tempo na home. */
+export function AboutValues() {
+  return (
+    <section id="valores" className="cm-section bg-cm-muted">
+      <div className="cm-container flex flex-col gap-14 lg:gap-20">
         {/* Nossos valores */}
         <div>
           <h2 data-reveal className="text-center text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">

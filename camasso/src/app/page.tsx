@@ -3,7 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Solutions } from "@/components/sections/Solutions";
 import { Segments } from "@/components/sections/Segments";
 import { Outsourcing } from "@/components/sections/Outsourcing";
-import { About } from "@/components/sections/About";
+import { About, AboutValues } from "@/components/sections/About";
 import { Timeline } from "@/components/sections/Timeline";
 import { Blog } from "@/components/sections/Blog";
 import { ContactForm } from "@/components/sections/ContactForm";
@@ -21,6 +21,7 @@ export default function Home() {
         <Outsourcing />
         <About />
         <Timeline />
+        <AboutValues />
         <Blog />
         <ContactForm />
       </main>

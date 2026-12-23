@@ -23,7 +23,12 @@ export function Timeline() {
 
   return (
     <section id="historia" className="cm-section bg-cm-muted">
-      <SectionTitle lead="Linha do tempo." center />
+      <SectionTitle
+        lead="Linha do tempo."
+        rest="Vinte anos evoluindo."
+        center
+        description="De 2006 até hoje, cada etapa ampliou o que entregamos: mais produtos, mais tecnologia e mais proximidade com a operação de quem atendemos."
+      />
 
       <div className="cm-container" data-reveal>
         <div className="no-scrollbar overflow-x-auto overflow-y-hidden ">
