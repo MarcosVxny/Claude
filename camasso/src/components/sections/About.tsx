@@ -111,6 +111,9 @@ export function AboutValues() {
               </li>
             ))}
           </ul>
+          <p data-reveal className="mx-auto mt-6 max-w-[520px] text-pretty text-center text-[15px] leading-[23px] text-cm-text lg:mt-8 lg:text-[16px] lg:leading-[25px]">
+            Eficiência, segurança e inovação no dia a dia de um time que cuida de cada entrega, da produção ao pós-venda.
+          </p>
           <ul className="mx-auto mt-6 grid max-w-[1000px] grid-cols-3 gap-3 xl:hidden">
             {PHOTOS.map((f) => (
               <li key={f.src} data-reveal="card" className="aspect-square overflow-hidden rounded-[14px]">
