@@ -13,6 +13,16 @@ const STATS = [
   { big: "800+", small: "parceiros em todo o país" },
 ];
 
+type Photo = { src: string; alt: string; pos: string; size: string; rot: string; ratio: string };
+const PHOTOS: Photo[] = [
+  { src: "fachada-drone", alt: "Sede da Camasso em Barueri", pos: "left-[3%] top-[0px]", size: "w-[150px] 2xl:w-[200px]", rot: "-rotate-[7deg]", ratio: "aspect-[4/3]" },
+  { src: "feira-estande", alt: "Estande da Camasso em feira", pos: "left-0 top-[150px] 2xl:top-[160px]", size: "w-[110px] 2xl:w-[140px]", rot: "rotate-[6deg]", ratio: "aspect-[3/4]" },
+  { src: "fabrica-selfie", alt: "Equipe da fábrica da Camasso", pos: "left-[9%] top-[235px] 2xl:top-[250px]", size: "w-[140px] 2xl:w-[190px]", rot: "-rotate-[5deg]", ratio: "aspect-[4/3]" },
+  { src: "feira-equipe", alt: "Equipe Camasso em feira", pos: "right-[6%] top-[0px]", size: "w-[115px] 2xl:w-[150px]", rot: "rotate-[7deg]", ratio: "aspect-[3/4]" },
+  { src: "escritorio-azul", alt: "Equipe do escritório da Camasso", pos: "right-0 top-[140px] 2xl:top-[150px]", size: "w-[120px] 2xl:w-[155px]", rot: "-rotate-[6deg]", ratio: "aspect-[3/4]" },
+  { src: "equipe-rosa", alt: "Equipe da fábrica da Camasso", pos: "right-[9%] top-[225px] 2xl:top-[235px]", size: "w-[110px] 2xl:w-[140px]", rot: "rotate-[5deg]", ratio: "aspect-[3/4]" },
+];
+
 const VALUES = [
   { title: "Eficiência", bg: "bg-cm-green", text: "Otimizamos os processos do cliente para reduzir custo e ganhar tempo em cada etapa." },
   { title: "Segurança", bg: "bg-cm-green-dark", text: "Garantimos a integridade dos dados e a rastreabilidade da identificação do começo ao fim." },
@@ -79,11 +89,16 @@ export function AboutValues() {
     <section id="valores" className="cm-section bg-cm-muted">
       <div className="cm-container flex flex-col gap-14 lg:gap-20">
         {/* Nossos valores */}
-        <div>
+        <div className="relative xl:min-h-[420px]">
+          {PHOTOS.map((f, i) => (
+            <div key={f.src} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }} className={`absolute hidden xl:block ${f.pos} ${f.size}`}>
+              <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className={`${f.ratio} ${f.rot} w-full rounded-[16px] object-cover shadow-[0_12px_32px_rgba(6,31,30,0.18)]`} />
+            </div>
+          ))}
           <h2 data-reveal className="text-center text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
             <span className="text-cm-green-dark">Nossos valores.</span>
           </h2>
-          <ul className="mx-auto mt-6 grid max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
+          <ul className="mx-auto mt-6 grid max-w-[1000px] xl:max-w-[700px] 2xl:max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
             {VALUES.map((v, i) => (
               <li
                 key={v.title}
@@ -93,6 +108,13 @@ export function AboutValues() {
               >
                 <h3 className="text-[22px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
                 <p className="mt-4 text-[15px] leading-[22px] text-white/90">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+          <ul className="mx-auto mt-6 grid max-w-[1000px] grid-cols-3 gap-3 xl:hidden">
+            {PHOTOS.map((f) => (
+              <li key={f.src} data-reveal="card" className="aspect-square overflow-hidden rounded-[14px]">
+                <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className="size-full object-cover" />
               </li>
             ))}
           </ul>
