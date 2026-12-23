@@ -1,11 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
-import { ABOUT } from "./data";
 
 const NUMBERS = [
   { big: "2006", small: "ano de fundação", dark: true },
   { big: "+10 mil", small: "produtos por mês", dark: false },
   { big: "3", small: "certificações ISO", dark: false },
   { big: "Brasil", small: "atendimento nacional", dark: true },
+];
+
+const STATS = [
+  { big: "20 anos", small: "de experiência em identificação" },
+  { big: "2.500+", small: "clientes atendidos" },
+  { big: "800+", small: "parceiros em todo o país" },
 ];
 
 const VALUES = [
@@ -33,14 +38,16 @@ export function About() {
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <div data-reveal>
             <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
-              <span className="text-cm-green-dark">Quem somos.</span> Uma história em movimento.
+              <span className="text-cm-green-dark">Quem somos.</span> Uma história que identifica.
             </h2>
-            <p className="mt-4 text-[16px] leading-[25px] text-cm-dark">{ABOUT.text}</p>
-            <p className="mt-3 text-[15px] leading-[24px] text-cm-text">
-              Desde 2006 desenvolvemos e produzimos pulseiras, etiquetas e soluções de identificação, com fábrica própria em Barueri, SP.
+            <p className="mt-4 text-[16px] leading-[25px] text-cm-dark">
+              A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos.
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-6 border-t border-cm-dark/10 pt-6">
-              {ABOUT.stats.map((s) => (
+            <p className="mt-3 text-[15px] leading-[24px] text-cm-text">
+              Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
+            </p>
+            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-cm-dark/10 pt-6">
+              {STATS.map((s) => (
                 <div key={s.big}>
                   <span className="mb-2 block h-[2px] w-5 bg-cm-green" />
                   <p className="text-[20px] font-semibold text-cm-dark">{s.big}</p>
@@ -48,7 +55,7 @@ export function About() {
                 </div>
               ))}
             </div>
-            <Cta href="#contato">Fale conosco</Cta>
+            <Cta href="#historia">Ver nossa história</Cta>
           </div>
           <div data-reveal style={{ ["--d" as string]: "150ms" }} className="relative aspect-video overflow-hidden rounded-[18px] bg-cm-dark">
             <iframe
