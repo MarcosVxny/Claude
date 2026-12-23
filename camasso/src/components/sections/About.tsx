@@ -8,6 +8,12 @@ const NUMBERS = [
   { big: "Brasil", small: "atendimento nacional", dark: true },
 ];
 
+const VALUES = [
+  { title: "Eficiência", bg: "bg-cm-green", text: "Otimizamos os processos do cliente para reduzir custo e ganhar tempo em cada etapa." },
+  { title: "Segurança", bg: "bg-cm-green-dark", text: "Garantimos a integridade dos dados e a rastreabilidade da identificação do começo ao fim." },
+  { title: "Inovação", bg: "bg-cm-dark", text: "Evoluímos as soluções continuamente, acompanhando a tecnologia e a necessidade de cada operação." },
+];
+
 function Cta({ href, children }: { href: string; children: string }) {
   return (
     <a href={href} className="mt-6 inline-flex items-center gap-2">
@@ -44,14 +50,7 @@ export function About() {
             </div>
             <Cta href="#contato">Fale conosco</Cta>
           </div>
-          <div data-reveal style={{ ["--d" as string]: "150ms" }} className="relative aspect-[16/10] overflow-hidden rounded-[18px]">
-            <img src={ABOUT.image} alt="Fachada da sede da Camasso em Barueri" loading="lazy" className="absolute inset-0 size-full object-cover" />
-          </div>
-        </div>
-
-        {/* Bloco 2: vídeo à esquerda, texto à direita */}
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal className="relative aspect-video overflow-hidden rounded-[18px] bg-cm-dark lg:order-1">
+          <div data-reveal style={{ ["--d" as string]: "150ms" }} className="relative aspect-video overflow-hidden rounded-[18px] bg-cm-dark">
             <iframe
               src="https://www.youtube-nocookie.com/embed/dSWs_wKD3kk?rel=0"
               title="Vídeo institucional da Camasso"
@@ -61,18 +60,26 @@ export function About() {
               className="absolute inset-0 size-full border-0"
             />
           </div>
-          <div data-reveal style={{ ["--d" as string]: "150ms" }} className="lg:order-2 lg:max-w-[460px]">
-            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
-              <span className="text-cm-green-dark">Nosso propósito.</span>
-            </h2>
-            <p className="mt-4 text-[16px] leading-[25px] text-cm-dark">
-              Levar identificação com qualidade e agilidade para quem opera, produz e atende: da pulseira à impressora, do projeto à entrega.
-            </p>
-            <p className="mt-3 text-[15px] leading-[24px] text-cm-text">
-              Investimos em tecnologia e processos certificados ISO 9001, 14001 e 45001 para entregar o mesmo padrão em cada pedido.
-            </p>
-            <Cta href="#contato">Fale conosco</Cta>
-          </div>
+        </div>
+
+        {/* Nossos valores */}
+        <div>
+          <h2 data-reveal className="text-center text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
+            <span className="text-cm-green-dark">Nossos valores.</span>
+          </h2>
+          <ul className="mx-auto mt-6 grid max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
+            {VALUES.map((v, i) => (
+              <li
+                key={v.title}
+                data-reveal="card"
+                style={{ ["--d" as string]: `${i * 70}ms` }}
+                className={`flex flex-col items-center rounded-[22px] px-6 py-8 text-center text-white ${v.bg}`}
+              >
+                <h3 className="text-[22px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
+                <p className="mt-4 text-[15px] leading-[22px] text-white/90">{v.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Números */}
