@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SectionTitle } from "./SectionTitle";
 
 const ITEMS: { year: string; title: string; text: string }[] = [
@@ -18,11 +18,50 @@ const ITEMS: { year: string; title: string; text: string }[] = [
 
 export function Timeline() {
   const [active, setActive] = useState<number | null>(null);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [restart, setRestart] = useState(0);
+  const section = useRef<HTMLElement>(null);
+
+  // Detecta quando a seção está na tela.
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Automático: ao chegar, começa na primeira data e avança a cada 5s. Parado enquanto o mouse está sobre uma data.
+  useEffect(() => {
+    if (!inView) {
+      setActive(null);
+      setPaused(false);
+      return;
+    }
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (active === null) {
+      setActive(0);
+      return;
+    }
+    const t = setTimeout(() => setActive((a) => ((a ?? 0) + 1) % ITEMS.length), 5000);
+    return () => clearTimeout(t);
+  }, [inView, paused, active, restart]);
+
+  const enter = (n: number) => {
+    setPaused(true);
+    setActive(n);
+  };
+  const leave = () => {
+    setPaused(false);
+    setActive(0);
+    setRestart((r) => r + 1);
+  };
   const x = (n: number) => 6 + (n * 88) / (ITEMS.length - 1);
   const cur = active === null ? null : ITEMS[active];
 
   return (
-    <section id="historia" className="cm-section bg-cm-muted">
+    <section ref={section} id="historia" className="cm-section bg-cm-muted">
       <SectionTitle
         lead="Linha do tempo."
         rest="Vinte anos evoluindo."
@@ -64,11 +103,11 @@ export function Timeline() {
                 <button
                   key={i.year}
                   type="button"
-                  onMouseEnter={() => setActive(n)}
-                  onFocus={() => setActive(n)}
-                  onMouseLeave={() => setActive(null)}
-                  onBlur={() => setActive(null)}
-                  onClick={() => setActive(n)}
+                  onMouseEnter={() => enter(n)}
+                  onFocus={() => enter(n)}
+                  onMouseLeave={leave}
+                  onBlur={leave}
+                  onClick={() => enter(n)}
                   aria-pressed={on}
                   className={`absolute -translate-x-1/2 whitespace-nowrap rounded-md px-3 py-1.5 text-[17px] font-medium transition-colors duration-300 ${
                     n % 2 === 0 ? "top-[118px]" : "top-[204px]"
