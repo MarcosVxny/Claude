@@ -24,7 +24,7 @@ Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que 
 - **Espaçamento vertical**: `.cm-section` com padding 34px (mobile) / 46px (desktop); primeira seção após o Hero e última antes do rodapé com respiro maior. Setas de carrossel ficam dentro do respiro (`lg:-mb-12`), sem aumentar o espaço.
 - **Sem**: etiquetas/“eyebrow” acima de títulos, gamificação, barras de progresso, temporizadores, textura exagerada, numeração em círculo, “Fase”.
 - **Header**: fixo, transparente sobre o Hero (texto branco), vidro branco ao rolar; logo isolada à esquerda, menu à direita; “Contato” com submenu (Suporte, Área do cliente, Trabalhe conosco); sem barra de horário.
-- **Hero**: vídeo em loop com overlay e só o botão “Conhecer soluções” + botão de pausa. Sem textos rotativos.
+- **Hero**: vídeo em loop (1080p, 60 fps, ~18 MB; reprocessado do original 720p/24fps, que é o único arquivo-fonte: para nitidez real, pedir o vídeo original do drone em 4K) com overlay e só o botão “Conhecer soluções” + botão de pausa. Sem textos rotativos.
 - **Animações**: entrada ao rolar via `data-reveal` (+ `ScrollReveal`), cards com `data-reveal="card"`, linha do tempo com luz correndo. **Sem** efeito de subir no hover dos cards (causava tremor ao rolar). Respeitar `prefers-reduced-motion`.
 - **Texto da empresa**: primeira pessoa do plural (“Somos…”, “Atendemos…”).
 - **Dados reais**: WhatsApp +55 11 97536-1817, tel. (11) 5567-7200, comercial@camasso.com.br, Estrada dos Romeiros 2008, Vila São Silvestre, Barueri-SP 04378-000, CNPJ 10.822.670/0001-47, seg–sex 8h–18h, área do cliente https://camasso.tomticket.com/, vagas https://www.linkedin.com/company/camasso/jobs/. Fundação 2006. Não inventar dados novos; marcar rascunho quando for texto de exemplo.
@@ -37,7 +37,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v61.
+- Última versão entregue: v62.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
