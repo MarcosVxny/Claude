@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SectionTitle } from "./SectionTitle";
 
 const ITEMS: { year: string; title: string; text: string }[] = [
   { year: "2006", title: "Nascimento da Camasso", text: "Primeiro escritório." },
@@ -23,16 +22,14 @@ export function Timeline() {
 
   return (
     <section id="historia" className="cm-section bg-cm-muted">
-      <SectionTitle lead="Mais de 20 anos" rest="de história." />
-
       <div className="cm-container" data-reveal>
-        <div className="no-scrollbar overflow-x-auto overflow-y-hidden rounded-[22px] bg-cm-dark bg-[radial-gradient(ellipse_at_70%_20%,rgba(15,179,75,0.22),transparent_60%)]">
+        <div className="no-scrollbar overflow-x-auto overflow-y-hidden ">
           <div className="relative mx-auto h-[340px] min-w-[860px] max-w-[1300px]">
             {/* Card acima da linha */}
             <div
               key={active}
               aria-live="polite"
-              className="tl-card absolute top-6 z-20 w-[300px] -translate-x-1/2 rounded-[16px] bg-white p-5 text-left shadow-[0_18px_44px_rgba(0,0,0,0.35)]"
+              className="tl-card absolute top-6 z-20 w-[300px] -translate-x-1/2 rounded-[16px] bg-white p-5 text-left shadow-[0_18px_44px_rgba(6,31,30,0.18)] ring-1 ring-black/5"
               style={{ left: `clamp(166px, ${x(active)}%, calc(100% - 166px))` }}
             >
               <p className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{cur.year}</p>
@@ -41,10 +38,10 @@ export function Timeline() {
             </div>
 
             {/* Linha */}
-            <span aria-hidden className="absolute inset-x-[3%] top-[222px] h-[4px] rounded-full bg-gradient-to-r from-cm-green/10 via-cm-green to-cm-green/10 shadow-[0_0_18px_rgba(15,179,75,0.6)]" />
+            <span aria-hidden className="absolute inset-x-[3%] top-[222px] h-[4px] rounded-full bg-gradient-to-r from-cm-green/10 via-cm-green to-cm-green/10 shadow-[0_0_14px_rgba(15,179,75,0.35)]" />
             <span
               aria-hidden
-              className="absolute top-[216px] z-10 size-4 -translate-x-1/2 rounded-full bg-[#b8f5cf] shadow-[0_0_14px_rgba(184,245,207,0.9)] transition-[left] duration-500 ease-out motion-reduce:transition-none"
+              className="absolute top-[216px] z-10 size-4 -translate-x-1/2 rounded-full bg-cm-green ring-4 ring-cm-green/25 transition-[left] duration-500 ease-out motion-reduce:transition-none"
               style={{ left: `${x(active)}%` }}
             />
 
@@ -61,7 +58,7 @@ export function Timeline() {
                   aria-pressed={on}
                   className={`absolute -translate-x-1/2 whitespace-nowrap rounded-md px-3 py-1.5 text-[17px] font-medium transition-colors duration-300 ${
                     n % 2 === 0 ? "top-[168px]" : "top-[254px]"
-                  } ${on ? "bg-cm-green text-white" : "text-white/55 hover:text-white"}`}
+                  } ${on ? "bg-cm-green text-white" : "text-cm-dark/55 hover:text-cm-dark"}`}
                   style={{ left: `${x(n)}%` }}
                 >
                   {i.year}
