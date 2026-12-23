@@ -49,10 +49,17 @@ export function About() {
           </div>
         </div>
 
-        {/* Bloco 2: imagem à esquerda, texto à direita */}
+        {/* Bloco 2: vídeo à esquerda, texto à direita */}
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[18px] lg:order-1">
-            <img src="/img/equipe.jpg" alt="Equipe da Camasso" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <div data-reveal className="relative aspect-video overflow-hidden rounded-[18px] bg-cm-dark lg:order-1">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/dSWs_wKD3kk?rel=0"
+              title="Vídeo institucional da Camasso"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 size-full border-0"
+            />
           </div>
           <div data-reveal style={{ ["--d" as string]: "150ms" }} className="lg:order-2 lg:max-w-[460px]">
             <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
