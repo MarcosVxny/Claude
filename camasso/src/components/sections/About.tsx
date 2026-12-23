@@ -1,12 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 
-const NUMBERS = [
-  { big: "2006", small: "ano de fundação", dark: true },
-  { big: "+10 mil", small: "produtos por mês", dark: false },
-  { big: "3", small: "certificações ISO", dark: false },
-  { big: "Brasil", small: "atendimento nacional", dark: true },
-];
-
 const STATS = [
   { big: "20 anos", small: "de experiência em identificação" },
   { big: "2.500+", small: "clientes atendidos" },
@@ -118,26 +111,6 @@ export function AboutValues() {
             {PHOTOS.map((f) => (
               <li key={f.src} data-reveal="card" className="aspect-square overflow-hidden rounded-[14px]">
                 <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className="size-full object-cover" />
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Números */}
-        <div>
-          <h2 data-reveal className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
-            <span className="text-cm-green-dark">Nossos números.</span>
-          </h2>
-          <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-            {NUMBERS.map((n, i) => (
-              <li
-                key={n.small}
-                data-reveal="card"
-                style={{ ["--d" as string]: `${i * 70}ms` }}
-                className={`flex min-h-[110px] flex-col justify-between rounded-[14px] p-5 lg:min-h-[130px] ${n.dark ? "bg-cm-dark text-white" : "bg-cm-green text-cm-dark"}`}
-              >
-                <span className="text-[30px] font-semibold leading-none tracking-[-0.02em] lg:text-[38px]">{n.big}</span>
-                <span className="text-[13px] leading-[18px] opacity-80">{n.small}</span>
               </li>
             ))}
           </ul>
