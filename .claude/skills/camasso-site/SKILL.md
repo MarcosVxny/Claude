@@ -37,7 +37,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v55.
+- Última versão entregue: v56.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

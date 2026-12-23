@@ -30,29 +30,29 @@ export function Timeline() {
         description="De 2006 até hoje, cada etapa ampliou o que entregamos: mais produtos, mais tecnologia e mais proximidade com a operação de quem atendemos."
       />
 
-      <div className="cm-container" data-reveal>
+      <div className="cm-container -mt-4 lg:-mt-6" data-reveal>
         <div className="no-scrollbar overflow-x-auto overflow-y-hidden ">
-          <div className="relative mx-auto h-[340px] min-w-[860px] max-w-[1300px]">
+          <div className="relative mx-auto h-[250px] min-w-[860px] max-w-[1300px]">
             {/* Card acima da linha */}
             {cur && active !== null && (
             <div
               key={active}
               aria-live="polite"
-              className="tl-card absolute top-6 z-20 w-[300px] -translate-x-1/2 rounded-[16px] bg-white p-5 text-left shadow-[0_18px_44px_rgba(6,31,30,0.18)] ring-1 ring-black/5"
+              className="tl-card absolute top-0 z-20 w-[300px] -translate-x-1/2 rounded-[16px] bg-white p-4 text-left shadow-[0_18px_44px_rgba(6,31,30,0.18)] ring-1 ring-black/5"
               style={{ left: `clamp(166px, ${x(active)}%, calc(100% - 166px))` }}
             >
-              <p className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{cur.year}</p>
+              <p className="text-[22px] font-semibold leading-none tracking-[-0.02em] text-cm-green-dark">{cur.year}</p>
               <h3 className="mt-2 text-[16px] font-semibold leading-[21px] text-cm-dark">{cur.title}</h3>
               <p className="mt-1.5 text-[14px] leading-[21px] text-cm-text">{cur.text}</p>
             </div>
             )}
 
             {/* Linha */}
-            <span aria-hidden className="absolute inset-x-[3%] top-[222px] h-[4px] rounded-full bg-gradient-to-r from-cm-green/10 via-cm-green to-cm-green/10 shadow-[0_0_14px_rgba(15,179,75,0.35)]" />
+            <span aria-hidden className="absolute inset-x-[3%] top-[172px] h-[4px] rounded-full bg-gradient-to-r from-cm-green/10 via-cm-green to-cm-green/10 shadow-[0_0_14px_rgba(15,179,75,0.35)]" />
             {active !== null && (
             <span
               aria-hidden
-              className="absolute top-[216px] z-10 size-4 -translate-x-1/2 rounded-full bg-cm-green ring-4 ring-cm-green/25 transition-[left] duration-500 ease-out motion-reduce:transition-none"
+              className="absolute top-[166px] z-10 size-4 -translate-x-1/2 rounded-full bg-cm-green ring-4 ring-cm-green/25 transition-[left] duration-500 ease-out motion-reduce:transition-none"
               style={{ left: `${x(active)}%` }}
             />
             )}
@@ -71,7 +71,7 @@ export function Timeline() {
                   onClick={() => setActive(n)}
                   aria-pressed={on}
                   className={`absolute -translate-x-1/2 whitespace-nowrap rounded-md px-3 py-1.5 text-[17px] font-medium transition-colors duration-300 ${
-                    n % 2 === 0 ? "top-[168px]" : "top-[254px]"
+                    n % 2 === 0 ? "top-[118px]" : "top-[204px]"
                   } ${on ? "bg-cm-green text-white" : "text-cm-dark/55 hover:text-cm-dark"}`}
                   style={{ left: `${x(n)}%` }}
                 >
