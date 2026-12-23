@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SectionTitle } from "./SectionTitle";
 
 const ITEMS: { year: string; title: string; text: string }[] = [
   { year: "2006", title: "Nascimento da Camasso", text: "Primeiro escritório." },
@@ -16,16 +17,19 @@ const ITEMS: { year: string; title: string; text: string }[] = [
 ];
 
 export function Timeline() {
-  const [active, setActive] = useState(ITEMS.length - 1);
+  const [active, setActive] = useState<number | null>(null);
   const x = (n: number) => 6 + (n * 88) / (ITEMS.length - 1);
-  const cur = ITEMS[active];
+  const cur = active === null ? null : ITEMS[active];
 
   return (
     <section id="historia" className="cm-section bg-cm-muted">
+      <SectionTitle lead="Linha do tempo." center />
+
       <div className="cm-container" data-reveal>
         <div className="no-scrollbar overflow-x-auto overflow-y-hidden ">
           <div className="relative mx-auto h-[340px] min-w-[860px] max-w-[1300px]">
             {/* Card acima da linha */}
+            {cur && active !== null && (
             <div
               key={active}
               aria-live="polite"
@@ -36,14 +40,17 @@ export function Timeline() {
               <h3 className="mt-2 text-[16px] font-semibold leading-[21px] text-cm-dark">{cur.title}</h3>
               <p className="mt-1.5 text-[14px] leading-[21px] text-cm-text">{cur.text}</p>
             </div>
+            )}
 
             {/* Linha */}
             <span aria-hidden className="absolute inset-x-[3%] top-[222px] h-[4px] rounded-full bg-gradient-to-r from-cm-green/10 via-cm-green to-cm-green/10 shadow-[0_0_14px_rgba(15,179,75,0.35)]" />
+            {active !== null && (
             <span
               aria-hidden
               className="absolute top-[216px] z-10 size-4 -translate-x-1/2 rounded-full bg-cm-green ring-4 ring-cm-green/25 transition-[left] duration-500 ease-out motion-reduce:transition-none"
               style={{ left: `${x(active)}%` }}
             />
+            )}
 
             {/* Anos */}
             {ITEMS.map((i, n) => {
@@ -54,6 +61,8 @@ export function Timeline() {
                   type="button"
                   onMouseEnter={() => setActive(n)}
                   onFocus={() => setActive(n)}
+                  onMouseLeave={() => setActive(null)}
+                  onBlur={() => setActive(null)}
                   onClick={() => setActive(n)}
                   aria-pressed={on}
                   className={`absolute -translate-x-1/2 whitespace-nowrap rounded-md px-3 py-1.5 text-[17px] font-medium transition-colors duration-300 ${
