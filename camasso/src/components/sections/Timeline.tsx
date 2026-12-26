@@ -22,6 +22,8 @@ export function Timeline() {
   const [paused, setPaused] = useState(false);
   const [restart, setRestart] = useState(0);
   const section = useRef<HTMLElement>(null);
+  const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(idle.current), []);
 
   // Detecta quando a seção está na tela.
   useEffect(() => {
@@ -35,6 +37,7 @@ export function Timeline() {
   // Automático: ao chegar, começa na primeira data e avança a cada 5s. Parado enquanto o mouse está sobre uma data.
   useEffect(() => {
     if (!inView) {
+      clearTimeout(idle.current);
       setActive(null);
       setPaused(false);
       return;
@@ -49,13 +52,18 @@ export function Timeline() {
   }, [inView, paused, active, restart]);
 
   const enter = (n: number) => {
+    clearTimeout(idle.current);
     setPaused(true);
     setActive(n);
   };
+  // Ao tirar o mouse, mantém a data por 5s; depois volta para a primeira e retoma o automático.
   const leave = () => {
-    setPaused(false);
-    setActive(0);
-    setRestart((r) => r + 1);
+    clearTimeout(idle.current);
+    idle.current = setTimeout(() => {
+      setPaused(false);
+      setActive(0);
+      setRestart((r) => r + 1);
+    }, 5000);
   };
   const x = (n: number) => 6 + (n * 88) / (ITEMS.length - 1);
   const cur = active === null ? null : ITEMS[active];
