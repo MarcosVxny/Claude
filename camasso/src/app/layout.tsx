@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { ScrollReveal } from "@/components/sections/ScrollReveal";
-import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: "Camasso | Soluções em Identificação, Etiquetas e Impressão Térmica",
@@ -20,7 +19,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-full flex flex-col">
         {children}
         <ScrollReveal />
-        <WhatsAppFloat />
       </body>
     </html>
   );
