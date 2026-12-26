@@ -39,7 +39,6 @@ export function About() {
     <section id="sobre" className="cm-section bg-cm-muted">
       <SectionTitle
         center
-        big
         lead="Quem somos."
         rest="Uma história que identifica."
         description="A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos."
@@ -55,7 +54,7 @@ export function About() {
             className="absolute inset-0 size-full border-0"
           />
         </div>
-        <p data-reveal className="mx-auto mt-8 max-w-[700px] text-pretty text-center text-[15px] leading-[24px] text-cm-text lg:text-[16px] lg:leading-[25px]">
+        <p data-reveal className="mx-auto mt-8 max-w-[760px] text-pretty text-center text-[17px] leading-[26px] text-cm-text lg:text-[19px] lg:leading-[29px]">
           Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
         </p>
         <div data-reveal className="mt-8 grid w-full max-w-[760px] grid-cols-3 gap-4 border-t border-cm-dark/10 pt-8 text-center">
@@ -87,10 +86,10 @@ export function AboutValues() {
               <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className={`${f.ratio} ${f.rot} w-full rounded-[16px] object-cover shadow-[0_12px_32px_rgba(6,31,30,0.18)]`} />
             </div>
           ))}
-          <h2 data-reveal className="text-center text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
+          <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[44px] lg:text-[56px]">
             <span className="text-cm-green-dark">Nossos valores.</span>
           </h2>
-          <ul className="mx-auto mt-6 grid max-w-[1000px] xl:max-w-[700px] 2xl:max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
+          <ul className="mx-auto mt-8 grid max-w-[1000px] xl:max-w-[700px] 2xl:max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
             {VALUES.map((v, i) => (
               <li
                 key={v.title}
@@ -103,10 +102,10 @@ export function AboutValues() {
               </li>
             ))}
           </ul>
-          <p data-reveal className="mx-auto mt-6 max-w-[520px] text-pretty text-center text-[15px] leading-[23px] text-cm-text lg:mt-8 lg:text-[16px] lg:leading-[25px]">
+          <p data-reveal className="mx-auto mt-6 max-w-[560px] text-pretty text-center text-[17px] leading-[26px] text-cm-text lg:mt-8 lg:text-[19px] lg:leading-[29px]">
             Eficiência, segurança e inovação no dia a dia de um time que cuida de cada entrega, da produção ao pós-venda.
           </p>
-          <ul className="mx-auto mt-6 grid max-w-[1000px] grid-cols-3 gap-3 xl:hidden">
+          <ul className="mx-auto mt-8 grid max-w-[1000px] grid-cols-3 gap-3 xl:hidden">
             {PHOTOS.map((f) => (
               <li key={f.src} data-reveal="card" className="aspect-square overflow-hidden rounded-[14px]">
                 <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className="size-full object-cover" />

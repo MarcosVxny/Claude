@@ -8,7 +8,6 @@ export function SectionTitle({
   description,
   aside,
   center = false,
-  big = false,
   className = "",
 }: {
   lead: string;
@@ -16,19 +15,18 @@ export function SectionTitle({
   description?: string;
   aside?: ReactNode;
   center?: boolean;
-  big?: boolean;
   className?: string;
 }) {
   return (
-    <div data-reveal className={`cm-container mb-8 lg:mb-10 lg:flex lg:items-center lg:justify-between lg:gap-10 ${center ? "text-center" : ""}`}>
+    <div data-reveal className={`cm-container mb-10 lg:mb-12 lg:flex lg:items-center lg:justify-between lg:gap-10 ${center ? "text-center" : ""}`}>
       <div className={center ? "mx-auto" : "lg:min-w-0 lg:flex-1"}>
       <h2
-        className={`font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 ${big ? "text-[36px] sm:text-[48px] lg:text-[60px]" : "text-[26px] leading-[1.15] sm:text-[32px] lg:text-[40px]"} ${className}`}
+        className={`font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 text-[34px] sm:text-[44px] lg:text-[56px] ${className}`}
       >
         <span className="text-cm-green-dark">{lead}</span>{rest ? ` ${rest}` : ""}
       </h2>
       {description && (
-        <p className={`mt-4 text-pretty text-[15px] leading-[23px] text-cm-text lg:mt-5 ${center ? "mx-auto lg:max-w-[640px]" : "lg:max-w-[50%]"} lg:text-[16px] lg:leading-[25px]`}>{description}</p>
+        <p className={`mt-4 text-pretty text-[17px] leading-[26px] text-cm-text lg:mt-5 ${center ? "mx-auto lg:max-w-[720px]" : "lg:max-w-[55%]"} lg:text-[19px] lg:leading-[29px]`}>{description}</p>
       )}
       </div>
       {aside}
