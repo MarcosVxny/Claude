@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { SectionTitle } from "./SectionTitle";
 
 const STATS = [
   { big: "20 anos", small: "de experiência em identificação" },
@@ -36,40 +37,38 @@ function Cta({ href, children }: { href: string; children: string }) {
 export function About() {
   return (
     <section id="sobre" className="cm-section bg-cm-muted">
-      <div className="cm-container flex flex-col gap-14 lg:gap-20">
-        {/* Bloco 1: texto à esquerda, imagem à direita */}
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal>
-            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-cm-dark/55 sm:text-[32px] lg:text-[40px]">
-              <span className="text-cm-green-dark">Quem somos.</span> Uma história que identifica.
-            </h2>
-            <p className="mt-4 text-[16px] leading-[25px] text-cm-dark">
-              A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos.
-            </p>
-            <p className="mt-3 text-[15px] leading-[24px] text-cm-text">
-              Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
-            </p>
-            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-cm-dark/10 pt-6">
-              {STATS.map((s) => (
-                <div key={s.big}>
-                  <span className="mb-2 block h-[2px] w-5 bg-cm-green" />
-                  <p className="text-[20px] font-semibold text-cm-dark">{s.big}</p>
-                  <p className="mt-1 text-[13px] leading-[18px] text-cm-text">{s.small}</p>
-                </div>
-              ))}
+      <SectionTitle
+        center
+        big
+        lead="Quem somos."
+        rest="Uma história que identifica."
+        description="A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos."
+      />
+      <div className="cm-container flex flex-col items-center">
+        <div data-reveal className="relative aspect-video w-full max-w-[900px] overflow-hidden rounded-[22px] bg-cm-dark">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dSWs_wKD3kk?rel=0"
+            title="Vídeo institucional da Camasso"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+        </div>
+        <p data-reveal className="mx-auto mt-8 max-w-[700px] text-pretty text-center text-[15px] leading-[24px] text-cm-text lg:text-[16px] lg:leading-[25px]">
+          Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
+        </p>
+        <div data-reveal className="mt-8 grid w-full max-w-[760px] grid-cols-3 gap-4 border-t border-cm-dark/10 pt-8 text-center">
+          {STATS.map((s) => (
+            <div key={s.big} className="flex flex-col items-center">
+              <span className="mb-2 block h-[2px] w-5 bg-cm-green" />
+              <p className="text-[22px] font-semibold text-cm-dark lg:text-[26px]">{s.big}</p>
+              <p className="mt-1 text-[13px] leading-[18px] text-cm-text lg:text-[14px]">{s.small}</p>
             </div>
-            <Cta href="#historia">Ver nossa história</Cta>
-          </div>
-          <div data-reveal style={{ ["--d" as string]: "150ms" }} className="relative aspect-video overflow-hidden rounded-[18px] bg-cm-dark">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/dSWs_wKD3kk?rel=0"
-              title="Vídeo institucional da Camasso"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="absolute inset-0 size-full border-0"
-            />
-          </div>
+          ))}
+        </div>
+        <div data-reveal>
+          <Cta href="#historia">Ver nossa história</Cta>
         </div>
       </div>
     </section>

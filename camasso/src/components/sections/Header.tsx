@@ -23,16 +23,19 @@ export function Header() {
   // No topo: fundo transparente sobre o vídeo, com texto claro. Ao rolar: vidro branco translúcido.
   const light = !scrolled && !open;
   const ink = light ? "text-white" : "text-cm-dark";
+  const hh = scrolled ? "h-[60px]" : "h-[76px]";
   return (
-    <div className="fixed inset-x-0 top-0 z-50">
+    <div className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ${scrolled ? "px-[clamp(15px,4.1vw,78px)] pt-3" : ""}`}>
       <header
-        className={`transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+        className={`mx-auto transition-[background-color,box-shadow,backdrop-filter,max-width,border-radius] duration-500 ${
+          scrolled ? `max-w-[1180px] ${open ? "rounded-[28px]" : "rounded-full"}` : "max-w-full"
+        } ${
           light
             ? "bg-transparent"
-            : "bg-white/70 shadow-[0_4px_24px_rgba(6,31,30,0.08)] backdrop-blur-xl backdrop-saturate-150"
+            : "bg-white/75 shadow-[0_8px_30px_rgba(6,31,30,0.14)] backdrop-blur-xl backdrop-saturate-150"
         } ${open ? "!bg-white" : ""}`}
       >
-        <div className="cm-container flex h-[76px] items-center">
+        <div className={`cm-container flex ${hh} items-center transition-[height] duration-500 ${scrolled ? "!px-6" : ""}`}>
           <a href="/" className="flex shrink-0 items-center" aria-label="Camasso, página inicial">
             <img src="/img/brand/logo-camasso.png" alt="Camasso" className={`h-[34px] w-auto transition-[filter] duration-300 xl:h-[40px] ${light ? "brightness-0 invert" : ""}`} />
           </a>
@@ -43,7 +46,7 @@ export function Header() {
                   <li key={n.label} className="group relative">
                     <a
                       href={n.href}
-                      className={`flex h-[76px] items-center gap-1 border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none ${ink} transition-colors group-hover:border-cm-green group-focus-within:border-cm-green`}
+                      className={`flex ${hh} items-center gap-1 border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none ${ink} transition-colors group-hover:border-cm-green group-focus-within:border-cm-green`}
                     >
                       {n.label}
                       <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -62,7 +65,7 @@ export function Header() {
                   <li key={n.label}>
                     <a
                       href={n.href}
-                      className={`flex h-[76px] items-center border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none ${ink} transition-colors hover:border-cm-green`}
+                      className={`flex ${hh} items-center border-b-2 border-transparent pt-[2px] text-[15px] font-medium leading-none ${ink} transition-colors hover:border-cm-green`}
                     >
                       {n.label}
                     </a>

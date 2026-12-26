@@ -168,6 +168,12 @@
   }
   .cm-section {
     padding-block: 34px;
+    /* cada seção ocupa pelo menos 90% da altura da tela, com o conteúdo centralizado na vertical */
+    min-height: 90vh;
+    min-height: 90svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   @media (min-width: 1024px) {
     .cm-section {
