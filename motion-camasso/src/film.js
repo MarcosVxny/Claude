@@ -84,8 +84,6 @@ function draw(t) {
   const show = cut?.title ? span(t, cut.t + .08, cut.t + .35) : 0;
   $('cap').style.opacity = show; $('cap').style.transform = `translateX(${(show - 1) * W * .02}px)`;
   if (cut?.title) $('capt').textContent = cut.title;
-  const f = span(t, SHOTS.end - .25, SHOTS.end + .3), g = span(t, SHOTS.end + .1, SHOTS.end + .55);
-  $('end').style.opacity = f; $('endin').style.opacity = g; $('endin').style.transform = `translateY(${(1 - g) * H * .03}px)`;
 }
 
 resize();

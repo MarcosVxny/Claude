@@ -6,7 +6,7 @@ import { span, clamp } from './util.js';
 
 export const ROOM = { x: -22, y: .3, z: -267, s: 2.2 };
 // cortes do vídeo, em segundos
-export const SHOTS = { printer: 6.1, totem: 7.9, pdv: 9.5, wall: 11, client: 12.2, end: 13.8 };
+export const SHOTS = { printer: 6.1, totem: 7.9, pdv: 9.5, wall: 11, client: 12.2 };
 
 export function makeRoom(scene, renderer) {
   const kit = makeKit(renderer), { add, rbox, std, mats, cylX } = kit;
