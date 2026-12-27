@@ -1,0 +1,13 @@
+/* Animação de manutenção (Outsourcing): cena 3D em loop de 15s, dentro de um card. Seletores com escopo em #manut. */
+#manut{container-type:inline-size;position:relative;width:100%;max-width:1200px;margin-inline:auto;border-radius:22px;overflow:hidden;background:#e3eae7;box-shadow:0 30px 60px rgba(1,42,39,.18)}
+#manut #stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;--u:1cqw;color:#0a2a2a}
+#manut canvas{display:block;width:100%;height:100%}
+#manut #route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0fb34b;stroke-width:calc(var(--u)*.45);stroke-linecap:round;stroke-linejoin:round}
+#manut #headline{display:none}
+#manut #client{position:absolute;opacity:0;transform:translate(-50%,-50%);background:#008542;color:#fff;border-radius:99px;padding:.45em 1em;font-weight:700;font-size:calc(var(--u)*1.7);white-space:nowrap;box-shadow:0 6px 16px rgba(0,40,30,.25)}
+#manut #cap{position:absolute;left:5%;bottom:8%;opacity:0;background:rgba(10,42,42,.9);color:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.3) calc(var(--u)*2)}
+#manut #capt{display:block;font-weight:700;font-size:calc(var(--u)*2.9);line-height:1.2;letter-spacing:-.01em}
+#manut #cap small{display:block;font-size:calc(var(--u)*1.5);margin-top:.25em;color:#cfe5dc}
+@container (max-width: 640px){
+  #manut #stage{aspect-ratio:4/3;--u:1.9cqw}
+}

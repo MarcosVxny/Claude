@@ -493,7 +493,7 @@
 .cm-band {
   position: relative;
   isolation: isolate;
-  overflow: clip; /* clip (e não hidden) para não quebrar o position: sticky da animação */
+  overflow: clip;
 }
 .cm-zone-light::before,
 .cm-band::before {
