@@ -38,7 +38,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v72.
+- Última versão entregue: v73.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
@@ -58,3 +58,4 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - **Faixa em degradê (versão atual, vale sobre as anteriores)**: só duas cores, `#00635a` e `#012a27` (sem o verde `#01c25d`), com grid de pontos brancos por cima. A faixa `.cm-band` começa nos CARDS do Outsourcing (componente `OutsourcingCards`), não no título: título e banner do Outsourcing ficam no fundo claro. Entra suave a partir do claro e termina em corte seco antes do Blog. Texto branco dentro da faixa.
 - **Nossos valores**: cards maiores (min 300px de altura, 1040px de largura no 2xl) e a foto da sede ocupando a seção inteira e subindo ~65% sobre a seção de cima, por trás do conteúdo (`-z-10`, faixa com `isolate`).
 - **Ritmo dentro da faixa `.cm-band`**: as seções não têm altura mínima de 90svh nem centralização vertical; todas usam o mesmo respiro vertical (`clamp(64px, 7vw, 112px)`). A regra de 90svh vale só fora da faixa. Cards de Nossos valores: grandes (min 360px), sem contorno; Inovação em teal `#0e8c7d` para não sumir no fundo escuro.
+- **Cards de Nossos valores (cores)**: família de teals da marca, do mais claro ao mais escuro (`#12907d`, `#0b7567`, `#065a50`), com uma barra verde `#2bd47f` no topo de cada um. Sem verdes vivos nem preto.

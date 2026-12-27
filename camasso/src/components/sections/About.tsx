@@ -18,9 +18,9 @@ const PHOTOS: Photo[] = [
 ];
 
 const VALUES = [
-  { title: "Eficiência", bg: "bg-cm-green", text: "Otimizamos os processos do cliente para reduzir custo e ganhar tempo em cada etapa." },
-  { title: "Segurança", bg: "bg-cm-green-dark", text: "Garantimos a integridade dos dados e a rastreabilidade da identificação do começo ao fim." },
-  { title: "Inovação", bg: "bg-[#0e8c7d]", text: "Evoluímos as soluções continuamente, acompanhando a tecnologia e a necessidade de cada operação." },
+  { title: "Eficiência", bg: "bg-[#12907d]", text: "Otimizamos os processos do cliente para reduzir custo e ganhar tempo em cada etapa." },
+  { title: "Segurança", bg: "bg-[#0b7567]", text: "Garantimos a integridade dos dados e a rastreabilidade da identificação do começo ao fim." },
+  { title: "Inovação", bg: "bg-[#065a50]", text: "Evoluímos as soluções continuamente, acompanhando a tecnologia e a necessidade de cada operação." },
 ];
 
 function Cta({ href, children }: { href: string; children: string }) {
@@ -96,8 +96,9 @@ export function AboutValues() {
                 key={v.title}
                 data-reveal="card"
                 style={{ ["--d" as string]: `${i * 70}ms` }}
-                className={`flex flex-col items-center rounded-[28px] px-8 py-14 text-center text-white lg:min-h-[360px] lg:justify-center ${v.bg}`}
+                className={`flex flex-col items-center rounded-[28px] px-8 py-14 text-center text-white lg:min-h-[360px] lg:justify-start lg:pt-20 ${v.bg}`}
               >
+                <span aria-hidden className="mb-5 block h-[3px] w-10 rounded-full bg-[#2bd47f]" />
                 <h3 className="text-[28px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
                 <p className="mt-5 text-[17px] leading-[26px] text-white/90">{v.text}</p>
               </li>
