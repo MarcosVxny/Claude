@@ -11,7 +11,7 @@ const ITEMS = [
 
 export function Outsourcing() {
   return (
-    <section id="outsourcing" className="cm-section">
+    <section id="outsourcing" className="cm-section !min-h-0 !justify-start !pb-0">
       <SectionTitle
         center
         lead="Outsourcing"
@@ -36,9 +36,18 @@ export function Outsourcing() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
+/** Cards dos itens em outsourcing: é aqui que começa a faixa em degradê da home. */
+export function OutsourcingCards() {
+  return (
+    <section id="outsourcing-itens" className="pb-[34px] pt-4 lg:pb-[46px] lg:pt-5">
+      <div className="cm-container">
         {/* Itens em outsourcing: no desktop o card sob o mouse se expande */}
-        <ul data-reveal className="mt-4 flex flex-col gap-3 lg:mt-5 lg:h-[380px] lg:flex-row">
+        <ul data-reveal className="flex flex-col gap-3 lg:h-[380px] lg:flex-row">
           {ITEMS.map((it) => (
             <li
               key={it.name}

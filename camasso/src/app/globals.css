@@ -485,14 +485,17 @@
 .tl-card { animation: tl-card-in 0.28s ease-out; }
 @media (prefers-reduced-motion: reduce) { .tl-card { animation: none; } }
 
-/* Faixa em degradê: do Outsourcing até Nossos valores, nas cores da marca. Entra suave a partir do fundo claro e termina em corte seco (sem voltar ao claro).
-   Textos escuros só no Outsourcing (topo, verde vivo); do Quem somos em diante, brancos. */
+/* Faixa em degradê com grid de pontos: começa nos cards do Outsourcing, entra suave a partir do fundo claro
+   e termina em corte seco. Cores: #00635a e #012a27. Textos brancos. A foto da sede (Nossos valores) sobe um pouco
+   por trás da seção de cima. */
 .cm-band {
-  background: linear-gradient(180deg, #f4f8f6 0%, #01c25d 16%, #00635a 46%, #012a27 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.6px) 0 0 / 24px 24px,
+    linear-gradient(180deg, #f4f8f6 0%, #00635a 16%, #012a27 100%);
 }
 .cm-band h2 { color: rgb(255 255 255 / 0.7); }
 .cm-band h2 > span { color: #fff; }
 .cm-band .cm-sub { color: rgb(255 255 255 / 0.85); }
-.cm-band #outsourcing h2 { color: rgb(1 42 39 / 0.7); }
-.cm-band #outsourcing h2 > span { color: #012a27; }
-.cm-band #outsourcing .cm-sub { color: rgb(1 42 39 / 0.9); }

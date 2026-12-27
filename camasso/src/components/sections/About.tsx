@@ -76,9 +76,9 @@ export function About() {
 /** Valores e números: vêm depois da linha do tempo na home. */
 export function AboutValues() {
   return (
-    <section id="valores" className="cm-section relative overflow-hidden">
-      {/* Sede da Camasso ao fundo: imagem já sem fundo e com blur, ancorada na base */}
-      <img aria-hidden src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 size-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_30%)]" />
+    <section id="valores" className="cm-section relative">
+      {/* Sede da Camasso ao fundo (imagem já sem fundo e com blur): inteira, subindo um pouco sobre a seção de cima */}
+      <img aria-hidden src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[165%] w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_28%)]" />
       <div className="cm-container relative flex flex-col gap-14 lg:gap-20">
         {/* Nossos valores */}
         <div className="relative xl:min-h-[420px]">
@@ -90,16 +90,16 @@ export function AboutValues() {
           <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white/70 sm:text-[44px] lg:text-[56px]">
             <span className="text-white">Nossos valores.</span>
           </h2>
-          <ul className="mx-auto mt-8 grid max-w-[1000px] xl:max-w-[700px] 2xl:max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
+          <ul className="mx-auto mt-8 grid max-w-[1100px] xl:max-w-[780px] 2xl:max-w-[1040px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
             {VALUES.map((v, i) => (
               <li
                 key={v.title}
                 data-reveal="card"
                 style={{ ["--d" as string]: `${i * 70}ms` }}
-                className={`flex flex-col items-center rounded-[22px] px-6 py-8 text-center text-white ring-1 ring-white/20 ${v.bg}`}
+                className={`flex flex-col items-center rounded-[26px] px-7 py-12 text-center text-white ring-1 lg:min-h-[300px] lg:justify-center ring-white/20 ${v.bg}`}
               >
-                <h3 className="text-[22px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
-                <p className="mt-4 text-[15px] leading-[22px] text-white/90">{v.text}</p>
+                <h3 className="text-[24px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
+                <p className="mt-4 text-[16px] leading-[24px] text-white/90">{v.text}</p>
               </li>
             ))}
           </ul>

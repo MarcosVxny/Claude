@@ -2,7 +2,7 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Solutions } from "@/components/sections/Solutions";
 import { Segments } from "@/components/sections/Segments";
-import { Outsourcing } from "@/components/sections/Outsourcing";
+import { Outsourcing, OutsourcingCards } from "@/components/sections/Outsourcing";
 import { About, AboutValues } from "@/components/sections/About";
 import { Timeline } from "@/components/sections/Timeline";
 import { Blog } from "@/components/sections/Blog";
@@ -18,8 +18,9 @@ export default function Home() {
         <Hero />
         <Solutions />
         <Segments />
+        <Outsourcing />
         <div className="cm-band">
-          <Outsourcing />
+          <OutsourcingCards />
           <About />
           <Timeline />
           <AboutValues />
