@@ -78,10 +78,8 @@ export function About() {
 export function AboutValues() {
   return (
     <section id="valores" className="cm-section relative overflow-hidden">
-      {/* Foto da sede ao fundo, com blur e baixa opacidade, esmaecendo para as bordas */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_72%,transparent)]">
-        <img src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="size-full scale-110 object-cover opacity-30 blur-[7px]" />
-      </div>
+      {/* Sede da Camasso ao fundo: imagem já sem fundo e com blur, ancorada na base */}
+      <img aria-hidden src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 size-full object-cover object-bottom" />
       <div className="cm-container relative flex flex-col gap-14 lg:gap-20">
         {/* Nossos valores */}
         <div className="relative xl:min-h-[420px]">
