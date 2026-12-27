@@ -489,6 +489,19 @@
    esmaecimento no começo da zona.
    .cm-zone-light = Outsourcing e Como funciona (fundo claro, texto escuro);
    .cm-band = do Quem somos até Nossos valores (fundo #012a27, texto branco). A troca de cor é um corte seco. */
+/* Grid de linhas a 8%, com um halo fino que imita o leve blur sem usar filter (que pesa na rolagem) */
+:root {
+  --grid-dark:
+    linear-gradient(rgb(1 42 39 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(1 42 39 / 0.08) 1px, transparent 1px),
+    linear-gradient(rgb(1 42 39 / 0.035) 3px, transparent 3px),
+    linear-gradient(90deg, rgb(1 42 39 / 0.035) 3px, transparent 3px);
+  --grid-white:
+    linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.035) 3px, transparent 3px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 3px, transparent 3px);
+}
 .cm-zone-light,
 .cm-band {
   position: relative;
@@ -502,22 +515,18 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-size: 64px 64px, 64px 64px;
-  filter: blur(0.7px);
+  background-size: 64px 64px;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 320px);
   mask-image: linear-gradient(to bottom, transparent 0, #000 320px);
 }
 .cm-zone-light { background-color: #f4f8f6; }
 .cm-zone-light::before {
-  background-image:
-    linear-gradient(rgb(1 42 39 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(1 42 39 / 0.08) 1px, transparent 1px);
+  background-image: var(--grid-dark);
 }
 .cm-band { background-color: #012a27; }
-.cm-band::before {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+.cm-band::before,
+.cm-expand-panel::before {
+  background-image: var(--grid-white);
 }
 .cm-band h2,
 .cm-expand h2 { color: rgb(255 255 255 / 0.7); }
@@ -538,15 +547,34 @@
 .cm-zone-light #outsourcing-itens { padding-top: 32px; padding-bottom: 0; }
 
 /* Entrada do Quem somos: painel verde escuro que sobe como card e expande até a tela inteira (ver ExpandPanel.tsx) */
-.cm-expand { --k: 1; --o: 1; --s: 0.84; position: relative; background-color: #f4f8f6; }
+.cm-expand { --s: 0.84; position: relative; }
 .cm-expand-pin { position: sticky; top: 0; height: 100vh; z-index: 0; }
 .cm-expand-panel {
+  --k: 0;
+  position: relative;
   height: 100%;
+  overflow: hidden;
   background-color: #012a27;
   transform-origin: 50% 0;
-  transform: translateY(calc((1 - var(--k)) * 90px)) scale(calc(var(--s) + (1 - var(--s)) * var(--k)));
+  transform: translate3d(0, calc((1 - var(--k)) * 90px), 0) scale(calc(var(--s) + (1 - var(--s)) * var(--k)));
   border-radius: calc((1 - var(--k)) * 28px / var(--s));
-  will-change: transform;
 }
-.cm-expand-content { position: relative; z-index: 1; margin-top: -100vh; padding-top: 85vh; opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 24px)); }
+.cm-expand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: 64px 64px;
+  opacity: var(--k);
+}
+.cm-expand-content { position: relative; z-index: 1; margin-top: -100vh; padding-top: 112vh; }
 @media (max-aspect-ratio: 1/1) { .cm-expand { --s: 0.92; } }
+
+/* Hero: o vídeo "encolhe" com clip-path (sem recalcular layout a cada rolagem) */
+.hero-clip {
+  clip-path: inset(
+    calc(var(--p) * 84px) calc(var(--p) * clamp(15px, 4.1vw, 78px)) calc(var(--p) * 20px)
+    calc(var(--p) * clamp(15px, 4.1vw, 78px)) round calc(var(--p) * 28px)
+  );
+}
+.hero-left { translate: calc(var(--p) * clamp(15px, 4.1vw, 78px)) calc(var(--p) * -20px); }
+.hero-right { translate: calc(var(--p) * clamp(15px, 4.1vw, 78px) * -1) calc(var(--p) * -20px); }

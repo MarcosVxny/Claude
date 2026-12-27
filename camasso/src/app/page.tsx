@@ -25,10 +25,10 @@ export default function Home() {
           <OutsourcingAnimation />
           <OutsourcingCards />
           <HowItWorks />
+          <ExpandPanel>
+            <About />
+          </ExpandPanel>
         </div>
-        <ExpandPanel>
-          <About />
-        </ExpandPanel>
         <div className="cm-band">
           <Timeline />
           <AboutValues />

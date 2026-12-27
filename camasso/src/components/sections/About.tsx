@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
+import { YouTubeFacade } from "./YouTubeFacade";
 
 const STATS = [
   { big: "20 anos", small: "de experiência em identificação" },
@@ -45,14 +46,7 @@ export function About() {
       />
       <div className="cm-container flex flex-col items-center">
         <div data-reveal className="relative aspect-video w-full max-w-[900px] overflow-hidden rounded-[22px] bg-cm-dark shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/dSWs_wKD3kk?rel=0"
-            title="Vídeo institucional da Camasso"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="absolute inset-0 size-full border-0"
-          />
+          <YouTubeFacade id="dSWs_wKD3kk" title="Vídeo institucional da Camasso" />
         </div>
         <p data-reveal className="mx-auto mt-8 max-w-[760px] text-pretty text-center text-[17px] leading-[26px] text-white/85 lg:text-[19px] lg:leading-[29px]">
           Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.

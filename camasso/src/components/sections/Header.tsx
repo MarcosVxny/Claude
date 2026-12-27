@@ -32,7 +32,7 @@ export function Header() {
         } ${
           light
             ? "bg-transparent"
-            : "bg-white/75 shadow-[0_8px_30px_rgba(6,31,30,0.14)] backdrop-blur-xl backdrop-saturate-150"
+            : "bg-white/75 shadow-[0_8px_30px_rgba(6,31,30,0.14)] backdrop-blur-md"
         } ${open ? "!bg-white" : ""}`}
       >
         <div className={`cm-container flex ${hh} items-center transition-[height] duration-500 ${scrolled ? "!px-6" : ""}`}>
