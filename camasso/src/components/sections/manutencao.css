@@ -1,5 +1,7 @@
-/* Animação de manutenção (Outsourcing): cena 3D em loop de 15s, dentro de um card. Seletores com escopo em #manut. */
-#manut{container-type:inline-size;position:relative;width:100%;max-width:1200px;margin-inline:auto;border-radius:22px;overflow:hidden;background:#e3eae7;box-shadow:0 30px 60px rgba(1,42,39,.18)}
+/* Animação de manutenção (Outsourcing): cena 3D de 15s controlada pelo scroll, dentro de um card fixo (sticky). Escopo em #manut. */
+#manut-wrap #track{height:600vh;position:relative}
+#manut-wrap #pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+#manut{container-type:inline-size;position:relative;width:100%;max-width:min(1200px,calc((100svh - 150px)*16/9));margin-inline:auto;border-radius:22px;overflow:hidden;background:#e3eae7;box-shadow:0 30px 60px rgba(1,42,39,.18)}
 #manut #stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;--u:1cqw;color:#0a2a2a}
 #manut canvas{display:block;width:100%;height:100%}
 #manut #route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0fb34b;stroke-width:calc(var(--u)*.45);stroke-linecap:round;stroke-linejoin:round}

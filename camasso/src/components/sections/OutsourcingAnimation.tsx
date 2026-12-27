@@ -4,17 +4,15 @@ import { useEffect, useRef } from "react";
 import { SectionTitle } from "./SectionTitle";
 import "./manutencao.css";
 
-/** Animação 3D do Outsourcing (loop de 15s): o carro da Camasso chega à empresa e o técnico faz a manutenção
- *  de impressora, totem, PDV e tela. A cena (three.js) fica em /outsourcing/manutencao.js; só é carregada quando
- *  a seção está perto da tela e pausa quando sai dela. */
+/** Animação 3D do Outsourcing, controlada pelo scroll: o carro da Camasso chega à empresa e o técnico faz a
+ *  manutenção de impressora, totem, PDV e tela. A cena (three.js) fica em /outsourcing/manutencao.js e só é
+ *  carregada quando a seção está perto da tela. O progresso (0 a 15s da cena) segue a rolagem dentro de #track. */
 export function OutsourcingAnimation() {
   const root = useRef<HTMLElement>(null);
-  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
-    const card = box.current;
-    if (!el || !card) return;
+    if (!el) return;
     let loaded = false;
     const load = () => {
       if (loaded) return;
@@ -34,15 +32,7 @@ export function OutsourcingAnimation() {
       { rootMargin: "100% 0px" },
     );
     near.observe(el);
-    // Pausa a cena quando o card não está visível
-    const vis = new IntersectionObserver(([e]) => {
-      (window as unknown as { __camPause?: boolean }).__camPause = !e.isIntersecting;
-    });
-    vis.observe(card);
-    return () => {
-      near.disconnect();
-      vis.disconnect();
-    };
+    return () => near.disconnect();
   }, []);
 
   return (
@@ -52,18 +42,24 @@ export function OutsourcingAnimation() {
         lead="Outsourcing"
         description="Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico em todo o Brasil."
       />
-      <div className="cm-container">
-        <div id="manut" ref={box} data-reveal suppressHydrationWarning>
-          <div id="stage">
-            <canvas id="c" role="img" aria-label="Animação: o carro da Camasso chega à empresa e o técnico faz a manutenção dos equipamentos" />
-            <svg id="route">
-              <polyline id="done" />
-            </svg>
-            <div id="client">Sua empresa</div>
-            <h1 id="headline" />
-            <div id="cap">
-              <span id="capt" />
-              <small>Manutenção preventiva e corretiva</small>
+      <div id="manut-wrap">
+        <div id="track">
+          <div id="pin">
+            <div className="cm-container flex justify-center">
+              <div id="manut" suppressHydrationWarning>
+                <div id="stage">
+                  <canvas id="c" role="img" aria-label="Animação: o carro da Camasso chega à empresa e o técnico faz a manutenção dos equipamentos" />
+                  <svg id="route">
+                    <polyline id="done" />
+                  </svg>
+                  <div id="client">Sua empresa</div>
+                  <h1 id="headline" />
+                  <div id="cap">
+                    <span id="capt" />
+                    <small>Manutenção preventiva e corretiva</small>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
