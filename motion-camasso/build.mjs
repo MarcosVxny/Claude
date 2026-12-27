@@ -1,5 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync } from 'node:fs';
-const out = await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', write: false, loader: { '.png': 'dataurl' } });
-const js = out.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-writeFileSync('outsourcing.html', readFileSync('src/index.html', 'utf8').replace('/*BUNDLE*/', () => js));
+for (const [js, html, out] of [['main', 'index', 'outsourcing'], ['film', 'film', 'manutencao']]) {
+  const r = await build({ entryPoints: [`src/${js}.js`], bundle: true, minify: true, format: 'iife', write: false, loader: { '.png': 'dataurl' } });
+  const code = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+  writeFileSync(`${out}.html`, readFileSync(`src/${html}.html`, 'utf8').replace('/*BUNDLE*/', () => code));
+}
