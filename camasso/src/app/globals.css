@@ -485,25 +485,38 @@
 .tl-card { animation: tl-card-in 0.28s ease-out; }
 @media (prefers-reduced-motion: reduce) { .tl-card { animation: none; } }
 
-/* Faixa em degradê com grid de pontos: começa nos cards do Outsourcing, entra suave a partir do fundo claro
-   e termina em corte seco. Cores: #00635a e #012a27. Textos brancos. A foto da sede (Nossos valores) sobe um pouco
-   por trás da seção de cima. */
+/* Duas zonas lisas (sem degradê), cada uma com grid de linhas horizontais e verticais a 15%:
+   .cm-zone-light = Outsourcing e Como funciona (fundo claro, texto escuro);
+   .cm-band = da seção Quem somos até Nossos valores (fundo #012a27, texto branco). A troca de cor é um corte seco. */
+.cm-zone-light,
 .cm-band {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.6px) 0 0 / 24px 24px,
-    linear-gradient(180deg, #f4f8f6 0%, #00635a 16%, #012a27 100%);
+  background-size: 64px 64px, 64px 64px;
+}
+.cm-zone-light {
+  background-color: #f4f8f6;
+  background-image:
+    linear-gradient(rgb(1 42 39 / 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(1 42 39 / 0.15) 1px, transparent 1px);
+}
+.cm-band {
+  background-color: #012a27;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.15) 1px, transparent 1px);
 }
 .cm-band h2 { color: rgb(255 255 255 / 0.7); }
 .cm-band h2 > span { color: #fff; }
 .cm-band .cm-sub { color: rgb(255 255 255 / 0.85); }
 
-/* Dentro da faixa, as seções têm ritmo igual: sem altura mínima e com o mesmo respiro entre elas */
+/* Dentro das zonas, as seções têm ritmo igual: sem altura mínima e com o mesmo respiro */
+.cm-zone-light .cm-section,
 .cm-band .cm-section {
   min-height: 0;
   display: block;
   padding-block: clamp(64px, 7vw, 112px);
 }
-.cm-band #outsourcing-itens { padding-bottom: 0; }
+.cm-zone-light #outsourcing { padding-bottom: 0; }
+.cm-zone-light #outsourcing-itens { padding-bottom: 0; }

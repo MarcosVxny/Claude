@@ -21,7 +21,7 @@ export function HowItWorks() {
       <div className="cm-container">
         <ol className="relative mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-5 lg:gap-4">
           {/* Linha que liga as etapas (desktop) */}
-          <span aria-hidden className="pointer-events-none absolute left-[10%] right-[10%] top-[60px] hidden h-px bg-gradient-to-r from-white/10 via-[#2bd47f]/70 to-white/10 lg:block" />
+          <span aria-hidden className="pointer-events-none absolute left-[10%] right-[10%] top-[60px] hidden h-px bg-gradient-to-r from-cm-dark/10 via-[#0b7567]/60 to-cm-dark/10 lg:block" />
           {STEPS.map((s, i) => (
             <li
               key={s.title}
@@ -29,15 +29,15 @@ export function HowItWorks() {
               style={{ ["--d" as string]: `${i * 110}ms` }}
               className="group relative flex items-center gap-5 lg:flex-col lg:gap-0 lg:text-center"
             >
-              <span className="relative flex size-[96px] shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#0b7567] text-white shadow-[0_12px_32px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 lg:size-[120px]">
+              <span className="relative flex size-[96px] shrink-0 items-center justify-center rounded-full border border-cm-dark/10 bg-[#0b7567] text-white shadow-[0_12px_32px_rgba(1,42,39,0.2)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105 lg:size-[120px]">
                 <s.icon className="size-9 lg:size-11" strokeWidth={1.6} />
                 <span className="absolute -right-1 -top-1 flex size-8 items-center justify-center rounded-full bg-[#2bd47f] text-[14px] font-bold text-cm-footer lg:right-1 lg:top-1">
                   {i + 1}
                 </span>
               </span>
               <span className="min-w-0 lg:mt-6">
-                <strong className="block text-[20px] font-semibold text-white">{s.title}</strong>
-                <span className="mt-1.5 block text-[15px] leading-[22px] text-white/80 lg:mx-auto lg:max-w-[220px]">{s.text}</span>
+                <strong className="block text-[20px] font-semibold text-cm-dark">{s.title}</strong>
+                <span className="mt-1.5 block text-[15px] leading-[22px] text-cm-text lg:mx-auto lg:max-w-[220px]">{s.text}</span>
               </span>
             </li>
           ))}
