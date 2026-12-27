@@ -493,7 +493,7 @@
 .cm-band {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip; /* clip (e não hidden) para não quebrar o position: sticky da animação */
 }
 .cm-zone-light::before,
 .cm-band::before {
@@ -530,5 +530,4 @@
   display: block;
   padding-block: clamp(64px, 7vw, 112px);
 }
-.cm-zone-light #outsourcing { padding-bottom: 0; }
 .cm-zone-light #outsourcing-itens { padding-bottom: 0; }

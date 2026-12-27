@@ -2,7 +2,8 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Solutions } from "@/components/sections/Solutions";
 import { Segments } from "@/components/sections/Segments";
-import { Outsourcing, OutsourcingCards } from "@/components/sections/Outsourcing";
+import { OutsourcingCards } from "@/components/sections/Outsourcing";
+import { VamosAteVoce } from "@/components/sections/VamosAteVoce";
 import { About, AboutValues } from "@/components/sections/About";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Timeline } from "@/components/sections/Timeline";
@@ -20,7 +21,7 @@ export default function Home() {
         <Solutions />
         <Segments />
         <div className="cm-zone-light">
-          <Outsourcing />
+          <VamosAteVoce />
           <OutsourcingCards />
           <HowItWorks />
         </div>
