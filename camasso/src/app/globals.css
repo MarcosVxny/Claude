@@ -499,3 +499,11 @@
 .cm-band h2 { color: rgb(255 255 255 / 0.7); }
 .cm-band h2 > span { color: #fff; }
 .cm-band .cm-sub { color: rgb(255 255 255 / 0.85); }
+
+/* Dentro da faixa, as seções têm ritmo igual: sem altura mínima e com o mesmo respiro entre elas */
+.cm-band .cm-section {
+  min-height: 0;
+  display: block;
+  padding-block: clamp(64px, 7vw, 112px);
+}
+.cm-band #outsourcing-itens { padding-bottom: 0; }

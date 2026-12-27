@@ -20,7 +20,7 @@ const PHOTOS: Photo[] = [
 const VALUES = [
   { title: "Eficiência", bg: "bg-cm-green", text: "Otimizamos os processos do cliente para reduzir custo e ganhar tempo em cada etapa." },
   { title: "Segurança", bg: "bg-cm-green-dark", text: "Garantimos a integridade dos dados e a rastreabilidade da identificação do começo ao fim." },
-  { title: "Inovação", bg: "bg-cm-dark", text: "Evoluímos as soluções continuamente, acompanhando a tecnologia e a necessidade de cada operação." },
+  { title: "Inovação", bg: "bg-[#0e8c7d]", text: "Evoluímos as soluções continuamente, acompanhando a tecnologia e a necessidade de cada operação." },
 ];
 
 function Cta({ href, children }: { href: string; children: string }) {
@@ -90,16 +90,16 @@ export function AboutValues() {
           <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white/70 sm:text-[44px] lg:text-[56px]">
             <span className="text-white">Nossos valores.</span>
           </h2>
-          <ul className="mx-auto mt-8 grid max-w-[1100px] xl:max-w-[780px] 2xl:max-w-[1040px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
+          <ul className="mx-auto mt-8 grid max-w-[1100px] xl:max-w-[860px] 2xl:max-w-[1050px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
             {VALUES.map((v, i) => (
               <li
                 key={v.title}
                 data-reveal="card"
                 style={{ ["--d" as string]: `${i * 70}ms` }}
-                className={`flex flex-col items-center rounded-[26px] px-7 py-12 text-center text-white ring-1 lg:min-h-[300px] lg:justify-center ring-white/20 ${v.bg}`}
+                className={`flex flex-col items-center rounded-[28px] px-8 py-14 text-center text-white lg:min-h-[360px] lg:justify-center ${v.bg}`}
               >
-                <h3 className="text-[24px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
-                <p className="mt-4 text-[16px] leading-[24px] text-white/90">{v.text}</p>
+                <h3 className="text-[28px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
+                <p className="mt-5 text-[17px] leading-[26px] text-white/90">{v.text}</p>
               </li>
             ))}
           </ul>
