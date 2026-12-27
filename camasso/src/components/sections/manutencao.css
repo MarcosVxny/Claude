@@ -1,8 +1,10 @@
-/* Animação de manutenção (Outsourcing): cena 3D de 15s controlada pelo scroll, dentro de um card fixo (sticky). Escopo em #manut. */
-#manut-wrap #track{height:600vh;position:relative}
-#manut-wrap #pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
-#manut{container-type:inline-size;position:relative;width:100%;max-width:min(1200px,calc((100svh - 150px)*16/9));margin-inline:auto;border-radius:22px;overflow:hidden;background:#e3eae7;box-shadow:0 30px 60px rgba(1,42,39,.18)}
-#manut #stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;--u:1cqw;color:#0a2a2a}
+/* Animação de manutenção (Outsourcing): cena 3D de 15s controlada pelo scroll. Ocupa a tela inteira e, no fim, recolhe num card. Escopo em #manut. */
+#manut-wrap{position:relative}
+#manut-wrap #track{height:600vh;position:relative;--s:.62;margin-bottom:calc(-1 * (100vh - 90px - var(--s) * 100vh) + 24px)}
+#manut-wrap #pin{position:sticky;top:0;height:100vh;overflow:visible}
+#manut-wrap #lead-in{position:absolute;left:0;right:0;top:0;height:min(34vh,320px);z-index:5;pointer-events:none;background:linear-gradient(to bottom,#f4f8f6 0%,rgba(244,248,246,.85) 25%,rgba(244,248,246,0) 100%);opacity:calc(1 - var(--k,0))}
+#manut{--k:0;position:relative;width:100%;height:100vh;overflow:hidden;background:#e3eae7;transform-origin:50% 0;transform:translateY(calc(var(--k) * 90px)) scale(calc(1 - var(--k) * (1 - var(--s))));border-radius:calc(var(--k) * 22px / var(--s));box-shadow:0 calc(var(--k) * 30px) calc(var(--k) * 60px) rgba(1,42,39,calc(var(--k) * .18));will-change:transform}
+#manut #stage{position:relative;width:100%;height:100%;overflow:hidden;--u:min(1vw,1.78vh);color:#0a2a2a}
 #manut canvas{display:block;width:100%;height:100%}
 #manut #route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0fb34b;stroke-width:calc(var(--u)*.45);stroke-linecap:round;stroke-linejoin:round}
 #manut #headline{display:none}
@@ -10,6 +12,4 @@
 #manut #cap{position:absolute;left:5%;bottom:8%;opacity:0;background:rgba(10,42,42,.9);color:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.3) calc(var(--u)*2)}
 #manut #capt{display:block;font-weight:700;font-size:calc(var(--u)*2.9);line-height:1.2;letter-spacing:-.01em}
 #manut #cap small{display:block;font-size:calc(var(--u)*1.5);margin-top:.25em;color:#cfe5dc}
-@container (max-width: 640px){
-  #manut #stage{aspect-ratio:4/3;--u:1.9cqw}
-}
+@media (max-aspect-ratio:1/1){#manut #stage{--u:2.5vw}#manut-wrap #track{--s:.9}}

@@ -45,7 +45,8 @@ export function OutsourcingAnimation() {
       <div id="manut-wrap">
         <div id="track">
           <div id="pin">
-            <div className="cm-container flex justify-center">
+            <div id="lead-in" aria-hidden />
+            <div>
               <div id="manut" suppressHydrationWarning>
                 <div id="stage">
                   <canvas id="c" role="img" aria-label="Animação: o carro da Camasso chega à empresa e o técnico faz a manutenção dos equipamentos" />
