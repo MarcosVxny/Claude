@@ -57,12 +57,11 @@ export function About() {
         <p data-reveal className="mx-auto mt-8 max-w-[760px] text-pretty text-center text-[17px] leading-[26px] text-white/85 lg:text-[19px] lg:leading-[29px]">
           Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
         </p>
-        <div data-reveal className="mt-8 grid w-full max-w-[760px] grid-cols-3 gap-4 border-t border-white/20 pt-8 text-center">
+        <div data-reveal className="mt-8 grid w-full max-w-[900px] grid-cols-1 gap-3 text-center sm:grid-cols-3 lg:gap-4">
           {STATS.map((s) => (
-            <div key={s.big} className="flex flex-col items-center">
-              <span className="mb-2 block h-[2px] w-5 bg-cm-green" />
-              <p className="text-[22px] font-semibold text-white lg:text-[26px]">{s.big}</p>
-              <p className="mt-1 text-[13px] leading-[18px] text-white/75 lg:text-[14px]">{s.small}</p>
+            <div key={s.big} className="rounded-[18px] bg-cm-green px-4 py-5 text-cm-footer">
+              <p className="text-[26px] font-semibold leading-none lg:text-[32px]">{s.big}</p>
+              <p className="mt-2 text-[14px] leading-[19px] text-cm-footer/85 lg:text-[15px]">{s.small}</p>
             </div>
           ))}
         </div>
@@ -79,7 +78,7 @@ export function AboutValues() {
   return (
     <section id="valores" className="cm-section relative overflow-hidden">
       {/* Sede da Camasso ao fundo: imagem já sem fundo e com blur, ancorada na base */}
-      <img aria-hidden src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 size-full object-cover object-bottom" />
+      <img aria-hidden src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 size-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_30%)]" />
       <div className="cm-container relative flex flex-col gap-14 lg:gap-20">
         {/* Nossos valores */}
         <div className="relative xl:min-h-[420px]">
