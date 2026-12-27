@@ -1,0 +1,8 @@
+{
+  "name": "motion-caminhao",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "video": "node build.mjs && node render.mjs" },
+  "dependencies": { "three": "^0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "playwright": "^1.55.0" }
+}
