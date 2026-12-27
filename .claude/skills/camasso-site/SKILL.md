@@ -38,7 +38,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v75.
+- Última versão entregue: v76.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
@@ -61,3 +61,4 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - **Cards de Nossos valores (cores)**: família de teals da marca, do mais claro ao mais escuro (`#12907d`, `#0b7567`, `#065a50`), com uma barra verde `#2bd47f` no topo de cada um. Sem verdes vivos nem preto.
 - **Como funciona** (`HowItWorks.tsx`, id `como-funciona`): logo depois dos cards do Outsourcing, dentro da faixa. 5 etapas circulares ligadas por uma linha (Conversa, Proposta, Instalação, Operação, Suporte), ícone lucide + número em selo verde `#2bd47f`; no mobile vira lista vertical. Textos são rascunho a partir do que o Outsourcing já promete; trocar se o Marcos passar o processo real.
 - **SEM degradê (vale sobre todas as regras de degradê acima)**: duas zonas lisas com corte seco. `.cm-zone-light` (Outsourcing, cards, Como funciona) em `#f4f8f6` com texto escuro; `.cm-band` (Quem somos, Linha do tempo, Nossos valores) em `#012a27` com texto branco. A cor muda quando começa o “Quem somos”. As duas zonas têm grid de linhas horizontais e verticais (64px) a 15% de opacidade (escuro na zona clara, branco na escura). Mesmo respiro vertical entre as seções das zonas.
+- **Grid das zonas (atualiza a regra anterior)**: linhas a 8% de opacidade (não 15%), com leve blur (0.7px) e esmaecimento nos primeiros 320px de cada zona (entra em gradiente). Fica em `::before` de `.cm-zone-light` e `.cm-band`.
