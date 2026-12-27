@@ -4,12 +4,13 @@ import { Solutions } from "@/components/sections/Solutions";
 import { Segments } from "@/components/sections/Segments";
 import { Outsourcing, OutsourcingCards } from "@/components/sections/Outsourcing";
 import { About, AboutValues } from "@/components/sections/About";
+import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Timeline } from "@/components/sections/Timeline";
 import { Blog } from "@/components/sections/Blog";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Footer } from "@/components/sections/Footer";
 
-// Estrutura da home: Hero → Cards de soluções → Segmentos → Outsourcing → Empresa → Linha do tempo → Blog → Formulário → Rodapé.
+// Estrutura da home: Hero → Cards de soluções → Segmentos → Outsourcing → Como funciona → Empresa → Linha do tempo → Blog → Formulário → Rodapé.
 export default function Home() {
   return (
     <>
@@ -21,6 +22,7 @@ export default function Home() {
         <Outsourcing />
         <div className="cm-band">
           <OutsourcingCards />
+          <HowItWorks />
           <About />
           <Timeline />
           <AboutValues />
