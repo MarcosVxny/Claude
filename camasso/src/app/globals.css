@@ -530,4 +530,5 @@
   display: block;
   padding-block: clamp(64px, 7vw, 112px);
 }
+.cm-zone-light #outsourcing { padding-bottom: 0; }
 .cm-zone-light #outsourcing-itens { padding-bottom: 0; }

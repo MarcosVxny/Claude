@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { SectionTitle } from "./SectionTitle";
 import "./vamos.css";
 
 /** Animação em scroll "Vamos até você" (cena 3D: a Camasso chega até o cliente).
@@ -35,9 +36,15 @@ export function VamosAteVoce() {
   }, []);
 
   return (
-    <section id="outsourcing" ref={root} aria-label="Vamos até você: a Camasso leva equipamento, manutenção e suporte até o cliente">
+    <section id="outsourcing" ref={root} className="cm-section">
+      <SectionTitle
+        center
+        lead="Outsourcing"
+        description="Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico em todo o Brasil."
+      />
       <div id="vamos" suppressHydrationWarning>
         <div id="track">
+          <div id="lead-in" aria-hidden />
           <div id="stage">
             <div id="shadow" />
             <div id="card">

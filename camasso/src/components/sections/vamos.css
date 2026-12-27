@@ -20,5 +20,7 @@
 #vamos .ico{width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;flex:none}
 #vamos .ico svg{width:50%;height:50%;stroke:#0a2a2a;stroke-width:1.8;fill:none}
 #vamos .ico i{position:absolute;bottom:-.3em;font-style:normal;font-size:calc(var(--u)*.6);font-weight:800;background:var(--accent);color:#fff;border-radius:4px;padding:.1em .4em;opacity:0}
-#vamos{background:#e3eae7;color:#0a2a2a}
+#vamos{position:relative;color:#0a2a2a}
+/* Ponte suave entre o fundo claro da página e a cena: some conforme a rolagem começa */
+#vamos #lead-in{position:absolute;left:0;right:0;top:0;height:min(34vh,320px);z-index:5;pointer-events:none;background:linear-gradient(to bottom,#f4f8f6 0%,rgba(244,248,246,.85) 25%,rgba(244,248,246,0) 100%)}
 #vamos h1{margin:0;font-family:inherit}
