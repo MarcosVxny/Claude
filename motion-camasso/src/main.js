@@ -1,16 +1,14 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeCar } from './car.js';
 
-// ---- TROQUE AQUI: textos e cores ----
+// ---- TROQUE AQUI: textos e cores (textos tirados do site da Camasso) ----
 const CONFIG = {
-  headline: 'Cada rua percorrida<br>com prova. <em>Porque serviço<br>deve ser verificado.</em>',
-  accent: '#ff6a13',
-  cabColor: '#f7f8fa',
-  hopperColor: '#3c434c',
-  status1: 'Vassoura<br>acionada',
-  status2: 'Água<br>acionada',
-  lat: -23.5505, lon: -46.6333,
-  topSpeed: 16,
+  headline: '<em>Outsourcing</em><br>Você usa, a Camasso cuida do resto.',
+  accent: '#0fb34b',
+  status1: 'Manutenção preventiva<br>e corretiva',
+  status2: 'Substituição<br>de peças',
+  client: 'Sua empresa',
 };
 
 const $ = id => document.getElementById(id);
@@ -19,7 +17,7 @@ document.documentElement.style.setProperty('--accent', CONFIG.accent);
 $('headline').innerHTML = CONFIG.headline;
 $('t1').innerHTML = CONFIG.status1; $('t2').innerHTML = CONFIG.status2;
 $('done').setAttribute('stroke', CONFIG.accent);
-$('pin').querySelector('circle').setAttribute('fill', CONFIG.accent);
+$('client').textContent = CONFIG.client;
 
 // sorteio com semente: a cidade é igual em todo carregamento
 let seed = 7;
@@ -30,7 +28,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#dde3eb');
+scene.background = new THREE.Color('#e3eae7');
 const camera = new THREE.PerspectiveCamera(30, 16 / 9, 1, 2000);
 camera.up.set(0, 0, -1);
 
@@ -43,9 +41,8 @@ sun.shadow.normalBias = 0.05;
 scene.add(sun, sun.target);
 
 const mat = (color, rough = 0.95) => new THREE.MeshStandardMaterial({ color, roughness: rough });
-const M = { ground: mat('#e3e7ed'), walk: mat('#eaedf2'), white: mat('#f3f5f8'), paint: mat('#ffffff'),
-  cab: mat(CONFIG.cabColor, 0.45), hopper: mat(CONFIG.hopperColor, 0.6), dark: mat('#22272e', 0.7),
-  glass: mat('#4a5663', 0.15), amber: new THREE.MeshStandardMaterial({ color: '#ffb020', emissive: '#ff9a00', emissiveIntensity: 0.6 }) };
+const M = { ground: mat('#e4ebe8'), walk: mat('#ecf1ef'), white: mat('#f5f8f6'), paint: mat('#ffffff'),
+  green: mat('#0fb34b', 0.6), dark: mat('#0a2a2a', 0.5) };
 
 // ---- cidade (instâncias) ----
 const buckets = new Map();
@@ -86,15 +83,28 @@ function park(x, z, w, d) {
     put(ball, M.white, px, h, pz, s, s, s);
   }
 }
-const COL = 44, ROW = 62;
+const COL = 44, ROW = 62, STORE_J = -5;
+function store(x, z) {
+  put(box, M.white, x, 2.4, z, 20, 4.8, 17);
+  put(box, M.green, x, 4.95, z, 20.4, .5, 17.4);
+  put(box, M.white, x, 5.3, z, 18.6, .5, 15.6);
+  put(box, M.green, x, 3.1, z + 9.6, 9, .35, 2.6);
+  put(box, M.dark, x, 1.5, z + 8.55, 7, 2.8, .2);
+}
 for (let i = -6; i <= 5; i++) for (let j = -9; j <= 4; j++) {
   const x = i * COL + COL / 2, z = j * ROW + ROW / 2;
   slab(x, z, 27, 48);
-  const kind = (i === -1 && (j === -2 || j === -3)) ? .1 : rnd();
-  if (kind < .2) park(x, z, 21, 42);
-  else {
-    const n = kind < .65 ? 3 : 2, each = 44 / n;
-    for (let k = 0; k < n; k++) building(x + rnd(-1.5, 1.5), z - 22 + each * (k + .5), rnd(17, 22), each - rnd(2.5, 5));
+  if (i === 0 && j >= -1 && j <= 1) {                 // estacionamento: deixa a câmera lateral livre
+    for (let u = -18; u <= 18; u += 4) put(box, M.paint, x - 6, .33, z + u, 9, .04, .16);
+  } else if (i === -1 && j === STORE_J) {
+    store(x, z + 12);
+  } else {
+    const kind = rnd();
+    if (kind < .2) park(x, z, 21, 42);
+    else {
+      const n = kind < .65 ? 3 : 2, each = 44 / n;
+      for (let k = 0; k < n; k++) building(x + rnd(-1.5, 1.5), z - 22 + each * (k + .5), rnd(17, 22), each - rnd(2.5, 5));
+    }
   }
   // faixas de pedestre
   for (let s = -8; s <= 8; s += 2) {
@@ -115,40 +125,23 @@ for (const { geo, material, list } of buckets.values()) {
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), M.ground);
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-// ---- caminhão (frente aponta para -z) ----
-const truck = new THREE.Group();
-function part(w, h, d, x, y, z, material, r = .15) {
-  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), material);
-  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; truck.add(m); return m;
-}
-part(2.3, 1.1, 1.8, 0, 1.35, -4.7, M.cab, .5);                 // capô
-part(2.7, 2.2, 2.3, 0, 1.9, -2.75, M.cab, .45);                // cabine
-part(2.3, .9, .7, 0, 2.55, -3.75, M.glass, .3).rotation.x = .5; // para-brisa
-part(1.1, .14, .5, 0, 3.05, -2.6, M.dark); part(.85, .1, .3, 0, 3.12, -2.6, M.amber);
-for (const x of [-1, -.5, 0, .5, 1]) part(.13, .12, .25, x, 3.05, -3.25, M.amber);
-for (const s of [-1, 1]) { part(.6, .1, .1, s * 1.65, 2.2, -3.5, M.dark); part(.15, .5, .35, s * 1.95, 2.2, -3.5, M.cab); }
-part(2.2, .7, 9.4, 0, .9, -.4, M.dark);                        // chassi
-for (let k = 0; k < 4; k++) part(2.4, .25, .14, 0, 1.5, -1.3 + k * .28, M.dark);
-part(2.85, 1.7, 3.4, 0, 2.05, 1.6, M.cab, .3);                 // reservatório
-part(1.5, .1, .42, 0, 2.92, .5, M.dark, .2); part(1.5, .1, .42, 0, 2.92, 2.5, M.dark, .2);
-part(2.75, 1.2, 2.3, 0, 1.8, 4.5, M.hopper, .18);              // caçamba
-const roller = new THREE.Mesh(new THREE.CylinderGeometry(.38, .38, 2.2, 20), M.dark);
-roller.rotation.z = Math.PI / 2; roller.position.set(0, 2.5, 3.85); roller.castShadow = true; truck.add(roller);
-for (const x of [-.8, .8]) part(.3, .15, .15, x, 2.2, 5.66, M.amber);
-for (const s of [-1, 1]) for (const z of [-4.5, .3, 4.2]) {
-  const w = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .5, 24), M.dark);
-  w.rotation.z = Math.PI / 2; w.position.set(s * 1.25, .62, z); w.castShadow = true; truck.add(w);
-}
-const brooms = [-1, 1].map(s => {
-  const g = new THREE.Group(); g.position.set(s * 1.55, .2, -.9);
-  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.55, .8, .28, 20), M.dark));
-  for (let i = 0; i < 16; i++) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .05, .07), M.hopper), a = i / 16 * Math.PI * 2;
-    b.position.set(Math.cos(a) * .9, -.05, Math.sin(a) * .9); b.rotation.y = -a + .5; g.add(b);
+// ---- carro e trajeto ----
+const car = makeCar(renderer);
+const SCALE = 2.2;
+car.scale.setScalar(SCALE);
+scene.add(car);
+
+const CORNER_Z = -248, R = 9, STOP_X = -22;
+const LEG1 = -CORNER_Z - R, ARC = R * Math.PI / 2, TOTAL = LEG1 + ARC + (-R - STOP_X);
+// posição e direção a d metros da largada (d negativo = antes dela)
+function path(d) {
+  if (d <= LEG1) return { x: 0, z: -d, turn: 0 };
+  if (d <= LEG1 + ARC) {
+    const a = (d - LEG1) / R;
+    return { x: -R + R * Math.cos(a), z: CORNER_Z + R - R * Math.sin(a), turn: a };
   }
-  truck.add(g); return g;
-});
-scene.add(truck);
+  return { x: -R - (d - LEG1 - ARC), z: CORNER_Z, turn: Math.PI / 2 };
+}
 
 // ---- linha do tempo (p vai de 0 a 1) ----
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -167,9 +160,12 @@ function curve(keys) {
     return keys[i][1] * (2 * t3 - 3 * t2 + 1) + m[i] * h * (t3 - 2 * t2 + t) + keys[i + 1][1] * (-2 * t3 + 3 * t2) + m[i + 1] * h * (t3 - t2);
   };
 }
-const logH = curve([[0, Math.log(30)], [.24, Math.log(33)], [.38, Math.log(68)], [.5, Math.log(120)], [.62, Math.log(150)], [.76, Math.log(270)], [1, Math.log(285)]]);
-const screenY = curve([[0, 1.15], [.06, .95], [.2, .12], [.34, .08], [.5, .07], [1, -.03]]); // posição do caminhão abaixo do centro (fração da tela)
-const travel = curve([[0, 0], [.2, 14], [.5, 110], [.75, 190], [1, 245]]);
+const L = Math.log;
+const logH = curve([[0, L(25)], [.1, L(26)], [.34, L(38)], [.5, L(105)], [.62, L(150)], [.76, L(235)], [1, L(245)]]);
+const elevation = curve([[0, 21], [.1, 24], [.22, 56], [.34, 90], [1, 90]]);   // 90 = vista de cima
+const azimuth = curve([[0, 62], [.1, 72], [.34, 0], [1, 0]]);                  // 90 = lado direito do carro
+const screenY = curve([[0, .13], [.1, .13], [.34, .08], [.6, .04], [1, -.02]]);
+const travel = curve([[0, 0], [.1, 7], [.34, 40], [.5, 112], [.7, 205], [.9, TOTAL], [1, TOTAL]]);
 
 let W = 1, H = 1;
 function resize() {
@@ -178,21 +174,27 @@ function resize() {
   camera.aspect = W / H; camera.updateProjectionMatrix();
 }
 const v = new THREE.Vector3();
-const project = (x, z) => { v.set(x, .4, z).project(camera); return `${(v.x + 1) / 2 * W},${(1 - v.y) / 2 * H}`; };
+const project = (x, z) => { v.set(x, .9, z).project(camera); return `${(v.x + 1) / 2 * W},${(1 - v.y) / 2 * H}`; };
 
 function draw(p) {
-  const d = travel(p), tz = -d;
-  truck.position.set(0, 0, tz);
-  brooms.forEach((b, i) => b.rotation.y = d * 1.4 * (i ? -1 : 1));
+  const d = travel(p), here = path(d);
+  car.position.set(here.x, 0, here.z);
+  car.rotation.y = here.turn;
+  car.userData.wheels.forEach(w => w.rotation.x = -d / (.315 * SCALE));
 
-  const height = Math.exp(logH(p)), viewH = 2 * height * Math.tan(THREE.MathUtils.degToRad(15));
-  const cz = tz - screenY(p) * viewH;
-  camera.position.set(0, height, cz); camera.lookAt(0, 0, cz);
+  const dist = Math.exp(logH(p)), viewH = 2 * dist * Math.tan(THREE.MathUtils.degToRad(15));
+  const el = THREE.MathUtils.degToRad(elevation(p)), az = THREE.MathUtils.degToRad(azimuth(p));
+  camera.up.set(-Math.sin(el) * Math.sin(az), Math.cos(el), -Math.sin(el) * Math.cos(az));
+  // em tela estreita afasta a câmera para o carro caber
+  const fit = dist * Math.max(1, 1.1 / camera.aspect) ** (el < 1.2 ? 1 : .5);
+  const target = new THREE.Vector3(here.x, 1.2, here.z).addScaledVector(camera.up, screenY(p) * viewH);
+  camera.position.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(fit).add(target);
+  camera.lookAt(target);
   camera.updateMatrixWorld();
 
-  const r = Math.max(22, viewH * Math.max(1, camera.aspect) * .62);
-  sun.target.position.set(0, 0, cz);
-  sun.position.set(r * .85, r * .8, cz + r * .7);
+  const r = Math.max(24, viewH * Math.max(1, camera.aspect) * .62);
+  sun.target.position.set(target.x, 0, target.z);
+  sun.position.set(target.x + r * .85, r * .8, target.z + r * .7);
   Object.assign(sun.shadow.camera, { left: -r * 1.3, right: r * 1.3, top: r * 1.3, bottom: -r * 1.3, near: 1, far: r * 4 });
   sun.shadow.camera.updateProjectionMatrix();
   renderer.render(scene, camera);
@@ -207,36 +209,35 @@ function draw(p) {
   $('card').style.clipPath = `inset(${it}px ${ix}px ${ib}px ${ix}px round ${c * 18}px)`;
   Object.assign($('shadow').style, { left: ix + 'px', right: ix + 'px', top: it + 'px', bottom: ib + 'px', opacity: c, borderRadius: c * 18 + 'px' });
 
-  // rota: percorrida (cor) e prevista (cinza)
-  const rp = span(p, .76, .9);
-  $('route').style.opacity = span(p, .74, .8);
-  const past = [project(0, tz + 160), project(0, tz + 5.8)];
-  $('done').setAttribute('points', past.join(' '));
-  const end = -245; // trecho previsto a partir da posição final
-  const way = [[0, tz - 5.8], [0, end - 34], [-44, end - 34], [-44, end + 30], [-88, end + 30]];
-  const lens = way.slice(1).map((q, i) => Math.hypot(q[0] - way[i][0], q[1] - way[i][1]));
-  let left = lens.reduce((a, b) => a + b, 0) * rp;
-  const pts = [project(...way[0])];
-  for (let i = 0; i < lens.length && left > 0; i++) {
-    const t = Math.min(1, left / lens[i]); left -= lens[i];
-    pts.push(project(way[i][0] + (way[i + 1][0] - way[i][0]) * t, way[i][1] + (way[i + 1][1] - way[i][1]) * t));
-  }
-  $('ahead').setAttribute('points', rp > 0 ? pts.join(' ') : '');
-  const [px, py] = project(0, tz + viewH * .2).split(',');
-  $('pin').setAttribute('transform', `translate(${px},${py})`);
+  // rota: percorrida (verde) e prevista (cinza)
+  const rp = span(p, .75, .86);
+  $('route').style.opacity = span(p, .73, .78);
+  const line = (from, to) => {
+    const pts = [];
+    for (let i = 0; i <= 60; i++) { const q = path(from + (to - from) * i / 60); pts.push(project(q.x, q.z)); }
+    return pts.join(' ');
+  };
+  const nose = 1.95 * SCALE;
+  $('done').setAttribute('points', line(d - 170, Math.max(d - 170, d - nose)));
+  $('ahead').setAttribute('points', rp > 0 && d + nose < TOTAL ? line(d + nose, d + nose + (TOTAL - d - nose) * rp) : '');
+  const [cx, cy] = project(STOP_X - 1, CORNER_Z - 19).split(',');
+  Object.assign($('client').style, { left: cx + 'px', top: cy + 'px', opacity: span(p, .76, .82) });
 
   // painel
   const hud = $('hud');
-  hud.style.right = W * .13 + W * .012 + 'px'; hud.style.top = H * .14 + W * .012 + 'px';
+  const tall = W < H;   // no celular o painel vai para a base do cartão
+  hud.style.right = W * .142 + 'px';
+  hud.style.top = tall ? 'auto' : H * .14 + W * .012 + 'px';
+  hud.style.bottom = tall ? H * .095 + 'px' : 'auto';
   [...hud.children].forEach((el, i) => {
     const a = span(p, .75 + i * .022, .8 + i * .022);
     el.style.opacity = a; el.style.transform = `translateX(${(1 - a) * 40}px)`;
   });
-  const sp = Math.round(CONFIG.topSpeed * span(p, .78, .96));
-  $('speed').textContent = sp;
-  $('gauge').setAttribute('stroke-dasharray', `${sp / 30 * 270} 360`);
-  $('gps').textContent = `${(CONFIG.lat + d * 9e-6).toFixed(4)}  ${CONFIG.lon.toFixed(4)}`;
-  hud.querySelectorAll('.ico i').forEach((el, i) => el.style.opacity = span(p, .86 + i * .05, .89 + i * .05));
+  const done = d / TOTAL;
+  $('pct').textContent = Math.round(done * 100);
+  $('gauge').setAttribute('stroke-dasharray', `${done * 270} 360`);
+  $('state').innerHTML = p < .9 ? 'A caminho' : 'No local';
+  hud.querySelectorAll('.ico i').forEach((el, i) => el.style.opacity = span(p, .91 + i * .03, .94 + i * .03));
 }
 
 // ---- scroll ----
@@ -246,11 +247,11 @@ resize();
 if (capture) {
   document.getElementById('track').style.height = '100vh';
   window.seek = draw;
-  draw(0);
-  window.ready = true;
+  car.userData.onLogo = () => { draw(0); window.ready = true; };
 } else {
   let cur = scrollP(), last = -1;
   addEventListener('resize', () => { resize(); last = -1; });
+  car.userData.onLogo = () => { last = -1; };
   (function loop() {
     cur += (scrollP() - cur) * (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : .1);
     if (Math.abs(cur - last) > 1e-5) draw(last = cur);

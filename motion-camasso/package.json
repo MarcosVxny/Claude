@@ -1,5 +1,5 @@
 {
-  "name": "motion-caminhao",
+  "name": "motion-camasso",
   "private": true,
   "type": "module",
   "scripts": { "build": "node build.mjs", "video": "node build.mjs && node render.mjs" },
