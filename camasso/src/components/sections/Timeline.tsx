@@ -119,7 +119,7 @@ export function Timeline() {
                   aria-pressed={on}
                   className={`absolute -translate-x-1/2 whitespace-nowrap rounded-md px-3 py-1.5 text-[17px] font-medium transition-colors duration-300 ${
                     n % 2 === 0 ? "top-[118px]" : "top-[204px]"
-                  } ${on ? "bg-cm-green text-white" : "text-cm-dark/55 hover:text-cm-dark"}`}
+                  } ${on ? "bg-cm-green text-white" : "text-white/65 hover:text-white"}`}
                   style={{ left: `${x(n)}%` }}
                 >
                   {i.year}

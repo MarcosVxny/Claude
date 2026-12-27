@@ -27,7 +27,7 @@ function Cta({ href, children }: { href: string; children: string }) {
   return (
     <a href={href} className="mt-6 inline-flex items-center gap-2">
       <span className="rounded-full bg-cm-green px-5 py-2.5 text-[14px] font-semibold text-cm-dark">{children}</span>
-      <span className="flex size-10 items-center justify-center rounded-full bg-cm-dark text-white">
+      <span className="flex size-10 items-center justify-center rounded-full bg-white text-cm-dark">
         <ArrowUpRight size={16} />
       </span>
     </a>
@@ -44,7 +44,7 @@ export function About() {
         description="A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos."
       />
       <div className="cm-container flex flex-col items-center">
-        <div data-reveal className="relative aspect-video w-full max-w-[900px] overflow-hidden rounded-[22px] bg-cm-dark">
+        <div data-reveal className="relative aspect-video w-full max-w-[900px] overflow-hidden rounded-[22px] bg-cm-dark shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
           <iframe
             src="https://www.youtube-nocookie.com/embed/dSWs_wKD3kk?rel=0"
             title="Vídeo institucional da Camasso"
@@ -54,15 +54,15 @@ export function About() {
             className="absolute inset-0 size-full border-0"
           />
         </div>
-        <p data-reveal className="mx-auto mt-8 max-w-[760px] text-pretty text-center text-[17px] leading-[26px] text-cm-text lg:text-[19px] lg:leading-[29px]">
+        <p data-reveal className="mx-auto mt-8 max-w-[760px] text-pretty text-center text-[17px] leading-[26px] text-white/85 lg:text-[19px] lg:leading-[29px]">
           Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
         </p>
-        <div data-reveal className="mt-8 grid w-full max-w-[760px] grid-cols-3 gap-4 border-t border-cm-dark/10 pt-8 text-center">
+        <div data-reveal className="mt-8 grid w-full max-w-[760px] grid-cols-3 gap-4 border-t border-white/20 pt-8 text-center">
           {STATS.map((s) => (
             <div key={s.big} className="flex flex-col items-center">
               <span className="mb-2 block h-[2px] w-5 bg-cm-green" />
-              <p className="text-[22px] font-semibold text-cm-dark lg:text-[26px]">{s.big}</p>
-              <p className="mt-1 text-[13px] leading-[18px] text-cm-text lg:text-[14px]">{s.small}</p>
+              <p className="text-[22px] font-semibold text-white lg:text-[26px]">{s.big}</p>
+              <p className="mt-1 text-[13px] leading-[18px] text-white/75 lg:text-[14px]">{s.small}</p>
             </div>
           ))}
         </div>
@@ -90,8 +90,8 @@ export function AboutValues() {
               <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className={`${f.ratio} ${f.rot} w-full rounded-[16px] object-cover shadow-[0_12px_32px_rgba(6,31,30,0.18)]`} />
             </div>
           ))}
-          <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[44px] lg:text-[56px]">
-            <span className="text-cm-green-dark">Nossos valores.</span>
+          <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white/70 sm:text-[44px] lg:text-[56px]">
+            <span className="text-white">Nossos valores.</span>
           </h2>
           <ul className="mx-auto mt-8 grid max-w-[1000px] xl:max-w-[700px] 2xl:max-w-[1000px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
             {VALUES.map((v, i) => (
@@ -99,14 +99,14 @@ export function AboutValues() {
                 key={v.title}
                 data-reveal="card"
                 style={{ ["--d" as string]: `${i * 70}ms` }}
-                className={`flex flex-col items-center rounded-[22px] px-6 py-8 text-center text-white ${v.bg}`}
+                className={`flex flex-col items-center rounded-[22px] px-6 py-8 text-center text-white ring-1 ring-white/20 ${v.bg}`}
               >
                 <h3 className="text-[22px] font-bold uppercase tracking-[0.01em]">{v.title}</h3>
                 <p className="mt-4 text-[15px] leading-[22px] text-white/90">{v.text}</p>
               </li>
             ))}
           </ul>
-          <p data-reveal className="mx-auto mt-6 max-w-[560px] text-pretty text-center text-[17px] leading-[26px] text-cm-text lg:mt-8 lg:text-[19px] lg:leading-[29px]">
+          <p data-reveal className="mx-auto mt-6 max-w-[560px] text-pretty text-center text-[17px] leading-[26px] text-white/85 lg:mt-8 lg:text-[19px] lg:leading-[29px]">
             Eficiência, segurança e inovação no dia a dia de um time que cuida de cada entrega, da produção ao pós-venda.
           </p>
           <ul className="mx-auto mt-8 grid max-w-[1000px] grid-cols-3 gap-3 xl:hidden">

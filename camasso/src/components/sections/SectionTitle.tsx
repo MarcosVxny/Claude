@@ -26,7 +26,7 @@ export function SectionTitle({
         <span className="text-cm-green-dark">{lead}</span>{rest ? ` ${rest}` : ""}
       </h2>
       {description && (
-        <p className={`mt-4 text-pretty text-[17px] leading-[26px] text-cm-text lg:mt-5 ${center ? "mx-auto lg:max-w-[720px]" : "lg:max-w-[55%]"} lg:text-[19px] lg:leading-[29px]`}>{description}</p>
+        <p className={`cm-sub mt-4 text-pretty text-[17px] leading-[26px] text-cm-text lg:mt-5 ${center ? "mx-auto lg:max-w-[720px]" : "lg:max-w-[55%]"} lg:text-[19px] lg:leading-[29px]`}>{description}</p>
       )}
       </div>
       {aside}

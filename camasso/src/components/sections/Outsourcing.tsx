@@ -2,11 +2,11 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 
 const ITEMS = [
-  { name: "Impressoras", text: "Etiqueta, pulseira e cupom em comodato, com manutenção inclusa.", image: "/img/solucoes/impressoras.jpg", href: "/impressoras/", tone: "#dcf8e7" },
-  { name: "Totens de autoatendimento", short: "Totens Auto", text: "Triagem e check-in sem fila, com suporte técnico em todo o Brasil.", image: "/img/solucoes/totens.jpg", href: "/totens/", tone: "#c5f1d6" },
-  { name: "PDVs", text: "Terminais touch com impressora, instalados e mantidos pela Camasso.", image: "/img/solucoes/pdvs.jpg", href: "/pdvs/", tone: "#a9ebc3" },
-  { name: "Notebooks", text: "Para a operação da sua empresa, em compra ou locação.", image: "/img/solucoes/notebooks.jpg", href: "/notebooks/", tone: "#86e2aa" },
-  { name: "Telas interativas", short: "Telas Interativas", text: "4K touch de 43 a 86 polegadas, prontas para uso.", image: "/img/solucoes/telas-interativas.jpg", href: "/telas-interativas/", tone: "#62d890" },
+  { name: "Impressoras", text: "Etiqueta, pulseira e cupom em comodato, com manutenção inclusa.", image: "/img/solucoes/impressoras.jpg", href: "/impressoras/", tone: "#e6fbef" },
+  { name: "Totens de autoatendimento", short: "Totens Auto", text: "Triagem e check-in sem fila, com suporte técnico em todo o Brasil.", image: "/img/solucoes/totens.jpg", href: "/totens/", tone: "#c9f5dc" },
+  { name: "PDVs", text: "Terminais touch com impressora, instalados e mantidos pela Camasso.", image: "/img/solucoes/pdvs.jpg", href: "/pdvs/", tone: "#a6edc6" },
+  { name: "Notebooks", text: "Para a operação da sua empresa, em compra ou locação.", image: "/img/solucoes/notebooks.jpg", href: "/notebooks/", tone: "#7be4a9" },
+  { name: "Telas interativas", short: "Telas Interativas", text: "4K touch de 43 a 86 polegadas, prontas para uso.", image: "/img/solucoes/telas-interativas.jpg", href: "/telas-interativas/", tone: "#4fd88c" },
 ];
 
 export function Outsourcing() {
