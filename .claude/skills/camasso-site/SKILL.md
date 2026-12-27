@@ -38,7 +38,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v66.
+- Última versão entregue: v67.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
@@ -49,3 +49,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - **Tamanho dos títulos (padrão único)**: todo h2 de seção tem 34px (mobile) / 44px (sm) / 56px (lg), igual ao “Quem somos”. Não existe mais a variação `big`. Descrição: 17px (mobile) / 19px (lg), máx. 720px quando centralizada.
 
 - **Sem botão flutuante do WhatsApp** ("Fale com a gente"): removido a pedido. O WhatsApp fica no menu e no contato.
+
+- **Faixa em degradê (`.cm-band`, em page.tsx)**: do Outsourcing até “Nossos valores” (inclui Quem somos e Linha do tempo) o fundo é um degradê verde (`#f4f8f6` → verde → `#f4f8f6`) e os textos ficam escuros/pretos (regras em globals.css). As seções dentro da faixa não têm `bg-cm-muted`. Blog e o resto voltam ao fundo `cm-muted`.
+- **Outsourcing**: título, banner (imagem + “Saiba mais”) e 5 cards (Impressoras, Totens Auto, PDVs, Notebooks, Telas Interativas). No desktop, o card sob o mouse se expande (flex-grow) e mostra foto + texto; fechado mostra só o nome na vertical, em tons de verde. No mobile os cards ficam empilhados já com foto. Não usar `data-reveal="card"` nesses `li` (quebra a transição).
+- **Nossos valores**: foto da sede (`/img/valores/fundo-fachada.webp`) ao fundo, com blur, 30% de opacidade e máscara que esmaece topo e base.

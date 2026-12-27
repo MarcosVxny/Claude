@@ -484,3 +484,19 @@
 @keyframes tl-card-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .tl-card { animation: tl-card-in 0.28s ease-out; }
 @media (prefers-reduced-motion: reduce) { .tl-card { animation: none; } }
+
+/* Faixa em degradê verde: do Outsourcing até Nossos valores, com textos escuros */
+.cm-band {
+  background: linear-gradient(
+    180deg,
+    #f4f8f6 0%,
+    #c9f3da 14%,
+    #8ee9b4 38%,
+    #5fdd94 60%,
+    #8ee9b4 82%,
+    #f4f8f6 100%
+  );
+}
+.cm-band h2 { color: rgb(6 31 30 / 0.72); }
+.cm-band h2 > span { color: #061f1e; }
+.cm-band .text-cm-text { color: rgb(6 31 30 / 0.88); }

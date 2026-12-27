@@ -18,10 +18,12 @@ export default function Home() {
         <Hero />
         <Solutions />
         <Segments />
-        <Outsourcing />
-        <About />
-        <Timeline />
-        <AboutValues />
+        <div className="cm-band">
+          <Outsourcing />
+          <About />
+          <Timeline />
+          <AboutValues />
+        </div>
         <Blog />
         <ContactForm />
       </main>

@@ -36,7 +36,7 @@ function Cta({ href, children }: { href: string; children: string }) {
 
 export function About() {
   return (
-    <section id="sobre" className="cm-section bg-cm-muted">
+    <section id="sobre" className="cm-section">
       <SectionTitle
         center
         lead="Quem somos."
@@ -77,8 +77,12 @@ export function About() {
 /** Valores e números: vêm depois da linha do tempo na home. */
 export function AboutValues() {
   return (
-    <section id="valores" className="cm-section bg-cm-muted">
-      <div className="cm-container flex flex-col gap-14 lg:gap-20">
+    <section id="valores" className="cm-section relative overflow-hidden">
+      {/* Foto da sede ao fundo, com blur e baixa opacidade, esmaecendo para as bordas */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_72%,transparent)]">
+        <img src="/img/valores/fundo-fachada.webp" alt="" loading="lazy" className="size-full scale-110 object-cover opacity-30 blur-[7px]" />
+      </div>
+      <div className="cm-container relative flex flex-col gap-14 lg:gap-20">
         {/* Nossos valores */}
         <div className="relative xl:min-h-[420px]">
           {PHOTOS.map((f, i) => (

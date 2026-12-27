@@ -69,7 +69,7 @@ export function Timeline() {
   const cur = active === null ? null : ITEMS[active];
 
   return (
-    <section ref={section} id="historia" className="cm-section bg-cm-muted">
+    <section ref={section} id="historia" className="cm-section">
       <SectionTitle
         lead="Linha do tempo."
         rest="Vinte anos evoluindo."
