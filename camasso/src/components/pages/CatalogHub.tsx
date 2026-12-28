@@ -32,7 +32,7 @@ export function CatalogHub({ family }: { family: Family }) {
             const chips = Array.from(new Set(productsOf(c.slug).map((p) => p.linha).filter(Boolean))) as string[];
             return (
               <article key={c.slug} id={c.slug} data-reveal className="relative scroll-mt-24 overflow-hidden bg-white">
-                <img src={c.photo} alt={c.name} loading={first ? "eager" : "lazy"} className={`absolute inset-0 size-full object-cover md:object-center ${c.slug === "totens" ? "object-[40%_center]" : "object-[72%_center]"}`} />
+                <img src={c.photo} alt={c.name} loading={first ? "eager" : "lazy"} className={`absolute inset-0 size-full object-cover md:object-center ${c.photoPos ?? "object-[72%_center]"}`} />
                 {/* desfoque + véu claro: celular de cima para baixo, monitor da esquerda para a direita */}
                 <div aria-hidden className="absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(180deg,#000_0%,#000_38%,transparent_62%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_30%,transparent_58%)]" />
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.92)_0%,rgba(255,255,255,.75)_40%,rgba(255,255,255,0)_66%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,.9)_0%,rgba(255,255,255,.72)_32%,rgba(255,255,255,0)_60%)]" />

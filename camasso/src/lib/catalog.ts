@@ -43,6 +43,8 @@ export type Category = {
   /** Banner de fundo do bloco na página-mãe (1920×738) e lado do texto */
   /** Foto de segmento (2000×848) para o bloco da página-mãe: texto à esquerda sobre desfoque suave */
   photo?: string;
+  /** Enquadramento da foto no celular (classe object-[x_y]) */
+  photoPos?: string;
   /** Etiqueta curta acima do título no bloco */
   tag?: string;
   banner?: string;
@@ -80,6 +82,9 @@ export const CATEGORIES: Category[] = [
     name: "Pulseiras",
     intro: "Pulseiras de identificação para hospitais, eventos, festivais, shows, parques e controle de acesso, com impressão de nome, prontuário, código de barras e QR Code e fechamento adesivo inviolável. O tipo certo depende de quanto tempo a pulseira precisa durar.",
     image: `${P}/pulseira-premium.jpg`,
+    photo: "/img/banners/foto-pulseiras.webp",
+    photoPos: "object-[64%_center]",
+    tag: "Identificação de pacientes e eventos",
     banner: "/img/banners/hub-pulseiras.webp",
     bannerText: "left",
     linhas: ["Premium", "Soft", "Cartucho", "Classificação em rolo", "Classificação em folha", "Pronto atendimento"],
@@ -93,6 +98,9 @@ export const CATEGORIES: Category[] = [
     name: "Etiquetas",
     intro: "Etiquetas térmicas autoadesivas em Couché, BOPP e Poliéster para varejo, indústria e saúde. Fabricação própria.",
     image: `${P}/etiqueta-bopp.jpg`,
+    photo: "/img/banners/foto-etiquetas.webp",
+    photoPos: "object-[50%_center]",
+    tag: "Fabricação própria",
     banner: "/img/banners/hub-etiquetas.webp",
     bannerText: "center",
     linhas: ["Couché", "BOPP", "Poliéster"],
@@ -106,6 +114,9 @@ export const CATEGORIES: Category[] = [
     name: "Ribbons",
     intro: "Ribbons de transferência térmica em Cera, Misto e Resina, compatíveis com as impressoras Camasso.",
     image: `${P}/ribbon-resina.jpg`,
+    photo: "/img/banners/foto-ribbons.webp",
+    photoPos: "object-[62%_center]",
+    tag: "Transferência térmica",
     banner: "/img/banners/hub-ribbons.webp",
     bannerText: "right",
     linhas: ["Cera", "Misto", "Resina"],
@@ -119,6 +130,9 @@ export const CATEGORIES: Category[] = [
     name: "Unitarização",
     intro: "Embalagens para dispensação unitária de medicamentos, compatíveis com Opuspac, SisnacMed e Mea Modul.",
     image: `${P}/unitarizacao-embalagem.jpg`,
+    photo: "/img/banners/foto-unitarizacao.webp",
+    photoPos: "object-[60%_center]",
+    tag: "Farmácia hospitalar",
     banner: "/img/banners/hub-unitarizacao.webp",
     bannerText: "left",
     linhas: [],
@@ -150,6 +164,7 @@ export const CATEGORIES: Category[] = [
     intro: "Totens interativos para varejo, saúde e serviços públicos, com tela touch e conectividade completa.",
     image: "/img/banners/totens.webp",
     photo: "/img/banners/foto-totens.webp",
+    photoPos: "object-[40%_center]",
     tag: "Autoatendimento",
     banner: "/img/banners/hub-totens.webp",
     bannerMobile: "/img/banners/hub-totens-m.webp",
