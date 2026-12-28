@@ -1,6 +1,12 @@
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const smooth = t => t * t * (3 - 2 * t);
 export const span = (p, a, b) => smooth(clamp((p - a) / (b - a)));
+// valor (número ou vetor) que passa por [instante, valor] com partida e chegada suaves
+export function track(t, keys) {
+  let i = 0; while (i < keys.length - 1 && t > keys[i + 1][0]) i++;
+  const [t0, a] = keys[i], [t1, b] = keys[Math.min(i + 1, keys.length - 1)], k = t1 > t0 ? span(t, t0, t1) : 1;
+  return Array.isArray(a) ? a.map((v, j) => v + (b[j] - v) * k) : a + (b - a) * k;
+}
 // interpolação monotônica (sem tranco nos pontos-chave)
 export function curve(keys) {
   const n = keys.length, s = [], m = [];

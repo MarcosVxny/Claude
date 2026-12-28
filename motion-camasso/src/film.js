@@ -44,12 +44,12 @@ const tallZoom = curve([[0, 1.05], [1.1, 1.05], [2.3, .75], [4.2, .8], [5.6, 1.6
 // p = enquadramento vertical (celular): alvo, meia largura que precisa caber (m), elevação e giro
 // internas: alvo (m, na loja), distância (m), elevação e giro; do início ao fim do plano
 const cuts = [
-  { t: SHOTS.printer, a: [[-2.45, 1.24, -1.05], 2.6, 11, 26], b: [[-2.4, 1.2, -1], 2.15, 8, 18], title: 'Impressoras',
-    p: { at: [-2.42, 1.12, -1.1], w: .6, el: [11, 8], az: [16, 8] } },
+  { t: SHOTS.printer, a: [[-2.52, 1.25, -.95], 2.6, 11, 26], b: [[-2.5, 1.22, -.95], 2.2, 9, 18], title: 'Impressoras',
+    p: { at: [-2.6, 1.14, -.95], w: .74, el: [11, 8], az: [16, 8] } },
   { t: SHOTS.totem, a: [[.95, .98, .1], 3.9, 13, 36], b: [[.98, 1.02, .1], 3.4, 17, 24], title: 'Totens de autoatendimento',
-    p: { at: [.93, 1.05, .1], w: .84, el: [11, 13], az: [34, 24] } },
-  { t: SHOTS.pdv, a: [[2.82, 1.27, -1.1], 2.6, 12, -30], b: [[2.85, 1.25, -1.05], 2.3, 14, -20], title: 'PDVs',
-    p: { at: [2.82, 1.12, -1.12], w: .6, el: [10, 12], az: [-26, -18] } },
+    p: { at: [.9, 1.05, .1], w: .86, el: [11, 13], az: [34, 24] } },
+  { t: SHOTS.pdv, a: [[2.95, 1.27, -1.05], 2.65, 12, -30], b: [[3.05, 1.25, -1], 2.4, 14, -20], title: 'PDVs',
+    p: { at: [3.3, 1.14, -.95], w: .76, el: [10, 12], az: [-26, -18] } },
   { t: SHOTS.wall, a: [[-.62, 1.5, -3.4], 3.6, 4, 14], b: [[-.55, 1.56, -3.4], 2.95, 3, 6], title: 'Telas interativas',
     p: { at: [-.6, 1.3, -3.4], w: 1.16, el: [3, 3], az: [8, 3] } },
 ];

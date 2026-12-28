@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { canvasTexture, makeKit, makePrinter, makeTotem, makePDV, makeWallScreen } from './products.js';
 import { makePerson } from './people.js';
-import { span, clamp } from './util.js';
+import { span, clamp, track } from './util.js';
 
 export const ROOM = { x: -22, y: .3, z: -267, s: 2.2 };
 // cortes do vídeo, em segundos
@@ -48,14 +48,15 @@ export function makeRoom(scene, renderer, people) {
   for (const x of [0, W]) add(roof, new THREE.BoxGeometry(.2, .22, D + .2), green, x + .1, .14, 0);
 
   // móveis
-  for (const [x, w] of [[-2.55, 1.5], [2.95, 1.5]]) { box(w, .9, .6, x, .45, -1, wall, .03); box(w + .08, .05, .68, x, .925, -1, wood, .015); box(w, .06, .61, x, .12, -1, green); }
+  const desks = new THREE.Group(); room.add(desks);
+  for (const [x, w] of [[-2.1, 1.24], [2.9, 1.24]]) { box(w, .9, .6, x, .45, -1, wall, .03, desks); box(w + .08, .05, .68, x, .925, -1, wood, .015, desks); box(w, .06, .61, x, .12, -1, green, .01, desks); }
   for (const [x, z] of [[-4, -3.2], [4, -3.2], [-3.9, 2.9]]) {
     add(room, new THREE.CylinderGeometry(.2, .15, .4, 28), wall, x, .22, z);
     add(room, new THREE.CylinderGeometry(.185, .185, .01, 28), soil, x, .418, z);
     for (let i = 0; i < 26; i++) { const l = add(room, leafGeometry(.62 + .4 * ((i * 7) % 10) / 10, .1 + i * .021), leaf, x, .42, z); l.rotation.y = i * 2.4; }
   }
 
-  const printer = makePrinter(kit); printer.scale.setScalar(1.55); printer.position.set(-2.22, .95, -.95); printer.rotation.y = .45; room.add(printer);
+  const printer = makePrinter(kit); printer.scale.setScalar(1.55); printer.position.set(-2.3, .95, -.95); printer.rotation.y = .3; room.add(printer);
   const totem = makeTotem(kit); totem.position.set(1.25, .02, .1); totem.rotation.y = .3; totem.scale.setScalar(1.05); room.add(totem);
   const pdv = makePDV(kit); pdv.scale.setScalar(1.25); pdv.position.set(3.05, .95, -.92); pdv.rotation.y = -.3; room.add(pdv);
   const tv = makeWallScreen(kit); tv.position.set(-.35, 1.65, -D / 2 + .11); room.add(tv);
@@ -69,52 +70,72 @@ export function makeRoom(scene, renderer, people) {
   const tool = new THREE.Group(); tech.userData.hand(0).add(tool);
   add(tool, new THREE.CylinderGeometry(.014, .017, .09, 16), mats.teal, 0, 0, 0); add(tool, new THREE.CylinderGeometry(.004, .004, .12, 10), mats.steel, 0, .1, 0);
 
-  const at = (obj, x, y, z) => { obj.updateMatrix(); return new THREE.Vector3(x, y, z).applyMatrix4(obj.matrix).toArray(); };
-  const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  // ponto e direção de uma peça, no espaço da sala: as mãos seguem a superfície dos equipamentos
+  const chain = o => { const m = new THREE.Matrix4(); for (; o !== room; o = o.parent) { o.updateMatrix(); m.premultiply(o.matrix); } return m; };
+  const at = (o, x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(chain(o)).toArray(), dir = (o, x, y, z) => new THREE.Vector3(x, y, z).transformDirection(chain(o)).toArray();
+  const plus = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
+
+  // cada cena recebe os segundos desde o corte e devolve a pose do técnico, que trabalha sempre ao lado do equipamento
+  const scenes = {
+    printer(q) {
+      tech.position.set(-2.93, .02, -.76); tech.rotation.y = 1.2;
+      const { lid } = printer.userData, roll = at(printer, -.05, printer.userData.roll.position.y + .066, .0), along = dir(printer, 1, -.12, 0), down = dir(printer, 0, -1, 0);
+      const up = [0, 1, 0], desk = [-2.58, .985, -.74], top = at(lid, -.06, .137, .16), face = dir(lid, 0, -1, 0), side = dir(lid, 1, 0, .15), label = at(printer, 0, .05, .24);
+      return {
+        right: { at: track(q, [[.5, roll], [.72, plus(roll, [-.16, .1, .06])], [1.1, desk]]), fingers: track(q, [[.5, along], [1.1, [.8, -.05, -.6]]]), out: track(q, [[.5, .45], [1.1, 2.2]]), palm: track(q, [[.5, down], [1.1, [0, -1, 0]]]), grip: ['cup', 'flat', span(q, .5, .9)], on: q < .8 ? [at(printer, 0, printer.userData.roll.position.y + .045, 0), dir(printer, 0, 1, 0)] : [[0, .951, 0], up] },
+        left: { at: track(q, [[1.35, top], [1.6, plus(top, [-.06, .05, 0])], [1.85, plus(top, [-.03, 0, .02])]]), fingers: side, palm: face, grip: ['flat', 'cup', span(q, 1.3, 1.6) * .5], on: [at(lid, 0, .1026, 0), dir(lid, 0, 1, 0)] },
+        look: track(q, [[.35, roll], [.75, top], [1.1, top], [1.4, label]]), lean: track(q, [[0, .35], [.45, .33], [1, .22], [1.7, .19]]), twist: track(q, [[.4, .22], [1, -.02]]), shift: track(q, [[.3, .02], [1.3, -.02]]), nod: Math.sin(span(q, 1.5, 1.95) * Math.PI) * .1,
+      };
+    },
+    totem(q) {
+      tech.position.set(.44, .02, .43); tech.rotation.y = 1.65;
+      const { head } = totem.userData, turn = Math.sin(q * 11) * .5 * (1 - span(q, .6, .75)), into = dir(head, .9, .4, -.2);
+      const screw = at(head, -.385, -.12, 0), button = at(head, -.25, -.03, .0215), press = dir(head, .35, .1, -.93), edge = at(head, -.415, .13, 0), away = dir(head, 0, 0, 1);
+      return {
+        right: { at: track(q, [[.62, plus(screw, into, -.165)], [.8, plus(screw, into, -.23)], [1.25, [.52, .9, .78]]]), fingers: track(q, [[.7, into], [1.2, [.4, -.88, .1]]]), palm: track(q, [[.7, dir(head, 0, -Math.cos(turn), -Math.sin(turn) - .3)], [1.2, [-.2, -.2, -1]]]), grip: 'pinch' },
+        left: { at: track(q, [[.5, edge], [.7, at(head, -.46, .1, .13)], [.9, plus(button, away, .07)], [1.03, button], [1.14, button], [1.28, plus(button, away, .05)], [1.5, at(head, -.47, .1, .13)], [1.8, plus(edge, [-.05, .03, 0])]]), fingers: track(q, [[.55, dir(head, .1, .9, -.4)], [.88, press], [1.3, press], [1.75, dir(head, .3, .8, -.4)]]), palm: track(q, [[.55, dir(head, 1, 0, 0)], [.88, dir(head, .1, -.8, -.4)], [1.3, dir(head, .1, -.8, -.4)], [1.75, dir(head, 1, -.2, 0)]]), grip: ['flat', 'point', span(q, .55, .85) * (1 - span(q, 1.3, 1.6))], out: track(q, [[.5, .45], [.9, 1.2], [1.3, 1.2], [1.7, .5]]), on: q < .6 || q > 1.6 ? [at(head, -.38, 0, 0), dir(head, -1, 0, 0)] : undefined },
+        look: track(q, [[.5, screw], [.85, button], [1.2, button], [1.5, at(head, 0, .05, 0)]]), lean: track(q, [[.5, .19], [.95, .24], [1.2, .24], [1.8, .08]]), twist: track(q, [[.5, -.1], [.95, -.34], [1.2, -.34], [1.8, -.05]]), shift: track(q, [[.4, -.02], [1.2, .02]]), nod: Math.sin(span(q, 1.35, 1.8) * Math.PI) * .1, tool: true,
+      };
+    },
+    pdv(q) {
+      tech.position.set(3.76, .02, -.76); tech.rotation.y = -1.2;
+      const { head } = pdv.userData, press = dir(head, -.62, .1, -.78), away = dir(head, .15, 0, 1), a = at(head, .1, .045, .0135), b = at(head, .115, -.055, .0135), out = (p, k) => plus(p, away, k), tap = k => ({ 0: out(a, .07), 1: a, 2: out(a, .05), 3: b, 4: out(b, .09) })[k];
+      return {
+        left: { at: track(q, [[0, tap(0)], [.2, tap(0)], [.4, tap(1)], [.5, tap(1)], [.66, tap(2)], [.86, tap(3)], [.96, tap(3)], [1.15, tap(4)], [1.35, [3.4, 1.12, -.66]], [1.65, [3.4, .985, -.76]]]), fingers: track(q, [[1.1, press], [1.6, [-.8, -.05, -.6]]]), palm: track(q, [[1.1, [-.3, -.9, .1]], [1.6, [0, -1, 0]]]), grip: ['point', 'flat', span(q, 1.05, 1.5)], out: track(q, [[1.1, .6], [1.6, 2.2]]), on: q > 1.2 ? [[0, .951, 0], [0, 1, 0]] : undefined },
+        right: { at: [3.44, .985, -1.1], fingers: [-1, -.05, -.1], palm: [0, -1, 0], grip: 'flat', on: [[0, .951, 0], [0, 1, 0]] },
+        look: track(q, [[.5, a], [.8, b], [1, b], [1.35, at(pdv, 0, .2, .08)]]), lean: track(q, [[.4, .25], [.6, .22], [.9, .24], [1.6, .12]]), twist: track(q, [[.9, -.36], [1.6, -.08]]), shift: track(q, [[.5, .02], [1.4, -.02]]), nod: Math.sin(span(q, 1.3, 1.75) * Math.PI) * .1,
+      };
+    },
+    wall(q) {
+      // toca na tela, ela volta a funcionar, e ele abaixa a mão
+      tech.position.set(-1.42, .02, -3.16); tech.rotation.y = 2.75;
+      const hit = TAP - SHOTS.wall, spot = [-.95, 1.52, -3.6625], press = [.72, .12, -.68];
+      return {
+        right: { at: track(q, [[0, [-1.08, 1.27, -3.44]], [hit - .28, plus(spot, [-.05, -.02, .08])], [hit - .02, spot], [hit + .16, spot], [hit + .4, plus(spot, [-.07, -.04, .12])], [hit + 1.1, [-1.2, .93, -3.3]]]), fingers: track(q, [[0, [.7, .2, -.5]], [hit - .3, press], [hit + .4, press], [hit + 1.1, [.1, -1, -.2]]]), palm: track(q, [[hit + .4, [-.35, -.85, -.4]], [hit + 1.1, [-1, 0, -.2]]]), grip: ['point', 'relax', span(q, hit + .35, hit + .8)] },
+        look: track(q, [[0, [-.6, 1.6, -3.66]], [hit - .3, spot], [hit + .15, spot], [hit + .6, [-.35, 1.72, -3.66]]]), lean: track(q, [[0, .02], [hit, .08], [hit + .8, -.01]]), twist: track(q, [[0, .05], [hit, .2], [hit + .9, .05]]), shift: track(q, [[hit, -.025], [hit + 1.1, .03]]), nod: Math.sin(span(q, hit + 1, hit + 1.6) * Math.PI) * .12,
+      };
+    },
+  };
 
   return {
-    room, kit, tech, client,
+    room, kit, tech, client, solids: [printer, totem, pdv, tv, desks, kitBox],
     update(t) {
       roof.scale.x = Math.max(.001, 1 - span(t, 4.45, 5.55)); roof.visible = roof.scale.x > .002;
-      const S = SHOTS, q = x => t - x;
+      const S = SHOTS;
       // impressora: rolo novo, tampa fecha, etiqueta sai
-      const drop = span(t, S.printer - .1, S.printer + .5), close = span(t, S.printer + .55, S.printer + 1), out = clamp((t - S.printer - 1.05) / .7);
+      const drop = span(t, S.printer - .1, S.printer + .42), close = span(t, S.printer + .6, S.printer + 1.1), out = clamp((t - S.printer - 1.2) / .6);
       const u = printer.userData;
-      u.lid.rotation.x = -1.25 * (1 - close); u.roll.position.set(0, .125 + .12 * (1 - drop), -.03); u.label.userData.set(.21 * out);
+      u.lid.rotation.x = -1.25 * (1 - close); u.roll.position.set(0, .125 + .07 * (1 - drop), -.03); u.label.userData.set(.21 * out);
       u.led.visible = close >= 1;
-      totem.userData.screen.userData.on(t > S.totem + 1);
-      pdv.userData.screen.userData.on(t > S.pdv + .55); pdv.userData.receipt.userData.set(.2 * clamp((t - S.pdv - .75) / .6));
-      tv.userData.screen.userData.on(t > TAP); inner.visible = t >= S.printer; front.visible = !inner.visible; client.visible = true;
-      tool.visible = false;
+      totem.userData.screen.userData.on(t > S.totem + 1.05);
+      pdv.userData.screen.userData.on(t > S.pdv + .42); pdv.userData.receipt.userData.set(.2 * clamp((t - S.pdv - .92) / .55));
+      tv.userData.screen.userData.on(t > TAP); inner.visible = t >= S.printer; front.visible = !inner.visible; client.visible = t < S.wall;
 
-      const T = tech.userData, C = client.userData, breathe = Math.sin(t * 2.4) * .008;
-      const wink = c => Math.max(0, 1 - Math.abs(((t + c) % 2.7) - .12) / .09), blink = wink(0);
-      client.position.set(-.55, .02, .7); client.rotation.y = -2.6; C.pose({ look: [.1, 0] });
-      if (t < S.totem) {
-        tech.position.set(-2.71, .02, -1.46); tech.rotation.y = .5;
-        const edge = at(printer, -.085, .1 + .21 * (1 - close) + .1 * close, .1 * close + .02 * (1 - close));
-        const rollL = at(printer, -.07, u.roll.position.y + .03, -.03), rollR = at(printer, .05, u.roll.position.y + .05, -.03);
-        const rest = [-2.62, .985, -1.06], done = span(t, S.printer + 1.05, S.printer + 1.4);
-        T.pose({
-          right: { at: mix(mix(rollL, edge, close), rest, done), palm: mix([.9, -.6, 0], [0, -1, 0], close), grip: done > .5 ? 'flat' : 'hold' },
-          left: { at: mix(rollR, at(printer, .05, .21, .1), close), palm: mix([-.9, -.6, 0], [0, -1, 0], close), grip: close > .5 ? 'flat' : 'hold' },
-          lean: .27 + breathe, look: [.12, .4], gaze: [.05, .12], blink });
-      } else if (t < S.pdv) {
-        tech.position.set(.5, .02, .22); tech.rotation.y = 1.35;
-        const work = 1 - span(t, S.totem + .85, S.totem + 1.05), w = Math.sin(q(S.totem) * 16) * .012 * work;
-        T.pose({ left: { at: at(totem, -.3, 1.24, -.1), palm: [.6, 0, -.8], grip: 'flat' }, right: { at: mix([.66, .93, .55], at(totem, -.4, .95 + w, .2), work), palm: [.3, -.8, -.5], grip: 'pinch' }, lean: .14 + breathe, look: [.05, .3 * work + .05], gaze: [0, .1 * work], blink });
-        tool.visible = work > .5;
-      } else if (t < S.wall) {
-        tech.position.set(2.52, .02, -1.5); tech.rotation.y = .55;
-        const rest = span(t, S.pdv + .6, S.pdv + .85), tap = Math.abs(Math.sin(q(S.pdv) * 5.2)) * .05 * (1 - rest);
-        T.pose({ right: { at: at(pdv, -.21, .3, -.05), palm: [1, 0, .2], grip: 'flat' }, left: { at: mix(at(pdv, -.06 + tap, .36 + tap * .4, .06), [2.98, .97, -.78], rest), palm: [-.2, -1, -.3], grip: 'point' }, lean: .18 + breathe, look: [.2, .38], gaze: [.05, .1], blink });
-      } else {
-        // toca na tela, ela volta a funcionar, e ele abaixa a mão
-        tech.position.set(-1.42, .02, -3.16); tech.rotation.y = 2.75; client.visible = false;
-        const k = span(t, S.wall + .45, TAP) * (1 - span(t, TAP + .3, TAP + .8)), down = span(t, TAP + .35, TAP + 1.2);
-        T.pose({ right: { at: mix(mix([-1.06, 1.36, -3.4], [-.95, 1.52, -3.645], k), [-1.12, .98, -3.3], down), fingers: mix([.72, .12, -.68], [.1, -1, -.25], down), palm: mix([-.35, -.85, -.4], [-1, 0, -.2], down), grip: down > .5 ? 'relax' : 'point' }, lean: .03 + breathe, look: [-.35, -.08], blink });
-      }
-      kitBox.position.set(...(t < S.totem ? [-3.05, .95, -.98] : t < S.pdv ? [.45, .02, .7] : t < S.wall ? [3.5, .95, -1] : [-2.5, .02, -2.6]));
+      const wink = Math.max(0, 1 - Math.abs(((t + .6) % 2.7) - .12) / .09);
+      client.position.set(-.55, .02, .7); client.rotation.y = -2.6; client.userData.pose({ look: [-2.2, 1.2, -.95], shift: Math.sin(t * .9) * .015, t });
+      const name = t < S.totem ? 'printer' : t < S.pdv ? 'totem' : t < S.wall ? 'pdv' : 'wall', p = scenes[name](Math.max(0, t - S[name]));
+      tech.userData.pose({ ...p, lean: p.lean + Math.sin(t * 2.4) * .008, blink: wink, t }); tool.visible = !!p.tool;
+      kitBox.position.set(...{ printer: [-1.72, .95, -1.08], totem: [.2, .02, 1.0], pdv: [2.52, .95, -1.08], wall: [-2.5, .02, -2.6] }[name]);
       kitBox.rotation.y = .3;
     },
   };

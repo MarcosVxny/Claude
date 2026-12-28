@@ -147,7 +147,7 @@ export function makePDV(kit) {
   const scr = screen(kit, .325, .238, maintenance(1000, 740), pdvUI()); scr.position.set(0, .01, .0128); head.add(scr);
   const badge = plate(kit, 'gafil.', .05, .0125, '#ffffff'); badge.position.set(0, -.1255, .0128); head.add(badge);
   const receipt = paper(kit, g, .075, receiptTex(), .26, 1.25, -13, -1.35); receipt.position.set(0, .136, .045);
-  g.userData = { screen: scr, receipt };
+  g.userData = { screen: scr, receipt, head };
   return g;
 }
 

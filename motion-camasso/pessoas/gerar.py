@@ -194,15 +194,19 @@ def build(cfg):
         key = np.c_[f.ravel(), fuv.ravel()]; uniq, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.reshape(-1, 4)
         tri = np.concatenate([inv[:, [0, 1, 2]], inv[:, [0, 2, 3]]]); v, t = uniq[:, 0], uniq[:, 1]
         tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])]
-        if p['kind'] == 'cloth': 
+        if p['kind'] == 'cloth':
+            armb = [i for b, i in bi.items() if re.match('upperarm|lowerarm', b)]
             if cfg.get('polo'): p['co'] = flat_back(p['co'], n, low); n = normals(p['co'], f)
             p['arm'] = along_arm(p['co'], joint)
-            loose = np.clip(p['arm'], 0, 1) * (abs(p['co'][:, 0]) > 1.6) * .09 if cfg.get('polo') else 0
+            loose = np.clip(p['arm'], 0, 1) * (p['W'][:, armb].sum(1) > .5) * .09 if cfg.get('polo') else 0
             p['co'] = p['co'] + n * (.05 + np.asarray(loose)).reshape(-1, 1); p['arm'] = p['arm'][v]
+        if p['kind'] == 'skin' and cfg.get('polo'):  # recolhe a pele sob a camisa, fora do decote e dos braços
+            y = (p['co'][:, 1] - low) * S; inn = np.clip((abs(p['co'][:, 0]) - .55) / .4, 0, 1) * np.clip((1.47 - y) / .04, 0, 1) * (y > .9) * (p['W'][:, [i for b, i in bi.items() if re.match('upperarm|lowerarm|wrist|finger|metacarpal', b)]].sum(1) < .3)
+            p['co'] = p['co'] - n * (.13 * inn)[:, None]
         # folga para a pele não atravessar o tecido
         P = (p['co'][v] - [0, low, 0]) * S; uv = m['uv'][t]
         w = p['W'][v]; top = np.argsort(-w, 1)[:, :4]; tw = np.take_along_axis(w, top, 1); tw /= tw.sum(1, keepdims=True)
-        p.update(tri=tri, uv=uv, P=P, N=n[v], comp=components(fuv, len(m['uv']))[t])
+        p.update(v=v, tri=tri, uv=uv, P=P, N=n[v], comp=components(fuv, len(m['uv']))[t])
         mat = cfg['paint'](g, p)
         prim = dict(attributes=dict(POSITION=g.acc(P.astype('<f4'), 5126, 'VEC3', True), NORMAL=g.acc(n[v].astype('<f4'), 5126, 'VEC3'), TEXCOORD_0=g.acc(np.c_[uv[:, 0], 1 - uv[:, 1]].astype('<f4'), 5126, 'VEC2'), JOINTS_0=g.acc(top.astype('<u2'), 5123, 'VEC4'), WEIGHTS_0=g.acc(tw.astype('<f4'), 5126, 'VEC4')), indices=g.acc(tri.astype('<u4').ravel(), 5125, 'SCALAR'), material=mat)
         me = dict(name=p['kind'], primitives=[prim])
@@ -249,12 +253,39 @@ def tex(p, suffix, size, mode='RGB'):
     return image(f"{p['d']}/{p['nm']}_{suffix}.png", size, mode)
 
 
+def groom(img, p, amount):
+    """barba curta aparada e couro cabeludo escuro sob o cabelo, pintados pela posição no rosto"""
+    size = img.shape[0]; P = p['P']; ref = np.full((len(BASE['co']), 3), np.nan); ref[p['v']] = P; have = ~np.isnan(ref[:, 0])
+    d = lambda n: (lambda q: q / q.max())(np.linalg.norm(target(n), axis=1))
+    lip = d('mouth/mouth-lowerlip-volume-incr') + d('mouth/mouth-upperlip-volume-incr'); lip = np.clip(lip * 3.2, 0, 1)
+    m = ref[(lip > .5) & have]; my, mz, mw = m[:, 1].mean(), m[:, 2].max(), abs(m[:, 0]).max(); lv = lip[p['v']]
+    eye = ref[(d('eyes/l-eye-scale-incr') > .3) & have]; ey = eye[:, 1].mean(); chin = ref[(d('chin/chin-prominent-incr') > .6) & have][:, 1].min()
+    rng = np.random.default_rng(5); grain = np.asarray(Image.fromarray((rng.random((size, size)) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.5))).astype(float)
+    grain = np.clip((grain - 128) / 110 + .5, 0, 1); step = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+    mask = np.zeros((size, size)); scalp = np.zeros((size, size))
+    def fn(x, y, b, t):
+        q = b @ P[t]; ax, h, back = abs(q[:, 0]), q[:, 1], mz - q[:, 2]
+        top = my - .008 + .85 * np.clip(back - .028, 0, .035) + .55 * np.clip(back - .063, 0, .1)     # linha da bochecha, subindo até a costeleta
+        cheek = step(top - h, -.008, .014) * step(ax, mw * .6, mw * 1.25); under = step(my - .012 - h, 0, .008)
+        lipup = step(h, my - .004, my + .004) * step(my + .019 - h, 0, .009) * step(mw * 1.12 - ax, 0, .006) * (1 - .3 * step(.004 - ax, 0, .004))
+        side = .8 * step(mw * 1.5 - ax, 0, .012) * step(ax, mw * .85, mw * 1.1) * step(my + .014 - h, 0, .014)
+        k = np.maximum.reduce([cheek, under, lipup, side]) * step(h, chin - .012, chin + .014 + .1 * np.clip(back - .04, 0, .1)) * step(.128 - back, 0, .02) * (1 - np.clip(b @ lv[t], 0, 1))
+        mask[y, x] = np.maximum(mask[y, x], k)
+        scalp[y, x] = np.maximum(scalp[y, x], step(h, ey - .02, ey + .03) * step(back, .06, .1))
+    tri = p['tri']; raster(p['uv'], tri[P[tri].mean(1)[:, 1] > chin - .05], size, fn)
+    lum = img.mean(-1); scalp *= np.clip((172 - lum) / 45, 0, 1)
+    k = (mask * amount * (.62 + .38 * grain))[..., None]; img[:] = img * (1 - k) + np.array([44, 34, 29]) * k
+    k = (np.asarray(Image.fromarray((scalp * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(3))) / 255 * .8)[..., None]; img[:] = img * (1 - k) + np.array([38, 30, 26]) * k
+
+
 def common(cfg):
     def paint(g, p):
         k = p['kind']
         if k == 'skin':
             a = sum(w * np.asarray(image(f'{OLD}/skins/textures/{n}.png', cfg.get('res', 2048))).astype(float) for n, w in cfg['skin'].items())
-            return g.mat('skin', Image.fromarray(np.clip(a * cfg.get('skinmul', 1), 0, 255).astype('uint8')), rough=.52)
+            a *= cfg.get('skinmul', 1)
+            if cfg.get('beard'): groom(a, p, cfg['beard'])
+            return g.mat('skin', Image.fromarray(np.clip(a, 0, 255).astype('uint8')), rough=.52)
         if k == 'eye': 
             a = np.asarray(image(f"{OLD}/eyes/materials/{cfg['eye']}_eye.png", 512, 'RGBA')).astype(float); a[..., :3] *= cfg['eyemul']
             return g.mat('eye', Image.fromarray(np.clip(a, 0, 255).astype('uint8'), 'RGBA'), rough=.08, alpha='blend')
@@ -338,10 +369,13 @@ def cloth_client(img, p, size):
     return out
 
 
-TECH = common(dict(name='tecnico', polo=True, skin={'middleage_lightskinned_male_diffuse2': .74, 'young_darkskinned_male_diffuse': .26}, skinmul=[1, .97, .93], eye='brown', eyemul=[.62, .72, .68], cloth=cloth_tech, morphs=MORPHS, hairmul=[1.1, .85, .65],
-    targets={'macrodetails/caucasian-male-young': .7, 'macrodetails/african-male-young': .3, 'macrodetails/universal-male-young-averagemuscle-averageweight': 1,
-             'forehead/forehead-scale-vert-decr': .3, 'torso/torso-scale-horiz-decr': .3, 'mouth/mouth-angles-up': .3, U + 'eyebrows-left-inner-up': .3, U + 'eyebrows-right-inner-up': .3, 'nose/nose-scale-horiz-incr': .15, 'cheek/l-cheek-bones-incr': .25, 'cheek/r-cheek-bones-incr': .25, 'mouth/mouth-lowerlip-volume-incr': .2},
-    parts=[dict(kind='cloth', dir='clothes/male_casualsuit01'), dict(kind='hair', dir='hair/short04'), dict(kind='shoes', dir='clothes/shoes03'), dict(kind='brow', dir='eyebrows/eyebrow001'), dict(kind='lash', dir='eyelashes/eyelashes01'), dict(kind='eye', dir='eyes/high-poly'), dict(kind='teeth', dir='teeth/teeth_base')]))
+TECH = common(dict(name='tecnico', polo=True, beard=.6, skin={'young_lightskinned_male_diffuse2': .84, 'young_darkskinned_male_diffuse': .16}, skinmul=[1.02, .97, .92], eye='brown', eyemul=[.8, .84, .8], cloth=cloth_tech, morphs=MORPHS, hairmul=[1.4, 1.08, .84],
+    targets={'macrodetails/caucasian-male-young': .85, 'macrodetails/african-male-young': .15, 'macrodetails/universal-male-young-averagemuscle-averageweight': .88, 'macrodetails/universal-male-young-maxmuscle-averageweight': .12,
+             'macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions': .35,
+             'forehead/forehead-scale-vert-decr': .3, 'mouth/mouth-angles-up': .3, U + 'eyebrows-left-inner-up': .35, U + 'eyebrows-right-inner-up': .35, 'nose/nose-width1-decr': .2, 'nose/nose-hump-decr': .3, 'nose/nose-point-up': .2,
+             'cheek/l-cheek-bones-incr': .3, 'cheek/r-cheek-bones-incr': .3, 'mouth/mouth-lowerlip-volume-incr': .25, 'mouth/mouth-upperlip-volume-incr': .15, 'chin/chin-prominent-incr': .25, 'chin/chin-width-incr': .2, 'chin/chin-bones-incr': .25,
+             'head/head-fat-decr': .2, 'eyes/l-eye-scale-incr': .08, 'eyes/r-eye-scale-incr': .08, 'torso/torso-scale-horiz-decr': .35, 'neck/neck-scale-horiz-incr': .2},
+    parts=[dict(kind='cloth', dir='clothes/male_casualsuit01'), dict(kind='hair', dir='hair/short01'), dict(kind='shoes', dir='clothes/shoes03'), dict(kind='brow', dir='eyebrows/eyebrow001'), dict(kind='lash', dir='eyelashes/eyelashes01'), dict(kind='eye', dir='eyes/high-poly'), dict(kind='teeth', dir='teeth/teeth_base')]))
 CLIENT = common(dict(name='cliente', res=1024, skin={'young_lightskinned_female_diffuse3': 1}, skinmul=[.9, .84, .78], eye='brownlight', eyemul=[.62, .56, .5], cloth=cloth_client, morphs=MORPHS, hairmul=[.85, .66, .5],
     targets={'macrodetails/caucasian-female-young': 1, 'macrodetails/universal-female-young-averagemuscle-averageweight': 1,
              'nose/nose-scale-vert-decr': .2, 'nose/nose-width1-decr': .3, 'torso/torso-scale-horiz-decr': .3, 'mouth/mouth-angles-up': .6, U + 'mouth-corner-puller': .15, U + 'eyebrows-left-inner-up': 1.1, U + 'eyebrows-right-inner-up': 1.1, 'eyes/l-eye-scale-incr': .25, 'eyes/r-eye-scale-incr': .25, 'head/head-oval': .3},
