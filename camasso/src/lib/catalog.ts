@@ -42,6 +42,8 @@ export type Category = {
   image: string;
   /** Banner de fundo do bloco na página-mãe (1920×738) e lado do texto */
   banner?: string;
+  /** Versão celular do banner (390×581; o primeiro bloco 390×665, passa por trás do menu) */
+  bannerMobile?: string;
   bannerText?: "center" | "left" | "right";
   linhas: string[];
   marcas: string[];
@@ -120,6 +122,7 @@ export const CATEGORIES: Category[] = [
     intro: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com manutenção e suporte técnico nacional.",
     image: "/img/banners/impressoras.webp",
     banner: "/img/banners/hub-impressoras-termicas.webp",
+    bannerMobile: "/img/banners/hub-impressoras-termicas-m.webp",
     bannerText: "center",
     linhas: ["Desktop", "Industrial", "Pulseira", "Cupom"],
     marcas: ["Camasso"],
@@ -133,6 +136,7 @@ export const CATEGORIES: Category[] = [
     intro: "Totens interativos para varejo, saúde e serviços públicos, com tela touch e conectividade completa.",
     image: "/img/banners/totens.webp",
     banner: "/img/banners/hub-totens.webp",
+    bannerMobile: "/img/banners/hub-totens-m.webp",
     bannerText: "center",
     linhas: ["Pro", "Smart"],
     marcas: ["Camasso"],
@@ -146,6 +150,7 @@ export const CATEGORIES: Category[] = [
     intro: "Terminais de ponto de venda com tela touch e Android, em comodato, para varejo, supermercados e farmácias.",
     image: "/img/banners/pdvs.webp",
     banner: "/img/banners/hub-pdvs.webp",
+    bannerMobile: "/img/banners/hub-pdvs-m.webp",
     bannerText: "center",
     linhas: ["HD-780Pro", "HD-280F"],
     marcas: ["Camasso"],
@@ -159,6 +164,7 @@ export const CATEGORIES: Category[] = [
     intro: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
     image: "/img/banners/telas.webp",
     banner: "/img/banners/hub-telas-interativas.webp",
+    bannerMobile: "/img/banners/hub-telas-interativas-m.webp",
     bannerText: "right",
     linhas: ['43"', '65" a 86"'],
     marcas: ["Camasso"],
@@ -172,6 +178,7 @@ export const CATEGORIES: Category[] = [
     intro: "Computadores para a operação da sua empresa, em compra ou locação, com o suporte da Camasso.",
     image: "/img/solucoes/notebooks.jpg",
     banner: "/img/banners/hub-notebooks.webp",
+    bannerMobile: "/img/banners/hub-notebooks-m.webp",
     bannerText: "left",
     linhas: [],
     marcas: [],

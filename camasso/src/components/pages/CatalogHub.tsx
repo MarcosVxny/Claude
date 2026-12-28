@@ -7,8 +7,8 @@ export function CatalogHub({ family }: { family: Family }) {
   const cats = categoriesOf(family);
   return (
     <>
-      <section id="categorias" className="space-y-3 bg-cm-muted px-0 pb-3 pt-[84px] lg:space-y-3 lg:pt-[92px]">
-        {cats.map((c) => {
+      <section id="categorias" className={`space-y-3 bg-cm-muted px-0 pb-3 lg:space-y-3 ${cats[0]?.banner ? "" : "pt-[84px] lg:pt-[92px]"}`}>
+        {cats.map((c, idx) => {
           const n = productsOf(c.slug).length;
           const title = (
             <h2 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[38px] lg:text-[45px]">
@@ -35,16 +35,30 @@ export function CatalogHub({ family }: { family: Family }) {
                 : side === "right"
                   ? "items-center justify-end text-left"
                   : "items-center justify-start text-left";
+            // O primeiro bloco passa por trás do menu fixo (arte 1920×860 / 390×665); os demais 1920×738 / 390×581.
+            const first = idx === 0;
+            const btn = "max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]";
             return (
               <article key={c.slug} id={c.slug} data-reveal className="relative scroll-mt-24 overflow-hidden bg-white">
-                {/* Celular: texto em cima e a arte inteira embaixo */}
-                <div className="px-6 pt-10 text-center md:hidden">
+                <picture>
+                  {c.bannerMobile && <source media="(max-width: 767px)" srcSet={c.bannerMobile} />}
+                  <img
+                    src={c.banner}
+                    alt={c.name}
+                    loading={first ? "eager" : "lazy"}
+                    className={`absolute inset-0 size-full object-cover object-bottom md:static md:block md:h-auto ${first ? "md:aspect-[1920/860]" : "md:aspect-[1920/738]"}`}
+                  />
+                </picture>
+                {/* Celular: texto no topo da arte, produtos embaixo */}
+                <div className={`relative px-5 text-center md:hidden ${first ? "min-h-[170.5vw] pt-[108px]" : "min-h-[149vw] pt-8"}`}>
                   {title}
-                  <p className="mx-auto mt-3 max-w-[640px] text-balance text-[19px] leading-[27px] text-cm-text">{c.headline}</p>
-                  {actions("justify-center")}
+                  <p className="mx-auto mt-2 max-w-[340px] text-balance text-[17px] leading-[24px] text-cm-text">{c.headline}</p>
+                  <div className="mt-5 flex flex-nowrap items-center justify-center gap-2">
+                    <a href={`/${family}/${c.slug}/`} className={`cm-btn cm-btn-primary whitespace-nowrap ${btn}`}>{n > 0 ? "Ver produtos" : "Saiba mais"}</a>
+                    <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className={`cm-btn cm-btn-outline whitespace-nowrap bg-white/80 ${btn}`}>Falar com especialista</a>
+                  </div>
                 </div>
-                <img src={c.banner} alt={c.name} loading="lazy" className="mt-6 block aspect-[1920/738] w-full object-cover md:mt-0" />
-                <div className={`absolute inset-0 hidden md:flex ${box}`}>
+                <div className={`absolute inset-0 hidden md:flex ${box} ${first ? "pt-[92px]" : ""}`}>
                   <div className={side === "center" ? "max-w-[560px] px-6" : side === "right" ? "mr-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0" : "ml-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0"}>
                     {title}
                     <p className={`mt-3 text-balance text-[19px] leading-[27px] text-cm-text lg:text-[21px] lg:leading-[30px] ${side === "center" ? "mx-auto" : ""}`}>{c.headline}</p>
