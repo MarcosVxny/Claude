@@ -4,6 +4,7 @@ import { PageShell } from "@/components/pages/PageShell";
 import { PageHero } from "@/components/pages/PageHero";
 import { CategoryListing } from "@/components/pages/CategoryListing";
 import { CtaBand } from "@/components/pages/CtaBand";
+import { CategoryInfoBottom, CategoryInfoTop } from "@/components/pages/category/CategoryInfo";
 import { FAMILIES, categoriesOf, categoryBy, productsOf } from "@/lib/catalog";
 
 export const dynamicParams = false;
@@ -20,12 +21,14 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
   return (
     <PageShell>
       <PageHero image={c.photo ?? c.image} title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.equipamentos.name, href: "/equipamentos/" }, { label: c.name }]} />
+      <CategoryInfoTop category={c} />
       <CategoryListing
         family="equipamentos"
         category={c}
         products={productsOf(c.slug)}
         siblings={categoriesOf("equipamentos").map((s) => ({ slug: s.slug, name: s.name }))}
       />
+      <CategoryInfoBottom category={c} />
       <CtaBand origem={`categoria-${c.slug}`} tipo="outsourcing" />
     </PageShell>
   );

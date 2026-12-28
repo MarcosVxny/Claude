@@ -658,3 +658,6 @@ body { background-image: var(--grid-dark); background-size: 64px 64px; backgroun
 body:has(.cm-nogrid) { background-image: none; }
 .cm-glass-dark { background-color: rgb(13 59 54 / 0.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .cm-glass { background-color: rgb(255 255 255 / 0.78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+@keyframes cm-progress { from { width: 0; } to { width: 100%; } }
+.cm-progress { animation: cm-progress 4.5s linear forwards; }
+@media (prefers-reduced-motion: reduce) { .cm-progress { animation: none; } }

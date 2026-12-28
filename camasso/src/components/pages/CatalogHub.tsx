@@ -29,9 +29,6 @@ export function CatalogHub({ family }: { family: Family }) {
             // Foto no bloco inteiro; lado esquerdo com desfoque suave e clareado. Texto entra em sequência e, no monitor,
             // mostra 3 produtos de verdade da categoria (um de cada linha), em vez de só texto.
             const first = idx === 0;
-            const all = productsOf(c.slug);
-            const chips = Array.from(new Set(all.map((p) => p.linha).filter(Boolean))) as string[];
-            const picks = [...chips.map((l) => all.find((p) => p.linha === l)!), ...all].filter((p, k, arr) => arr.indexOf(p) === k).slice(0, 3);
             const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
             return (
               <article key={c.slug} id={c.slug} className="group relative scroll-mt-24 overflow-hidden bg-white">
@@ -43,29 +40,8 @@ export function CatalogHub({ family }: { family: Family }) {
                   <div className="w-full px-5 md:ml-[var(--cm-gx)] md:w-[42%] md:max-w-[600px] md:px-0">
                     <div data-reveal style={d(0)}>{title}</div>
                     <p data-reveal style={d(120)} className="mt-3 text-pretty text-[17px] leading-[25px] text-cm-text lg:text-[20px] lg:leading-[29px]">{c.headline}</p>
-                    {picks.length > 0 && (
-                      <ul data-reveal style={d(240)} className="mt-5 hidden grid-cols-3 gap-2.5 xl:grid">
-                        {picks.map((p) => (
-                          <li key={p.slug}>
-                            <a href={`/${family}/${c.slug}/${p.slug}/`} className="group/p flex h-full flex-col rounded-[16px] bg-white p-2 shadow-[0_4px_18px_rgba(6,31,30,0.08)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(6,31,30,0.16)]">
-                              <span className="flex h-[78px] items-center justify-center overflow-hidden rounded-[10px] bg-white">
-                                <img src={p.image} alt="" loading="lazy" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover/p:scale-[1.06]" />
-                              </span>
-                              <span className="mt-1.5 line-clamp-2 px-1 pb-0.5 text-[12.5px] font-semibold leading-[16px] text-cm-dark">{p.name}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {chips.length > 0 && (
-                      <ul data-reveal style={d(240)} className="mt-4 flex flex-wrap gap-2 xl:hidden">
-                        {chips.map((t) => (
-                          <li key={t} className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-cm-dark shadow-[0_2px_8px_rgba(6,31,30,0.08)]">{t}</li>
-                        ))}
-                      </ul>
-                    )}
-                    <div data-reveal style={d(360)} className="mt-6 flex flex-nowrap items-center gap-2 md:gap-3">
-                      <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary whitespace-nowrap max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">{n > 1 ? `Ver os ${n} produtos` : n === 1 ? "Ver produto" : "Saiba mais"}</a>
+                    <div data-reveal style={d(240)} className="mt-6 flex flex-nowrap items-center gap-2 md:gap-3">
+                      <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary whitespace-nowrap max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">{n > 0 ? "Ver produtos" : "Saiba mais"}</a>
                       <a href="#contato" className="cm-btn cm-btn-outline whitespace-nowrap bg-white max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">Falar com especialista</a>
                     </div>
                   </div>

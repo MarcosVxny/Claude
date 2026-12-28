@@ -17,6 +17,8 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **Páginas de categoria informativas (v122)**: cada categoria de `/equipamentos/<cat>/` e `/insumos/<cat>/` conta o que o produto é e o que faz pelo negócio, ANTES da listagem: (1) intro + 4 cards de uso; (2) "Qual escolher?" interativo (`category/Chooser.tsx`: lista de linhas à esquerda, painel com descrição, selos de fatos, "Indicada para" e link do modelo; avança sozinho com barra de progresso, hover/clique escolhe); (3) "Por que escolher ... da Camasso" em faixa escura com grid e cards `cm-glass-dark`; (4) setores com link para `/<segmento>/`; (5) "Conheça os modelos" + listagem; (6) sustentabilidade (só quem usa insumo) e FAQ (`FaqList`); (7) formulário. Conteúdo em `src/lib/categoryContent.ts` (uma entrada por categoria), SÓ com dados dos catálogos validados: sem ficha técnica, sem configuração, sem número inventado. Etiquetas: o seletor é por aplicação ("O que você precisa etiquetar?"), não por material. Categoria sem produtos (Notebooks) não mostra listagem. O `PulseiraGuide` saiu (os dados dele estão no seletor de pulseiras).
+- **Blocos de foto dos hubs `/equipamentos/` e `/insumos/` (v122)**: só título, frase e botões ("Ver produtos" + "Falar com especialista"), como Notebooks, com zoom da foto no hover. NUNCA mostrar mini-cards de produto, pílulas de linhas nem quantidade de produtos ("Ver os N produtos").
 - **v121 Sustentabilidade só onde há insumo**: na página de produto, o `SustainSection` aparece para impressoras, totens, PDVs e todos os insumos; NÃO aparece em telas interativas nem notebooks (não usam insumo).
 - **v120**:
   - **Grid nunca vaza por dentro de card/pílula.** Card translúcido sobre o grid usa `.cm-glass-dark` (faixas escuras) ou `.cm-glass` (claras): fundo quase opaco + blur 16px. Pílulas sobre o grid: cor sólida (ex.: #1f4b45).
@@ -97,7 +99,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v121.
+- Última versão entregue: v122.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
