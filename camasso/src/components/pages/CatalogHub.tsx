@@ -7,7 +7,7 @@ export function CatalogHub({ family }: { family: Family }) {
   const cats = categoriesOf(family);
   return (
     <>
-      <section id="categorias" className={`space-y-3 bg-cm-muted px-0 pb-3 lg:space-y-3 ${cats[0]?.banner ? "" : "pt-[84px] lg:pt-[92px]"}`}>
+      <section id="categorias" className={`space-y-3 bg-cm-muted px-0 pb-3 lg:space-y-3 ${cats[0]?.banner || cats[0]?.photo ? "" : "pt-[84px] lg:pt-[92px]"}`}>
         {cats.map((c, idx) => {
           const n = productsOf(c.slug).length;
           const title = (
@@ -26,6 +26,42 @@ export function CatalogHub({ family }: { family: Family }) {
               </a>
             </div>
           );
+          if (c.photo) {
+            // Foto de segmento no bloco inteiro; lado esquerdo com desfoque suave e clareado para o texto (estilo clean).
+            const first = idx === 0;
+            const chips = Array.from(new Set(productsOf(c.slug).map((p) => p.linha).filter(Boolean))) as string[];
+            return (
+              <article key={c.slug} id={c.slug} data-reveal className="relative scroll-mt-24 overflow-hidden bg-white">
+                <img src={c.photo} alt={c.name} loading={first ? "eager" : "lazy"} className={`absolute inset-0 size-full object-cover md:object-center ${c.slug === "totens" ? "object-[40%_center]" : "object-[72%_center]"}`} />
+                {/* desfoque + véu claro: celular de cima para baixo, monitor da esquerda para a direita */}
+                <div aria-hidden className="absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(180deg,#000_0%,#000_38%,transparent_62%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_30%,transparent_58%)]" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.92)_0%,rgba(255,255,255,.75)_40%,rgba(255,255,255,0)_66%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,.9)_0%,rgba(255,255,255,.72)_32%,rgba(255,255,255,0)_60%)]" />
+                <div className={`relative flex items-start md:aspect-[2000/848] md:min-h-0 md:items-center ${first ? "min-h-[190vw] pt-[108px] md:pt-[92px]" : "min-h-[165vw] pt-9 md:pt-0"}`}>
+                  <div className="w-full px-5 md:ml-[6%] md:w-[38%] md:max-w-[560px] md:px-0">
+                    {c.tag && (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-cm-green-dark/20 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-cm-green-dark backdrop-blur">
+                        <span className="size-1.5 rounded-full bg-cm-green" />
+                        {c.tag}
+                      </span>
+                    )}
+                    <div className="mt-4">{title}</div>
+                    <p className="mt-3 max-w-[460px] text-[17px] leading-[25px] text-cm-text lg:text-[20px] lg:leading-[29px]">{c.headline}</p>
+                    {chips.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {chips.map((t) => (
+                          <li key={t} className="rounded-full bg-white/85 px-3 py-1 text-[13px] font-medium text-cm-dark shadow-[0_1px_0_rgba(6,31,30,0.06)] ring-1 ring-black/5">{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="mt-6 flex flex-nowrap items-center gap-2 md:gap-3">
+                      <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary whitespace-nowrap max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">{n > 0 ? "Ver produtos" : "Saiba mais"}</a>
+                      <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className="cm-btn cm-btn-outline whitespace-nowrap bg-white/80 max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">Falar com especialista</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          }
           if (c.banner) {
             // Banner de fundo no bloco inteiro (1920×738). Texto no meio ou ao lado, conforme o produto na arte.
             const side = c.bannerText ?? "center";

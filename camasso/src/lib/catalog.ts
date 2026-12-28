@@ -41,6 +41,10 @@ export type Category = {
   intro: string;
   image: string;
   /** Banner de fundo do bloco na página-mãe (1920×738) e lado do texto */
+  /** Foto de segmento (2000×848) para o bloco da página-mãe: texto à esquerda sobre desfoque suave */
+  photo?: string;
+  /** Etiqueta curta acima do título no bloco */
+  tag?: string;
   banner?: string;
   /** Versão celular do banner (390×581; o primeiro bloco 390×665, passa por trás do menu) */
   bannerMobile?: string;
@@ -129,6 +133,8 @@ export const CATEGORIES: Category[] = [
     name: "Impressoras térmicas",
     intro: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com manutenção e suporte técnico nacional.",
     image: "/img/banners/impressoras.webp",
+    photo: "/img/banners/foto-impressoras-termicas.webp",
+    tag: "Comodato com manutenção inclusa",
     banner: "/img/banners/hub-impressoras-termicas.webp",
     bannerMobile: "/img/banners/hub-impressoras-termicas-m.webp",
     bannerText: "center",
@@ -143,6 +149,8 @@ export const CATEGORIES: Category[] = [
     name: "Totens de autoatendimento",
     intro: "Totens interativos para varejo, saúde e serviços públicos, com tela touch e conectividade completa.",
     image: "/img/banners/totens.webp",
+    photo: "/img/banners/foto-totens.webp",
+    tag: "Autoatendimento",
     banner: "/img/banners/hub-totens.webp",
     bannerMobile: "/img/banners/hub-totens-m.webp",
     bannerText: "center",
@@ -157,6 +165,8 @@ export const CATEGORIES: Category[] = [
     name: "PDVs",
     intro: "Terminais de ponto de venda com tela touch e Android, em comodato, para varejo, supermercados e farmácias.",
     image: "/img/banners/pdvs.webp",
+    photo: "/img/banners/foto-pdvs.webp",
+    tag: "Varejo e farmácias",
     banner: "/img/banners/hub-pdvs.webp",
     bannerMobile: "/img/banners/hub-pdvs-m.webp",
     bannerText: "center",
@@ -171,6 +181,8 @@ export const CATEGORIES: Category[] = [
     name: "Telas interativas",
     intro: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
     image: "/img/banners/telas.webp",
+    photo: "/img/banners/foto-telas-interativas.webp",
+    tag: "Reuniões, treinamentos e aulas",
     banner: "/img/banners/hub-telas-interativas.webp",
     bannerMobile: "/img/banners/hub-telas-interativas-m.webp",
     bannerText: "right",
@@ -185,6 +197,8 @@ export const CATEGORIES: Category[] = [
     name: "Notebooks",
     intro: "Computadores para a operação da sua empresa, em compra ou locação, com o suporte da Camasso.",
     image: "/img/solucoes/notebooks.jpg",
+    photo: "/img/banners/foto-notebooks.webp",
+    tag: "Para a equipe da sua empresa",
     banner: "/img/banners/hub-notebooks.webp",
     bannerMobile: "/img/banners/hub-notebooks-m.webp",
     bannerText: "left",
