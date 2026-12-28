@@ -17,6 +17,8 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- v94 REGRA PARA O SITE TODO: NÃO usar breadcrumb ("Home / Equipamentos / …") em nenhuma página, nem no topo dos banners. Listagem de produtos: 4 cards por linha (xl), compactos.
+- v94 Página de produto: galeria à esquerda (imagem principal + 4 miniaturas, componente `ProductGallery`; enquanto não há fotos reais completa com imagens da categoria), à direita título, "Descrição do produto" longa (descrição + 3 parágrafos sobre a Camasso: comodato/manutenção/suporte ou fabricação própria), destaques, botões "Quero contratar outsourcing" e "Ver catálogo" (com ícone). "Informações do produto" = resumo do catálogo (`SpecTable`, "Ver mais"); campos de impressoras: largura, velocidade, resolução, linguagem, conectividade ("Sob consulta" até chegar o catálogo). Sustentabilidade (texto rascunho: diretivas/certificações, ISO 14001, 100% energia renovável — confirmar com a Camasso). Produtos similares: imagem, título, descrição, "Saiba mais". Sem card gigante em volta da imagem.
 - v93: títulos dos blocos das páginas-mãe seguem o padrão da home (primeira palavra verde + resto cinza, 56px, `text-cm-text` na frase). Sem botão "← Todos…" na listagem; a lateral tem só busca, "Categoria" (os tipos: ex. pulseiras = Premium, Soft, Neonatal, Classificação de risco, Classificação em folha, Cartucho; etiquetas = Couché, BOPP, Poliéster) e Marca (se >1). Blocos da mãe ≈ 33vw de imagem (um pouco maior que a v92).
 - Páginas internas (v92): margens laterais menores que a home (`.cm-interior .cm-container`, 15–44px). Blocos da página-mãe NÃO são 100vh (≈640px a 1440). Hero da mãe tem descrição geral + botões "Solicitar contato" (→ `/#contato`) e "Ver categorias".
 - Listagem: sidebar tem busca, "← Todos os equipamentos/insumos", "Tipo" (linhas da categoria, escolha única) e "Marca" (só se >1). NUNCA listar outras categorias na lateral. Quando Marcos enviar o catálogo, criar subcategorias reais (multifuncionais, plotters etc.) em `catalog.ts`.
@@ -50,7 +52,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v93.
+- Última versão entregue: v94.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

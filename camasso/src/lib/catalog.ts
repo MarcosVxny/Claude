@@ -346,7 +346,7 @@ export const PRODUCTS: Product[] = [
     linha: "Pulseira",
     marca: "Gainscha",
     highlights: ["Impressão de pulseiras", "Em comodato", "Manutenção preventiva e corretiva", "Substituição de peças"],
-    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora GS2208D"], ["Segmento", "Pulseira"], ["Tipo", "Desktop"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Resolução, velocidade e conectividade", CONSULT]]),
+    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora GS2208D"], ["Segmento", "Pulseira"], ["Tipo", "Desktop"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Largura de impressão", CONSULT], ["Velocidade máxima", CONSULT], ["Resolução (dpi)", CONSULT], ["Linguagem de impressão", CONSULT], ["Conectividade", CONSULT]]),
   },
   {
     slug: "impressora-de-etiqueta-ga2408t",
@@ -358,7 +358,7 @@ export const PRODUCTS: Product[] = [
     linha: "Desktop",
     marca: "Gainscha",
     highlights: ["Etiquetas de remessa, estoque e laboratório", "Em comodato", "Reposição de ribbon automática", "Suporte técnico nacional"],
-    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora GA2408T"], ["Segmento", "Etiqueta"], ["Tipo", "Desktop"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Resolução, velocidade e conectividade", CONSULT]]),
+    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora GA2408T"], ["Segmento", "Etiqueta"], ["Tipo", "Desktop"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Largura de impressão", CONSULT], ["Velocidade máxima", CONSULT], ["Resolução (dpi)", CONSULT], ["Linguagem de impressão", CONSULT], ["Conectividade", CONSULT]]),
   },
   {
     slug: "impressora-industrial-gi2408t",
@@ -370,7 +370,7 @@ export const PRODUCTS: Product[] = [
     linha: "Industrial",
     marca: "Gainscha",
     highlights: ["Alto volume de impressão", "Indústria e logística", "Em comodato", "Manutenção preventiva e corretiva"],
-    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora Gi2408T"], ["Segmento", "Etiqueta"], ["Tipo", "Industrial"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Resolução, velocidade e conectividade", CONSULT]]),
+    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora Gi2408T"], ["Segmento", "Etiqueta"], ["Tipo", "Industrial"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Largura de impressão", CONSULT], ["Velocidade máxima", CONSULT], ["Resolução (dpi)", CONSULT], ["Linguagem de impressão", CONSULT], ["Conectividade", CONSULT]]),
   },
   {
     slug: "impressora-de-cupom-wp80c",
@@ -382,7 +382,7 @@ export const PRODUCTS: Product[] = [
     linha: "Cupom",
     marca: "Gainscha",
     highlights: ["Cupom e senha", "Para PDV e totem", "Em comodato", "Suporte técnico nacional"],
-    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora WP80C"], ["Segmento", "Cupom"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Resolução, velocidade e conectividade", CONSULT]]),
+    specs: spec([["Fabricante", "Gainscha"], ["Produto", "Impressora WP80C"], ["Segmento", "Cupom"], ["Contratação", "Compra ou comodato (outsourcing)"], ["Largura de impressão", CONSULT], ["Velocidade máxima", CONSULT], ["Resolução (dpi)", CONSULT], ["Linguagem de impressão", CONSULT], ["Conectividade", CONSULT]]),
   },
   // ---- Totens
   {

@@ -7,9 +7,9 @@ export function ProductCard({ p, href }: { p: Product; href: string }) {
       <div className="aspect-[4/3] overflow-hidden bg-cm-muted">
         <img src={p.image} alt={p.name} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[19px] font-semibold leading-[24px] tracking-[-0.01em] text-cm-dark">{p.name}</h3>
-        <p className="mt-2 line-clamp-3 text-[14.5px] leading-[22px] text-cm-text">{p.short}</p>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="text-[17px] font-semibold leading-[22px] tracking-[-0.01em] text-cm-dark">{p.name}</h3>
+        <p className="mt-2 line-clamp-3 text-[14px] leading-[21px] text-cm-text">{p.short}</p>
         <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[14px] font-semibold text-cm-green-dark">
           Saiba mais
           <span className="flex size-8 items-center justify-center rounded-full bg-cm-green-dark text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
