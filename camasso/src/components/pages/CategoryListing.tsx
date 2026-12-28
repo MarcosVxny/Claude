@@ -86,8 +86,8 @@ export function CategoryListing({ family, category, products, siblings }: { fami
             <p className="rounded-[22px] bg-white p-8 text-center text-[16px] text-cm-text">Nenhum produto encontrado com esses filtros.</p>
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-4">
-              {shown.map((p) => (
-                <li key={p.slug}>
+              {shown.map((p, i) => (
+                <li key={p.slug} data-reveal="card" style={{ ["--d" as string]: `${(i % 4) * 80}ms` }}>
                   <ProductCard p={p} href={`/${family}/${category.slug}/${p.slug}/`} />
                 </li>
               ))}

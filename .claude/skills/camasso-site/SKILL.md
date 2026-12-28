@@ -17,6 +17,12 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **v120**:
+  - **Grid nunca vaza por dentro de card/pílula.** Card translúcido sobre o grid usa `.cm-glass-dark` (faixas escuras) ou `.cm-glass` (claras): fundo quase opaco + blur 16px. Pílulas sobre o grid: cor sólida (ex.: #1f4b45).
+  - **Equipamentos e Insumos (`/equipamentos/`, `/insumos/`) SEM grid**: `CatalogHub` tem `.cm-nogrid` (`body:has(.cm-nogrid)` tira o grid).
+  - **Blocos de foto do CatalogHub**: título, frase, depois (≥1280px) 3 mini-cards de produtos reais da categoria (um por linha, foto inteira `object-contain`), botão "Ver os N produtos". Abaixo de 1280px, pílulas brancas das linhas. Entrada em sequência (data-reveal com `--d` 0/120/240/360) e zoom lento da foto no hover.
+  - **Sustentabilidade = `SustainSection`** (ciclo animado, a MESMA em todas as páginas): Outsourcing, páginas de segmento e páginas de produto (substituiu o card verde que citava "100% energia renovável").
+  - **Animações em todas as páginas**: cards com `data-reveal="card"` escalonado (listagens de categoria, produto, segmentos) e hover verde com ícone flutuando (segmentos). `ScrollReveal` também observa elementos que entram depois (MutationObserver).
 - **v119**:
   - **Contato = SEMPRE o formulário.** Nada de botão direto para WhatsApp nas páginas (WhatsApp só no rodapé). Botão do menu: "Entrar em contato" → `#contato`; se a página não tiver formulário, o Header manda para `/#contato`. `CtaBand` agora renderiza o `ContactForm` (fim de categorias, hubs, Quem somos, Certificações); página de produto termina com `ContactForm` e o botão "Quero contratar outsourcing" leva a `#contato`.
   - **Grid no site todo**: o grid fica no `<body>`; seções não devem ter fundo próprio inteiro (tirados `bg-cm-muted`/`bg-white` de Segmentos, Blog, formulário, CatalogHub, SegmentPage).
@@ -90,7 +96,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v119.
+- Última versão entregue: v120.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

@@ -8,7 +8,7 @@ import { FaqList } from "./FaqList";
 import { ExpandCards } from "./outsourcing/ExpandCards";
 import { HeroSlides } from "./outsourcing/HeroSlides";
 import { StepsTimeline } from "./outsourcing/StepsTimeline";
-import { SustainCycle } from "./outsourcing/SustainCycle";
+import { SustainSection } from "./outsourcing/SustainSection";
 
 /* ---------------------------------------------------------------------------------------------
  * Página de Outsourcing (v118): a mais importante do site. Cada seção responde a uma dor do cliente.
@@ -224,7 +224,7 @@ export function OutsourcingPage() {
         <Head light title="Um modelo integrado em" green="quatro pilares" text="Equipamentos, insumos, manutenção e gestão numa só solução: controle total da operação, menos custo e mais eficiência." />
         <ul className="cm-container mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {PILLARS.map((p, i) => (
-            <li key={p.title} data-reveal="card" style={{ ["--d" as string]: `${i * 90}ms` }} className="group rounded-[24px] border border-white/10 bg-white/[0.06] p-7 text-white transition-[background-color,border-color] duration-500 hover:border-cm-green/50 hover:bg-white/[0.1]">
+            <li key={p.title} data-reveal="card" style={{ ["--d" as string]: `${i * 90}ms` }} className="cm-glass-dark group rounded-[24px] border border-white/10 p-7 text-white transition-[border-color] duration-500 hover:border-cm-green/60">
               <div className="flex items-center justify-between">
                 <span className="flex size-12 items-center justify-center rounded-[14px] bg-cm-green text-cm-footer transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                   <p.icon size={24} />
@@ -241,14 +241,14 @@ export function OutsourcingPage() {
           <Head light title="Equipamentos que você pode" green="usar com a Camasso" text="Tudo em outsourcing, com manutenção inclusa. Os insumos entram no mesmo contrato." />
           <div className="cm-container mt-12">
             <ExpandCards items={EQUIP} />
-            <div data-reveal className="mt-5 flex flex-col gap-4 rounded-[24px] border border-white/10 bg-white/[0.06] px-7 py-6 text-white md:flex-row md:items-center md:justify-between">
+            <div data-reveal className="cm-glass-dark mt-5 flex flex-col gap-4 rounded-[24px] border border-white/10 px-7 py-6 text-white md:flex-row md:items-center md:justify-between">
               <p className="text-[17px] leading-[25px]">
                 <strong className="font-semibold">Insumos no mesmo contrato:</strong> <span className="text-white/80">reposição antes de faltar.</span>
               </p>
               <ul className="flex flex-wrap gap-2">
                 {INSUMOS.map((x) => (
                   <li key={x.name}>
-                    <a href={x.href} className="block rounded-full bg-white/10 px-4 py-2 text-[14.5px] font-medium transition-colors hover:bg-cm-green hover:text-cm-footer">
+                    <a href={x.href} className="block rounded-full bg-[#1f4b45] px-4 py-2 text-[14.5px] font-medium transition-colors hover:bg-cm-green hover:text-cm-footer">
                       {x.name}
                     </a>
                   </li>
@@ -328,10 +328,7 @@ export function OutsourcingPage() {
       </section>
 
       {/* 8. Sustentabilidade: ciclo em loop */}
-      <section className={PAD}>
-        <Head title="Eficiência que também" green="reduz desperdício" text="O outsourcing usa melhor cada recurso: menos troca de equipamento, menos insumo desperdiçado e mais controle sobre o impacto." />
-        <SustainCycle />
-      </section>
+      <SustainSection />
 
       {/* 9. Passo a passo */}
       <section id="como-funciona" className={`scroll-mt-24 ${PAD}`}>

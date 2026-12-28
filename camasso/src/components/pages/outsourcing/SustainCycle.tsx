@@ -29,7 +29,7 @@ export function SustainCycle() {
         onMouseEnter={() => (setHold(true), setA(k))}
         onMouseLeave={() => setHold(false)}
         onFocus={() => setA(k)}
-        className={`flex w-full items-start gap-4 rounded-[22px] p-5 text-left transition-all duration-500 ${on ? "bg-white shadow-[0_14px_40px_rgba(6,31,30,0.1)]" : "bg-transparent"}`}
+        className={`flex w-full items-start gap-4 rounded-[22px] p-5 text-left transition-all duration-500 ${on ? "bg-white shadow-[0_14px_40px_rgba(6,31,30,0.1)]" : "cm-glass"}`}
       >
         <span className={`flex size-12 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${on ? "bg-cm-green-dark text-white" : "bg-cm-green/10 text-cm-green-dark"}`}>
           <it.icon size={22} />

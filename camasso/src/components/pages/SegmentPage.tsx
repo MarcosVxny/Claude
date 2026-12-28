@@ -4,7 +4,8 @@ import {
 } from "lucide-react";
 import { PageHero } from "./PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { DIFERENCIAIS, SEGMENT_CONTENT, SUSTENTABILIDADE, type IconKey } from "@/lib/segmentPages";
+import { DIFERENCIAIS, SEGMENT_CONTENT, type IconKey } from "@/lib/segmentPages";
+import { SustainSection } from "./outsourcing/SustainSection";
 import { SectionTitle } from "@/components/sections/SectionTitle";
 import { SEGMENT_LIST } from "@/lib/catalog";
 
@@ -97,11 +98,11 @@ export function SegmentPage({ seg }: { seg: Seg }) {
       <section className="cm-page-hero relative isolate overflow-hidden bg-[#012a27] py-[clamp(56px,7vw,100px)]">
         <div aria-hidden className="cm-page-hero-bg absolute inset-0 -z-10" />
         <Heading title="Vantagens" text="Descubra como ajudamos o seu negócio com equipamentos, insumos e serviços pensados para o seu setor." light />
-        <ul className="cm-container mt-10 grid gap-4 md:grid-cols-3 lg:gap-5" data-reveal>
-          {c.advantages.map((a) => (
-            <li key={a.title} className="rounded-[22px] bg-white p-7">
+        <ul className="cm-container mt-10 grid gap-4 md:grid-cols-3 lg:gap-5">
+          {c.advantages.map((a, i) => (
+            <li key={a.title} data-reveal="card" style={{ ["--d" as string]: `${i * 100}ms` }} className="group rounded-[22px] bg-white p-7 transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(15,179,75,0.25)]">
               <h3 className="text-[20px] font-semibold text-cm-dark">{a.title}</h3>
-              <span className="mt-3 block h-[3px] w-12 rounded-full bg-cm-green" />
+              <span className="mt-3 block h-[3px] w-12 rounded-full bg-cm-green transition-[width] duration-500 group-hover:w-24" />
               <p className="mt-4 text-[15.5px] leading-[24px] text-cm-text">{a.text}</p>
             </li>
           ))}
@@ -116,14 +117,16 @@ export function SegmentPage({ seg }: { seg: Seg }) {
       {/* O que fornecemos: só ícones, sem fotos de produto */}
       <section className="py-[clamp(56px,7vw,110px)]">
         <Heading title={c.solutionsTitle} text="Equipamentos em outsourcing, com suporte técnico no estado de São Paulo, e insumos de fabricação própria entregues em todo o Brasil." />
-        <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5" data-reveal>
-          {c.solutions.map((x) => {
+        <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {c.solutions.map((x, i) => {
             const Icon = ICONS[x.icon];
             return (
-              <li key={x.title} className="rounded-[22px] bg-white p-7 shadow-[0_2px_14px_rgba(6,31,30,0.06)]">
-                <Icon className="size-10 text-cm-green-dark" strokeWidth={1.5} />
-                <h3 className="mt-5 text-[19px] font-semibold leading-[24px] text-cm-dark">{x.title}</h3>
-                <p className="mt-2 text-[15.5px] leading-[24px] text-cm-text">{x.text}</p>
+              <li key={x.title} data-reveal="card" style={{ ["--d" as string]: `${(i % 3) * 100}ms` }} className="group rounded-[22px] bg-white p-7 shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-[background-color,box-shadow] duration-500 hover:bg-cm-green-dark hover:shadow-[0_20px_50px_rgba(0,133,66,0.25)]">
+                <span className="cm-float block w-fit" style={{ animationDelay: `${i * 0.35}s` }}>
+                  <Icon className="size-10 text-cm-green-dark transition-colors duration-500 group-hover:text-white" strokeWidth={1.5} />
+                </span>
+                <h3 className="mt-5 text-[19px] font-semibold leading-[24px] text-cm-dark transition-colors duration-500 group-hover:text-white">{x.title}</h3>
+                <p className="mt-2 text-[15.5px] leading-[24px] text-cm-text transition-colors duration-500 group-hover:text-white/85">{x.text}</p>
               </li>
             );
           })}
@@ -133,49 +136,24 @@ export function SegmentPage({ seg }: { seg: Seg }) {
       {/* Diferenciais */}
       <section className="py-[clamp(56px,7vw,110px)]">
         <Heading title="Diferenciais Camasso" text="Cuidamos dos equipamentos e dos insumos para você investir no crescimento do seu negócio." />
-        <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4" data-reveal>
-          {DIFERENCIAIS.map((d) => {
+        <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+          {DIFERENCIAIS.map((d, i) => {
             const Icon = ICONS[d.icon];
             return (
-              <li key={d.title} className="rounded-[22px] bg-cm-muted p-6">
-                <span className="flex size-12 items-center justify-center rounded-full bg-cm-green-dark text-white">
+              <li key={d.title} data-reveal="card" style={{ ["--d" as string]: `${i * 90}ms` }} className="group rounded-[22px] bg-white p-6 shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-[background-color] duration-500 hover:bg-cm-green-dark">
+                <span className="cm-float flex size-12 items-center justify-center rounded-full bg-cm-green-dark text-white transition-colors duration-500 group-hover:bg-white group-hover:text-cm-green-dark" style={{ animationDelay: `${i * 0.4}s` }}>
                   <Icon size={22} />
                 </span>
-                <h3 className="mt-4 text-[17px] font-semibold leading-[22px] text-cm-dark">{d.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-[22px] text-cm-text">{d.text}</p>
+                <h3 className="mt-4 text-[17px] font-semibold leading-[22px] text-cm-dark transition-colors duration-500 group-hover:text-white">{d.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-[22px] text-cm-text transition-colors duration-500 group-hover:text-white/85">{d.text}</p>
               </li>
             );
           })}
         </ul>
       </section>
 
-      {/* Sustentabilidade */}
-      <section className="py-[clamp(56px,7vw,110px)]">
-        <div className="cm-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16" data-reveal>
-          <img src="/img/valores/fachada-drone.webp" alt="Sede da Camasso em Barueri (SP)" loading="lazy" className="aspect-[4/3] w-full rounded-[26px] object-cover" />
-          <div>
-            <span className="flex size-12 items-center justify-center rounded-full bg-cm-green/15 text-cm-green-dark">
-              <Leaf size={24} />
-            </span>
-            <h2 className="mt-5 text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark sm:text-[38px] lg:text-[44px]">Sustentabilidade</h2>
-            <p className="mt-4 text-pretty text-[17px] leading-[27px] text-cm-text">
-              Tecnologia que dura mais, consome menos e tem destino correto no fim da vida útil. Sustentabilidade faz parte do que fornecemos e de como operamos.
-            </p>
-            <ul className="mt-7 grid gap-5 sm:grid-cols-2">
-              {SUSTENTABILIDADE.map((x, i) => {
-                const Icon = SUST_ICONS[i % SUST_ICONS.length];
-                return (
-                  <li key={x.title}>
-                    <Icon size={22} className="text-cm-green-dark" />
-                    <h3 className="mt-2 text-[17px] font-semibold text-cm-dark">{x.title}</h3>
-                    <p className="mt-1 text-[14.5px] leading-[22px] text-cm-text">{x.text}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* Sustentabilidade: o mesmo ciclo animado da página de Outsourcing */}
+      <SustainSection />
 
       {/* Outros segmentos */}
       <section className="pb-[clamp(40px,5vw,72px)]">

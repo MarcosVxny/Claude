@@ -22,7 +22,20 @@ export function ScrollReveal() {
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const mo = new MutationObserver((muts) => {
+      for (const m of muts)
+        m.addedNodes.forEach((n) => {
+          if (!(n instanceof HTMLElement)) return;
+          const list = n.matches("[data-reveal]") ? [n] : [];
+          list.push(...Array.from(n.querySelectorAll<HTMLElement>("[data-reveal]")));
+          list.forEach((el) => !el.classList.contains("is-in") && io.observe(el));
+        });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, []);
   return null;
 }
