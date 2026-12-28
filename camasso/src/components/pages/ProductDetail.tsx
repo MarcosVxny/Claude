@@ -181,7 +181,8 @@ export function ProductDetail({ family, category, product }: { family: Family; c
         </div>
       </section>
 
-      <SustainSection className="pt-[clamp(56px,7vw,110px)]" />
+      {/* Sustentabilidade só para o que usa insumo (impressoras, totens, PDVs e os próprios insumos); telas e notebooks não */}
+      {!["telas-interativas", "notebooks"].includes(category.slug) && <SustainSection className="pt-[clamp(56px,7vw,110px)]" />}
 
       {similar.length > 0 && (
         <section className="py-[clamp(48px,6vw,96px)]">

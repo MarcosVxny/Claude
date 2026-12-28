@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **v121 Sustentabilidade só onde há insumo**: na página de produto, o `SustainSection` aparece para impressoras, totens, PDVs e todos os insumos; NÃO aparece em telas interativas nem notebooks (não usam insumo).
 - **v120**:
   - **Grid nunca vaza por dentro de card/pílula.** Card translúcido sobre o grid usa `.cm-glass-dark` (faixas escuras) ou `.cm-glass` (claras): fundo quase opaco + blur 16px. Pílulas sobre o grid: cor sólida (ex.: #1f4b45).
   - **Equipamentos e Insumos (`/equipamentos/`, `/insumos/`) SEM grid**: `CatalogHub` tem `.cm-nogrid` (`body:has(.cm-nogrid)` tira o grid).
@@ -96,7 +97,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v120.
+- Última versão entregue: v121.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
