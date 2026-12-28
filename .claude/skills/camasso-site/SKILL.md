@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **Banners Insumos (v110)**: Pulseiras (1920×860, primeiro bloco, texto à esquerda), Etiquetas (centro), Ribbons (direita, 62%) e Unitarização (esquerda). Texto à esquerda agora em `ml-[6%] w-[34%] max-w-[520px]` (espelho do lado direito) — vale também para Notebooks. Sem arte de celular (`bannerMobile`), o celular mostra o texto em cima (fundo branco) e o banner inteiro embaixo.
 - **Telas interativas (v109)**: texto à direita começa em 62% da largura do banner (`ml-[62%] w-[34%] max-w-[520px]`), afastado da TV, centralizado na vertical — posição marcada pelo Marcos.
 - **Banners Equipamentos v108**: o primeiro bloco (Impressoras) passa por trás do menu, sem faixa branca: arte 1920×860 (monitor) e 390×665 (celular). Demais: 1920×738 e 390×581. No celular a arte própria (`bannerMobile`, `<picture>`) é o fundo do bloco inteiro, texto no topo e botões lado a lado.
 - **Texto ao lado do banner (v107)**: caixa com largura própria `min(560px,40vw)` e margem `--cm-gx` só do lado de fora — NUNCA largura em % menos padding dos dois lados (em tela grande o texto virava uma coluna de uma palavra por linha). Botões com `whitespace-nowrap`. Conferir sempre em 1024, 1440, 1920 e 2560.
@@ -69,7 +70,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v109.
+- Última versão entregue: v110.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

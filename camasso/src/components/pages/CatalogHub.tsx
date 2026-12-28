@@ -39,18 +39,18 @@ export function CatalogHub({ family }: { family: Family }) {
             const first = idx === 0;
             const btn = "max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]";
             return (
-              <article key={c.slug} id={c.slug} data-reveal className="relative scroll-mt-24 overflow-hidden bg-white">
-                <picture>
+              <article key={c.slug} id={c.slug} data-reveal className={`relative scroll-mt-24 overflow-hidden bg-white ${c.bannerMobile ? "" : "max-md:flex max-md:flex-col"}`}>
+                <picture className={c.bannerMobile ? "" : "block max-md:order-last"}>
                   {c.bannerMobile && <source media="(max-width: 767px)" srcSet={c.bannerMobile} />}
                   <img
                     src={c.banner}
                     alt={c.name}
                     loading={first ? "eager" : "lazy"}
-                    className={`absolute inset-0 size-full object-cover object-bottom md:static md:block md:h-auto ${first ? "md:aspect-[1920/860]" : "md:aspect-[1920/738]"}`}
+                    className={`${c.bannerMobile ? "absolute inset-0 size-full object-cover object-bottom md:static md:h-auto" : "block w-full"} md:block ${first ? "aspect-[1920/860]" : "aspect-[1920/738]"} ${c.bannerMobile ? "max-md:aspect-auto" : ""}`}
                   />
                 </picture>
                 {/* Celular: texto no topo da arte, produtos embaixo */}
-                <div className={`relative px-5 text-center md:hidden ${first ? "min-h-[170.5vw] pt-[108px]" : "min-h-[149vw] pt-8"}`}>
+                <div className={`relative px-5 text-center md:hidden ${c.bannerMobile ? (first ? "min-h-[170.5vw] pt-[108px]" : "min-h-[149vw] pt-8") : first ? "pt-[108px] pb-6" : "pt-8 pb-6"}`}>
                   {title}
                   <p className="mx-auto mt-2 max-w-[340px] text-balance text-[17px] leading-[24px] text-cm-text">{c.headline}</p>
                   <div className="mt-5 flex flex-nowrap items-center justify-center gap-2">
@@ -59,7 +59,7 @@ export function CatalogHub({ family }: { family: Family }) {
                   </div>
                 </div>
                 <div className={`absolute inset-0 hidden md:flex ${box} ${first ? "pt-[92px]" : ""}`}>
-                  <div className={side === "center" ? "max-w-[560px] px-6" : side === "right" ? "ml-[62%] w-[34%] max-w-[520px] shrink-0" : "ml-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0"}>
+                  <div className={side === "center" ? "max-w-[560px] px-6" : side === "right" ? "ml-[62%] w-[34%] max-w-[520px] shrink-0" : "ml-[6%] w-[34%] max-w-[520px] shrink-0"}>
                     {title}
                     <p className={`mt-3 text-balance text-[19px] leading-[27px] text-cm-text lg:text-[21px] lg:leading-[30px] ${side === "center" ? "mx-auto" : ""}`}>{c.headline}</p>
                     {actions(side === "center" ? "justify-center" : "justify-start")}
