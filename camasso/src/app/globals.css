@@ -605,3 +605,14 @@
 }
 .hero-left { translate: calc(var(--p) * clamp(15px, 4.1vw, 78px)) calc(var(--p) * -20px); }
 .hero-right { translate: calc(var(--p) * clamp(15px, 4.1vw, 78px) * -1) calc(var(--p) * -20px); }
+
+/* Faixa de abertura das páginas internas e fechamento em verde escuro: degradê leve nos cantos + grid */
+.cm-page-hero-bg {
+  background-image:
+    var(--grid-white),
+    radial-gradient(ellipse 50% 70% at 0% 0%, rgb(18 144 125 / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 100% 100%, rgb(18 144 125 / 0.22), transparent 70%);
+  background-size: 64px 64px, auto, auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}

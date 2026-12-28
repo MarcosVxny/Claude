@@ -17,6 +17,9 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- Estrutura de menu (Marcos, v89): Soluções (Outsourcing) | Equipamentos (impressoras térmicas, totens, PDVs, telas interativas, notebooks) | Insumos (pulseiras, etiquetas, ribbons, unitarização) | Para sua empresa (segmentos) | Institucional (Quem somos, Certificações, Trabalhe conosco) | Conteúdos (Blog, YouTube) | Contato. NÃO usar "Produtos". Menu = `MENU` em `src/lib/catalog.ts`.
+- Catálogo: TODO produto/categoria/segmento vive em `src/lib/catalog.ts` (`CATEGORIES`, `PRODUCTS`). Para replicar uma família nova, basta adicionar categoria + produtos lá: as rotas dinâmicas (`app/equipamentos|insumos/[categoria]/[produto]`) e o menu se atualizam. Páginas mãe: pulseiras (insumos) e impressoras térmicas (equipamentos). Fichas sem dado confirmado dizem "Sob consulta" (nunca inventar specs); textos de produto são rascunho até o Marcos validar.
+- Templates em `src/components/pages/`: PageShell, PageHero (verde escuro #012a27 + grid + degradê nos cantos, breadcrumb), CatalogHub, CategoryListing (busca + filtros Categoria/Linha/Marca, como Simpress), ProductCard, ProductDetail (Descrição, destaques, "Quero contratar outsourcing" + "Ver catálogo" via WhatsApp, Informações do produto, Produtos similares), SegmentPage, CtaBand. Header: transparente só na home; páginas internas usam a pílula de vidro branco.
 - **Cores**: verde `#0fb34b` (`cm-green`), verde botão `#008542` (`cm-green-dark`), escuro `#0a2a2a` (`cm-dark`), rodapé `#061f1e`, fundo `#f4f8f6` (`cm-muted`). O site inteiro usa o fundo cinza-esverdado `cm-muted`; sem alternar branco/cinza entre seções. Sem pastéis aleatórios; cards brancos sobre o fundo.
 - **Títulos de seção**: componente `SectionTitle` (parte em destaque verde, negrito + resto em cinza, alinhado à esquerda na margem do container). Variantes: `description` (texto abaixo, máx. 50% da largura, no máximo 2 linhas), `aside` (conteúdo à direita), `center` e `big` (Outsourcing). Nunca criar `h2` solto fora desse padrão sem pedido.
 - **Descrições sob título**: curtas (≈ 2 linhas), nunca com palavra solta na última linha.
@@ -35,10 +38,11 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 
 ## Estado atual / pendências
 - Outsourcing com banner real (public/img/outsourcing) e texto + botão “Saiba mais” sobre a imagem, como em Segmentos (texto rascunho). Blog com fotos reais (public/img/blog), textos de exemplo e link `/blog/` inexistente.
-- Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
+- Páginas internas criadas (v89, modelo Simpress): `/equipamentos/`, `/equipamentos/<categoria>/`, `/equipamentos/<categoria>/<produto>/`; `/insumos/…` (mesma estrutura); `/para-sua-empresa/` e `/para-sua-empresa/<segmento>/` (11 segmentos de `SEGMENTS`); `/solucoes/outsourcing/`; `/quem-somos/`; `/certificacoes/`.
+- Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v88.
+- Última versão entregue: v89.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

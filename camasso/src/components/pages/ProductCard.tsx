@@ -1,0 +1,22 @@
+import { ArrowUpRight } from "lucide-react";
+import type { Product } from "@/lib/catalog";
+
+export function ProductCard({ p, href }: { p: Product; href: string }) {
+  return (
+    <a href={href} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
+      <div className="aspect-[4/3] overflow-hidden bg-cm-muted">
+        <img src={p.image} alt={p.name} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-[19px] font-semibold leading-[24px] tracking-[-0.01em] text-cm-dark">{p.name}</h3>
+        <p className="mt-2 line-clamp-3 text-[14.5px] leading-[22px] text-cm-text">{p.short}</p>
+        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[14px] font-semibold text-cm-green-dark">
+          Saiba mais
+          <span className="flex size-8 items-center justify-center rounded-full bg-cm-green-dark text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <ArrowUpRight size={15} />
+          </span>
+        </span>
+      </div>
+    </a>
+  );
+}

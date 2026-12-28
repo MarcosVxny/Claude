@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PageShell } from "@/components/pages/PageShell";
+import { PageHero } from "@/components/pages/PageHero";
+import { CategoryListing } from "@/components/pages/CategoryListing";
+import { CtaBand } from "@/components/pages/CtaBand";
+import { FAMILIES, categoriesOf, categoryBy, productsOf } from "@/lib/catalog";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => categoriesOf("insumos").map((c) => ({ categoria: c.slug }));
+
+export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
+  const c = categoryBy("insumos", (await params).categoria);
+  return c ? { title: `${c.name} | Camasso`, description: c.intro } : {};
+}
+
+export default async function Page({ params }: { params: Promise<{ categoria: string }> }) {
+  const c = categoryBy("insumos", (await params).categoria);
+  if (!c) notFound();
+  return (
+    <PageShell>
+      <PageHero title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.insumos.name, href: "/insumos/" }, { label: c.name }]} />
+      <CategoryListing
+        family="insumos"
+        category={c}
+        products={productsOf(c.slug)}
+        siblings={categoriesOf("insumos").map((s) => ({ slug: s.slug, name: s.name }))}
+      />
+      <CtaBand />
+    </PageShell>
+  );
+}
