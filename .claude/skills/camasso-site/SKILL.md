@@ -17,6 +17,8 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- Dropdown do menu: só o título dos itens, SEM imagens (Marcos, v90).
+- Cards pequenos: páginas-mãe (`/equipamentos/`, `/insumos/`) têm uma faixa de cards compactos (5 por linha) e, abaixo, UMA SEÇÃO POR CATEGORIA (imagem + título + vantagens + botão), alternando lados, como a Simpress. Cards de produto na listagem: 3 colunas (4 em 2xl), nunca gigantes. Vantagens ficam em `headline`/`benefits` de cada categoria no catalog.ts (rascunho).
 - Estrutura de menu (Marcos, v89): Soluções (Outsourcing) | Equipamentos (impressoras térmicas, totens, PDVs, telas interativas, notebooks) | Insumos (pulseiras, etiquetas, ribbons, unitarização) | Para sua empresa (segmentos) | Institucional (Quem somos, Certificações, Trabalhe conosco) | Conteúdos (Blog, YouTube) | Contato. NÃO usar "Produtos". Menu = `MENU` em `src/lib/catalog.ts`.
 - Catálogo: TODO produto/categoria/segmento vive em `src/lib/catalog.ts` (`CATEGORIES`, `PRODUCTS`). Para replicar uma família nova, basta adicionar categoria + produtos lá: as rotas dinâmicas (`app/equipamentos|insumos/[categoria]/[produto]`) e o menu se atualizam. Páginas mãe: pulseiras (insumos) e impressoras térmicas (equipamentos). Fichas sem dado confirmado dizem "Sob consulta" (nunca inventar specs); textos de produto são rascunho até o Marcos validar.
 - Templates em `src/components/pages/`: PageShell, PageHero (verde escuro #012a27 + grid + degradê nos cantos, breadcrumb), CatalogHub, CategoryListing (busca + filtros Categoria/Linha/Marca, como Simpress), ProductCard, ProductDetail (Descrição, destaques, "Quero contratar outsourcing" + "Ver catálogo" via WhatsApp, Informações do produto, Produtos similares), SegmentPage, CtaBand. Header: transparente só na home; páginas internas usam a pílula de vidro branco.
@@ -42,7 +44,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v89.
+- Última versão entregue: v90.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

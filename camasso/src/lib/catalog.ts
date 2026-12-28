@@ -29,6 +29,9 @@ export type Category = {
   image: string;
   linhas: string[];
   marcas: string[];
+  /** Seção da página-mãe: título e vantagens (rascunho) */
+  headline: string;
+  benefits: string[];
 };
 
 const P = "/img/produtos";
@@ -57,6 +60,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/pulseira-premium.jpg`,
     linhas: ["Adulto", "Infantil", "Neonatal", "Classificação de risco"],
     marcas: ["Camasso"],
+    headline: "Identificação segura do paciente, do início ao fim.",
+    benefits: ["Resistente a água e álcool", "Material hipoalergênico", "Fechamento adesivo inviolável", "Impressão de nome, prontuário e código de barras"],
   },
   {
     family: "insumos",
@@ -66,6 +71,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/etiqueta-bopp.jpg`,
     linhas: ["Couché", "BOPP", "Poliéster"],
     marcas: ["Camasso"],
+    headline: "Etiquetas de fabricação própria, na medida da sua operação.",
+    benefits: ["Couché, BOPP e Poliéster", "Medidas sob demanda", "Rastreabilidade por código de barras", "Entrega em todo o Brasil"],
   },
   {
     family: "insumos",
@@ -75,6 +82,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/ribbon-resina.jpg`,
     linhas: ["Cera", "Misto", "Resina"],
     marcas: ["Camasso"],
+    headline: "O ribbon certo para cada superfície.",
+    benefits: ["Cera, misto e resina", "Compatível com as impressoras Camasso", "Reposição automática no comodato", "Impressão nítida e durável"],
   },
   {
     family: "insumos",
@@ -84,6 +93,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/unitarizacao-embalagem.jpg`,
     linhas: ["Embalagem", "Ribbon"],
     marcas: ["Camasso"],
+    headline: "Dispensação unitária com segurança na farmácia hospitalar.",
+    benefits: ["Compatível com Opuspac, SisnacMed e Mea Modul", "Ribbon Near Edge para unitarizadoras", "Fabricação própria", "Rastreabilidade do medicamento"],
   },
   // ---- Equipamentos
   {
@@ -94,6 +105,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/impressora-de-etiqueta.jpg`,
     linhas: ["Desktop", "Industrial", "Pulseira", "Cupom"],
     marcas: ["Gainscha"],
+    headline: "Impressoras térmicas em comodato, sem custo de aquisição.",
+    benefits: ["Etiquetas, pulseiras e cupons", "Manutenção preventiva e corretiva", "Substituição de peças e equipamentos", "Suporte técnico em todo o Brasil"],
   },
   {
     family: "equipamentos",
@@ -103,6 +116,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/totem-pro.jpg`,
     linhas: ["Triagem e check-in"],
     marcas: ["Camasso"],
+    headline: "Autoatendimento que acelera a fila.",
+    benefits: ["Tela touch e emissão de senha", "Triagem e check-in sem balcão", "Android e conectividade completa", "Em comodato, com suporte nacional"],
   },
   {
     family: "equipamentos",
@@ -112,6 +127,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/pdv-hd780pro.jpg`,
     linhas: ["Balcão", "Caixa"],
     marcas: ["Camasso"],
+    headline: "Ponto de venda rápido e confiável.",
+    benefits: ["Tela touch com Android", "Impressora de cupom integrada", "Para varejo, supermercados e farmácias", "Em comodato, com suporte nacional"],
   },
   {
     family: "equipamentos",
@@ -121,6 +138,8 @@ export const CATEGORIES: Category[] = [
     image: `${P}/tela-interativa-43.jpg`,
     linhas: ["4K touch"],
     marcas: ["Camasso"],
+    headline: "Telas 4K para reunir, treinar e ensinar.",
+    benefits: ["4K com touch screen", "De 43 a 86 polegadas", "Reuniões, treinamento e educação", "Em comodato, com suporte nacional"],
   },
   {
     family: "equipamentos",
@@ -130,6 +149,8 @@ export const CATEGORIES: Category[] = [
     image: "/img/solucoes/notebooks.jpg",
     linhas: [],
     marcas: [],
+    headline: "Computadores para a operação da sua empresa.",
+    benefits: ["Compra ou locação", "Suporte técnico da Camasso", "Reposição em caso de falha", "Sob consulta"],
   },
 ];
 

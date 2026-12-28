@@ -61,8 +61,7 @@ export function Header() {
                           {c.links.map((l) => (
                             <li key={l.label}>
                               <a href={l.href} {...ext(l)} className={linkCls}>
-                                {l.image && <img src={l.image} alt="" loading="lazy" className="size-10 shrink-0 rounded-[10px] object-cover" />}
-                                <span>
+                                                                <span>
                                   {l.label}
                                   {l.text && <span className="mt-0.5 block text-[13px] font-normal leading-[18px] text-cm-text">{l.text}</span>}
                                 </span>
