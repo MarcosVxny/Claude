@@ -10,12 +10,12 @@ const STATS = [
 
 type Photo = { src: string; alt: string; pos: string; size: string; rot: string; ratio: string };
 const PHOTOS: Photo[] = [
-  { src: "fachada-drone", alt: "Sede da Camasso em Barueri", pos: "left-[3%] top-[0px]", size: "w-[150px] 2xl:w-[200px]", rot: "-rotate-[7deg]", ratio: "aspect-[4/3]" },
-  { src: "feira-estande", alt: "Estande da Camasso em feira", pos: "left-0 top-[150px] 2xl:top-[160px]", size: "w-[110px] 2xl:w-[140px]", rot: "rotate-[6deg]", ratio: "aspect-[3/4]" },
-  { src: "fabrica-selfie", alt: "Equipe da fábrica da Camasso", pos: "left-[9%] top-[235px] 2xl:top-[250px]", size: "w-[140px] 2xl:w-[190px]", rot: "-rotate-[5deg]", ratio: "aspect-[4/3]" },
-  { src: "feira-equipe", alt: "Equipe Camasso em feira", pos: "right-[6%] top-[0px]", size: "w-[115px] 2xl:w-[150px]", rot: "rotate-[7deg]", ratio: "aspect-[3/4]" },
-  { src: "escritorio-azul", alt: "Equipe do escritório da Camasso", pos: "right-0 top-[140px] 2xl:top-[150px]", size: "w-[120px] 2xl:w-[155px]", rot: "-rotate-[6deg]", ratio: "aspect-[3/4]" },
-  { src: "equipe-rosa", alt: "Equipe da fábrica da Camasso", pos: "right-[9%] top-[225px] 2xl:top-[235px]", size: "w-[110px] 2xl:w-[140px]", rot: "rotate-[5deg]", ratio: "aspect-[3/4]" },
+  { src: "fachada-drone", alt: "Sede da Camasso em Barueri", pos: "left-[1%] top-[0px]", size: "w-[120px] 2xl:w-[165px]", rot: "-rotate-[7deg]", ratio: "aspect-[4/3]" },
+  { src: "feira-estande", alt: "Estande da Camasso em feira", pos: "left-0 top-[130px] 2xl:top-[140px]", size: "w-[85px] 2xl:w-[115px]", rot: "rotate-[6deg]", ratio: "aspect-[3/4]" },
+  { src: "fabrica-selfie", alt: "Equipe da fábrica da Camasso", pos: "left-[4%] top-[225px] 2xl:top-[240px]", size: "w-[110px] 2xl:w-[150px]", rot: "-rotate-[5deg]", ratio: "aspect-[4/3]" },
+  { src: "feira-equipe", alt: "Equipe Camasso em feira", pos: "right-[4%] top-[0px]", size: "w-[95px] 2xl:w-[125px]", rot: "rotate-[7deg]", ratio: "aspect-[3/4]" },
+  { src: "escritorio-azul", alt: "Equipe do escritório da Camasso", pos: "right-0 top-[130px] 2xl:top-[140px]", size: "w-[100px] 2xl:w-[130px]", rot: "-rotate-[6deg]", ratio: "aspect-[3/4]" },
+  { src: "equipe-rosa", alt: "Equipe da fábrica da Camasso", pos: "right-[5%] top-[225px] 2xl:top-[240px]", size: "w-[90px] 2xl:w-[115px]", rot: "rotate-[5deg]", ratio: "aspect-[3/4]" },
 ];
 
 const VALUES = [
@@ -91,7 +91,7 @@ export function AboutValues() {
           <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white/70 sm:text-[44px] lg:text-[56px]">
             <span className="text-white">Nossos valores.</span>
           </h2>
-          <ul className="mx-auto mt-8 grid max-w-[1100px] xl:max-w-[860px] 2xl:max-w-[1050px] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
+          <ul className="mx-auto mt-8 grid max-w-[1100px] xl:max-w-[calc(100%-2*(5%+135px))] 2xl:max-w-[min(1050px,calc(100%-2*(5%+185px)))] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">
             {VALUES.map((v, i) => (
               <li
                 key={v.title}

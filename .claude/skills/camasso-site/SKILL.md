@@ -38,7 +38,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Páginas internas não criadas: /pulseiras/, /etiquetas/, /ribbons/, /unitarizacao/, /pdvs/, /totens/, /telas-interativas/, /notebooks/, /impressoras/, /produtos/, /catalogos/, /faq/, /suporte/, /certificacoes/, /servicos-camasso/, /servicos/<slug>/ (74 do site antigo, manter URLs por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v87.
+- Última versão entregue: v88.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
@@ -73,3 +73,4 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - **Quem somos / grid (v85)**: o título “Quem somos. Uma história que identifica.” + descrição ficam DENTRO do card verde desde o começo (`AboutIntro`, `.cm-expand-title` sticky por 80vh) e o resto (vídeo, texto, números) entra depois (`About`). O card tem degradê bem leve nos cantos (`#12907d` a 16–22%; os de baixo somem ao expandir para não criar emenda com a linha do tempo). O grid escuro começa no topo do card (máscara de 220px) e segue pela linha do tempo (`.cm-grid-region`, alinhado com `background-position: 0 100%` no painel), esmaece ~260px antes de “Nossos valores” e NÃO aparece sobre a foto da empresa. Opacidade do grid: escuro/branco 5% (+2% de halo), claro 5,5% (+2,2%). Âncora `#sobre` fica no `ExpandPanel`.
 - **Grid sem halo (v86)**: o halo de 3px criava aparência de linha dupla em tela real. O grid é só 1px (5% escuro/5,5% claro), sem blur nem halo. Não reintroduzir.
 - **Distância título → vídeo no Quem somos (v87)**: ao terminar de expandir, o título sobe 20vh (`--k` no `.cm-expand-title`) e o resto da seção sobe com margem negativa (`.cm-expand-intro + .cm-section`), ficando a ~80px do título. O resto fica invisível (`opacity 0`) até o card expandir (`data-open` no `.cm-expand`, k > 0,9) e então aparece com fade.
+- **Valores: fotos nunca sobre os cards (v88)**: a largura dos cards é `calc(100% - 2*(5% + 135px))` no xl e `min(1050px, calc(100% - 2*(5% + 185px)))` no 2xl, e as fotos laterais são menores e ficam fora dessa faixa. Conferido sem sobreposição em 1280, 1440, 1737 e 1920. Ao mudar tamanho/posição das fotos, ajustar a margem dos cards junto.
