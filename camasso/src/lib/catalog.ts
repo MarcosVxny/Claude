@@ -58,7 +58,7 @@ export const CATEGORIES: Category[] = [
     name: "Pulseiras",
     intro: "Pulseiras de identificação hospitalar com impressão de nome, prontuário, código de barras e QR Code. Resistentes a água e álcool, com fechamento adesivo inviolável.",
     image: `${P}/pulseira-premium.jpg`,
-    linhas: ["Adulto", "Infantil", "Neonatal", "Classificação de risco"],
+    linhas: ["Premium", "Soft", "Neonatal", "Classificação de risco", "Classificação em folha", "Cartucho"],
     marcas: ["Camasso"],
     headline: "Identificação segura do paciente, do início ao fim.",
     benefits: ["Resistente a água e álcool", "Material hipoalergênico", "Fechamento adesivo inviolável", "Impressão de nome, prontuário e código de barras"],
@@ -166,7 +166,7 @@ export const PRODUCTS: Product[] = [
     description:
       "A Pulseira Premium identifica o paciente com segurança do início ao fim do atendimento. Impressão de nome, prontuário, código de barras e QR Code, resistente a água e álcool, com material hipoalergênico e fechamento adesivo 3M inviolável.",
     image: `${P}/pulseira-premium.jpg`,
-    linha: "Adulto",
+    linha: "Premium",
     marca: "Camasso",
     highlights: ["Resistente a água e álcool", "Material hipoalergênico", "Fechamento adesivo 3M inviolável", "Código de barras e QR Code"],
     specs: spec([["Fabricante", "Camasso"], ["Produto", "Pulseira Premium"], ["Segmento", "Hospitalar"], ["Linha", "Adulto"], ["Impressão", "Térmica (impressora de pulseira)"], ["Disponibilidade", "Compra, com entrega em todo o Brasil"], ["Medidas e cores", CONSULT]]),
@@ -179,7 +179,7 @@ export const PRODUCTS: Product[] = [
     description:
       "A Pulseira Soft une identificação segura e conforto: material macio, indicado para internações prolongadas, com impressão de dados do paciente e código de barras e resistência a água e álcool.",
     image: `${P}/pulseira-soft.jpg`,
-    linha: "Adulto",
+    linha: "Soft",
     marca: "Camasso",
     highlights: ["Toque macio", "Indicada para internações longas", "Resistente a água e álcool", "Fechamento adesivo inviolável"],
     specs: spec([["Fabricante", "Camasso"], ["Produto", "Pulseira Soft"], ["Segmento", "Hospitalar"], ["Linha", "Adulto"], ["Impressão", "Térmica (impressora de pulseira)"], ["Disponibilidade", "Compra, com entrega em todo o Brasil"], ["Medidas e cores", CONSULT]]),
@@ -218,10 +218,23 @@ export const PRODUCTS: Product[] = [
     description:
       "Pulseiras fornecidas em cartucho, com troca simples e rápida, para impressoras de pulseira em recepções, internação e eventos.",
     image: `${P}/impressora-de-pulseira.jpg`,
-    linha: "Infantil",
+    linha: "Cartucho",
     marca: "Camasso",
     highlights: ["Troca rápida", "Para impressora de pulseira", "Hospitais e eventos", "Reposição com entrega nacional"],
     specs: spec([["Fabricante", "Camasso"], ["Produto", "Pulseira em Cartucho"], ["Segmento", "Hospitalar e eventos"], ["Apresentação", "Cartucho"], ["Disponibilidade", "Compra, com entrega em todo o Brasil"], ["Medidas e cores", CONSULT]]),
+  },
+  {
+    slug: "pulseira-classificacao-em-folha",
+    category: "pulseiras",
+    name: "Pulseira de Classificação em Folha",
+    short: "Pulseira de classificação de risco fornecida em folha, para impressão e destaque.",
+    description:
+      "Pulseiras de classificação de risco fornecidas em folha, para uso na triagem com identificação clara por cor e fechamento seguro.",
+    image: `${P}/pulseira-classificacao-rolo.jpg`,
+    linha: "Classificação em folha",
+    marca: "Camasso",
+    highlights: ["Cores para classificação de risco", "Fornecida em folha", "Resistente a água e álcool", "Fechamento adesivo inviolável"],
+    specs: spec([["Fabricante", "Camasso"], ["Produto", "Pulseira de Classificação em Folha"], ["Segmento", "Hospitalar"], ["Linha", "Classificação em folha"], ["Apresentação", "Folha"], ["Disponibilidade", "Compra, com entrega em todo o Brasil"], ["Cores", CONSULT]]),
   },
   // ---- Etiquetas
   {
@@ -259,6 +272,18 @@ export const PRODUCTS: Product[] = [
     marca: "Camasso",
     highlights: ["Alta durabilidade", "Patrimônio e ativos fixos", "Uso com ribbon resina ou misto", "Medidas sob demanda"],
     specs: spec([["Fabricante", "Camasso"], ["Produto", "Etiqueta de Poliéster"], ["Material", "Poliéster"], ["Segmento", "Indústria e ativos"], ["Impressão", "Transferência térmica"], ["Medidas", CONSULT]]),
+  },
+  {
+    slug: "etiqueta-couche",
+    category: "etiquetas",
+    name: "Etiqueta Couché",
+    short: "Etiqueta térmica em papel couché para uso geral, expedição e estoque.",
+    description: "Etiqueta autoadesiva em papel couché para identificação de uso geral, expedição e estoque. Use com ribbon de cera. Fabricação própria.",
+    image: `${P}/etiqueta-bopp.jpg`,
+    linha: "Couché",
+    marca: "Camasso",
+    highlights: ["Opção econômica", "Expedição e estoque", "Uso com ribbon de cera", "Medidas sob demanda"],
+    specs: spec([["Fabricante", "Camasso"], ["Produto", "Etiqueta Couché"], ["Material", "Papel couché"], ["Segmento", "Logística e varejo"], ["Impressão", "Transferência térmica"], ["Medidas", CONSULT]]),
   },
   // ---- Ribbons
   {

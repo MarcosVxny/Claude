@@ -43,12 +43,9 @@ export function CategoryListing({ family, category, products, siblings }: { fami
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cm-text" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" className="w-full rounded-full bg-cm-muted py-2.5 pl-10 pr-4 text-[15px] outline-none ring-cm-green/40 focus:ring-2" />
           </label>
-          <a href={`/${family}/`} className="mt-5 block text-[14px] font-medium text-cm-green-dark hover:underline">
-            ← Todos os {family === "equipamentos" ? "equipamentos" : "insumos"}
-          </a>
-          {category.linhas.length > 0 && (
+                    {category.linhas.length > 0 && (
             <>
-              <h2 className="mt-5 text-[16px] font-semibold text-cm-dark">Tipo</h2>
+              <h2 className="mt-5 text-[16px] font-semibold text-cm-dark">Categoria</h2>
               <ul className="mt-2 space-y-1">
                 {["Todos", ...category.linhas].map((l) => {
                   const on = l === "Todos" ? linhas.length === 0 : linhas.includes(l);
@@ -88,7 +85,7 @@ export function CategoryListing({ family, category, products, siblings }: { fami
           ) : shown.length === 0 ? (
             <p className="rounded-[22px] bg-white p-8 text-center text-[16px] text-cm-text">Nenhum produto encontrado com esses filtros.</p>
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 lg:gap-4">
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 lg:gap-5">
               {shown.map((p) => (
                 <li key={p.slug}>
                   <ProductCard p={p} href={`/${family}/${category.slug}/${p.slug}/`} />
