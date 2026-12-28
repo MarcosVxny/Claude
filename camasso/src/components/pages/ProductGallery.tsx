@@ -24,14 +24,14 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
     <div className="lg:sticky lg:top-[96px]" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="relative aspect-[5/4] overflow-hidden rounded-[18px] bg-white">
         {images.map((src, k) => (
-          <img key={k} src={src} alt={k === i ? alt : ""} aria-hidden={k !== i} className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`} />
+          <img key={k} src={src} alt={k === i ? alt : ""} aria-hidden={k !== i} className={`absolute inset-0 size-full object-contain transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`} />
         ))}
       </div>
-      <ul className="mt-3 grid grid-cols-4 gap-3">
+      <ul className={`mt-3 grid grid-cols-4 gap-3 ${images.length < 2 ? "hidden" : ""}`}>
         {images.map((src, k) => (
           <li key={k}>
             <button type="button" onClick={() => go(k)} aria-label={`Ver imagem ${k + 1}`} aria-current={k === i} className={`relative block w-full overflow-hidden rounded-[12px] border-2 bg-white transition-colors ${k === i ? "border-cm-dark" : "border-transparent hover:border-black/15"}`}>
-              <img src={src} alt="" loading="lazy" className="aspect-[4/3] size-full object-cover" />
+              <img src={src} alt="" loading="lazy" className="aspect-[4/3] size-full object-contain" />
               {k === i && !hover && !reduced && (
                 <span key={`${i}-${tick}`} aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-cm-green" style={{ animation: `cm-gal ${MS}ms linear forwards` }} />
               )}

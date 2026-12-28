@@ -16,10 +16,8 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   const similar = productsOf(category.slug).filter((p) => p.slug !== product.slug);
   const isEquip = family === "equipamentos";
   const copy = copyFor(category.slug);
-  // Rascunho: até chegarem as fotos reais (4 por produto), completa a galeria com imagens da mesma categoria.
-  const images = Array.from(new Set([product.image, ...PRODUCTS.filter((p) => p.category === category.slug).map((p) => p.image), category.image]));
-  while (images.length < 4) images.push(product.image);
-  const gallery = product.gallery ?? images.slice(0, 4);
+  // Nunca misturar fotos de outros produtos: sem galeria própria, mostra só a foto do próprio produto.
+  const gallery = product.gallery ?? [product.image];
   const segs = (product.segmentos ?? copy.segments).map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
   const cta = wa(`Olá! Quero contratar ${isEquip ? "outsourcing d" : ""}${isEquip ? "o equipamento" : "o produto"} ${product.name}.`);
   const catalogos = product.catalogos ?? [];

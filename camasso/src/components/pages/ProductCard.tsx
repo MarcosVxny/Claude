@@ -4,8 +4,8 @@ import type { Product } from "@/lib/catalog";
 export function ProductCard({ p, href }: { p: Product; href: string }) {
   return (
     <a href={href} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
-      <div className="aspect-[4/3] overflow-hidden bg-cm-muted">
-        <img src={p.image} alt={p.name} loading="lazy" className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
+      <div className="aspect-[4/3] overflow-hidden bg-white p-2">
+        <img src={p.image} alt={p.name} loading="lazy" className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-[17px] font-semibold leading-[22px] tracking-[-0.01em] text-cm-dark">{p.name}</h3>
