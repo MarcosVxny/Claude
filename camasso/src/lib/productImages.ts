@@ -168,8 +168,19 @@ export const GALLERY: Record<string, string[]> = {
     "/img/p/embalagem-unitarizacao-5.webp",
     "/img/p/embalagem-unitarizacao-6.webp",
     "/img/p/embalagem-unitarizacao-7.webp",
-    "/img/p/embalagem-unitarizacao-8.webp",
-    "/img/p/embalagem-unitarizacao-9.webp"
+    "/img/p/embalagem-unitarizacao-8.webp"
+  ],
+  "compatibilidade-sisnacmed": [
+    "/img/p/compatibilidade-sisnacmed-1.webp",
+    "/img/p/compatibilidade-sisnacmed-2.webp",
+    "/img/p/compatibilidade-sisnacmed-3.webp",
+    "/img/p/compatibilidade-sisnacmed-4.webp"
+  ],
+  "compatibilidade-mea-modul": [
+    "/img/p/compatibilidade-mea-modul-1.webp",
+    "/img/p/compatibilidade-mea-modul-2.webp",
+    "/img/p/compatibilidade-mea-modul-3.webp",
+    "/img/p/compatibilidade-mea-modul-4.webp"
   ]
 };
 
@@ -221,6 +232,9 @@ export const COVER = new Set<string>([
   "/img/p/etiqueta-poliester-3.webp",
   "/img/p/embalagem-unitarizacao-2.webp",
   "/img/p/embalagem-unitarizacao-4.webp",
-  "/img/p/embalagem-unitarizacao-7.webp",
-  "/img/p/embalagem-unitarizacao-8.webp"
+  "/img/p/embalagem-unitarizacao-5.webp",
+  "/img/p/compatibilidade-sisnacmed-2.webp",
+  "/img/p/compatibilidade-sisnacmed-3.webp",
+  "/img/p/compatibilidade-mea-modul-2.webp",
+  "/img/p/compatibilidade-mea-modul-3.webp"
 ]);

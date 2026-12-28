@@ -34,10 +34,10 @@ export function CatalogHub({ family }: { family: Family }) {
               <article key={c.slug} id={c.slug} data-reveal className="relative scroll-mt-24 overflow-hidden bg-white">
                 <img src={c.photo} alt={c.name} loading={first ? "eager" : "lazy"} className={`absolute inset-0 size-full object-cover md:object-center ${c.photoPos ?? "object-[72%_center]"}`} />
                 {/* desfoque + véu claro: celular de cima para baixo, monitor da esquerda para a direita */}
-                <div aria-hidden className="absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(180deg,#000_0%,#000_38%,transparent_62%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_30%,transparent_58%)]" />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.92)_0%,rgba(255,255,255,.75)_40%,rgba(255,255,255,0)_66%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,.9)_0%,rgba(255,255,255,.72)_32%,rgba(255,255,255,0)_60%)]" />
-                <div className={`relative flex items-start md:aspect-[2000/848] md:min-h-0 md:items-center ${first ? "min-h-[190vw] pt-[108px] md:pt-[92px]" : "min-h-[165vw] pt-9 md:pt-0"}`}>
-                  <div className="w-full px-5 md:ml-[6%] md:w-[38%] md:max-w-[560px] md:px-0">
+                <div aria-hidden className="absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(180deg,#000_0%,#000_38%,transparent_62%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_calc(var(--cm-gx)+30%),transparent_calc(var(--cm-gx)+52%))]" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.92)_0%,rgba(255,255,255,.75)_40%,rgba(255,255,255,0)_66%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,.9)_0%,rgba(255,255,255,.72)_calc(var(--cm-gx)+32%),rgba(255,255,255,0)_calc(var(--cm-gx)+54%))]" />
+                <div className={`relative flex items-start md:aspect-[2000/730] md:min-h-0 md:items-center ${first ? "min-h-[175vw] pt-[108px] md:pt-[92px]" : "min-h-[150vw] pt-9 md:pt-0"}`}>
+                  <div className="w-full px-5 md:ml-[var(--cm-gx)] md:w-[40%] md:max-w-[580px] md:px-0">
                     {c.tag && (
                       <span className="inline-flex items-center gap-2 rounded-full border border-cm-green-dark/20 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-cm-green-dark backdrop-blur">
                         <span className="size-1.5 rounded-full bg-cm-green" />
@@ -45,7 +45,7 @@ export function CatalogHub({ family }: { family: Family }) {
                       </span>
                     )}
                     <div className="mt-4">{title}</div>
-                    <p className="mt-3 max-w-[460px] text-[17px] leading-[25px] text-cm-text lg:text-[20px] lg:leading-[29px]">{c.headline}</p>
+                    <p className="mt-3 text-pretty text-[17px] leading-[25px] text-cm-text lg:text-[20px] lg:leading-[29px]">{c.headline}</p>
                     {chips.length > 0 && (
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {chips.map((t) => (

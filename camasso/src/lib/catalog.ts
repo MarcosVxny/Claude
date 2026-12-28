@@ -135,7 +135,7 @@ export const CATEGORIES: Category[] = [
     tag: "Farmácia hospitalar",
     banner: "/img/banners/hub-unitarizacao.webp",
     bannerText: "left",
-    linhas: [],
+    linhas: ["Embalagem", "SisnacMed", "Mea Modul"],
     marcas: ["Camasso"],
     headline: "Dispensação unitária com segurança na farmácia hospitalar.",
     benefits: ["Compatível com Opuspac, SisnacMed e Mea Modul", "Ribbon Near Edge para unitarizadoras", "Fabricação própria", "Rastreabilidade do medicamento"],

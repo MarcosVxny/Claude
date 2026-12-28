@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **v113**: (1) Unitarização tem 3 produtos: "Embalagem de Unitarização" (BOPP/Opuspac), "Compatibilidade SisnacMed" (PEBD, fotos linha-pebd vermelha) e "Compatibilidade Mea Modul" (PET/PE, fotos linha-pet-pe branca) — sempre com "Compatibilidade" no nome dos dois. (2) Blocos com foto: texto SEMPRE na margem da home `ml-[var(--cm-gx)]` (nunca % fixo, que joga o texto para o canto em tela grande); frase sem largura máxima apertada (`text-pretty`, nada de palavra sozinha na 2ª linha); altura `aspect-[2000/730]` no monitor (mais baixa que 848).
 - **Insumos com foto de segmento (v112)**: mesmo estilo de Equipamentos (v111). Fotos 2000×1116 foram estendidas à esquerda com fundo desfocado da própria imagem e salvas em 2000×848, para o texto não cobrir o produto. Enquadramento no celular por categoria em `photoPos` (`catalog.ts`). Etiquetas: Pulseiras "Identificação de pacientes e eventos", Etiquetas "Fabricação própria", Ribbons "Transferência térmica", Unitarização "Farmácia hospitalar".
 - **Blocos com foto de segmento (v111)** — substituem os banners de produto (Marcos achou feios): foto 2000×848 (`photo` no `catalog.ts`, `public/img/banners/foto-<slug>.webp`), desfoque leve + véu branco no lado do texto (esquerda no monitor, topo no celular), texto à esquerda clean: etiqueta (`tag`) em pílula verde acima do título, título, frase, selos com as linhas de produto e botões. Primeiro bloco passa por trás do menu. Celular: foto de fundo com `object-position` focando o produto. Insumos seguem com os banners antigos até chegarem as fotos.
 - **Banners Insumos (v110)**: Pulseiras (1920×860, primeiro bloco, texto à esquerda), Etiquetas (centro), Ribbons (direita, 62%) e Unitarização (esquerda). Texto à esquerda agora em `ml-[6%] w-[34%] max-w-[520px]` (espelho do lado direito) — vale também para Notebooks. Sem arte de celular (`bannerMobile`), o celular mostra o texto em cima (fundo branco) e o banner inteiro embaixo.
@@ -72,7 +73,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v112.
+- Última versão entregue: v113.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
