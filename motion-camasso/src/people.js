@@ -1,95 +1,133 @@
-// Figuras estilizadas com braços resolvidos por alvo (IK de dois ossos). Frente em +z, medidas em metros.
+// Pessoas realistas (modelos em ../pessoas, gerados por gerar.py) com braços por alvo (IK), dedos, olhar e sorriso.
+// Frente em +z, medidas em metros. Os ossos têm rotação zero no repouso, então todo giro é dado nos eixos do corpo.
 import * as THREE from 'three';
-import logoUrl from './marca/logo-camasso.png';
-import { canvasTexture } from './products.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import techData from '../pessoas/tecnico.glb';
+import clientData from '../pessoas/cliente.glb';
 
-const UP = new THREE.Vector3(0, 1, 0), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-const L1 = .29, L2 = .27;
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion();
+const axis = (v, a) => Q().setFromAxisAngle(v, a);
+// orientação cujo 1º eixo é a e cujo 2º eixo fica o mais perto possível de b
+const frame = (a, b) => { const x = a.clone().normalize(), z = V().crossVectors(x, b).normalize(), y = V().crossVectors(z, x); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); };
+const turn = (a0, b0, a1, b1) => frame(a1, b1).multiply(frame(a0, b0).invert());
 
-export function makePerson(kit, { skin, hair, top, sleeve = top, pants, cap, bun, logo, happy }) {
-  const { add, std, rbox } = kit, root = new THREE.Group(), m = c => std(c, .75, { envMapIntensity: .25 });
-  const M = { skin: m(skin), hair: m(hair), top: m(top), sleeve: m(sleeve), pants: m(pants), shoe: m('#1d2326'), eye: std('#15191b', .3) };
-  const caps = (r, len) => new THREE.CapsuleGeometry(r, len, 8, 20);
+// dedos: [polegar, indicador, médio, anelar, mínimo], 0 = esticado, 1 = fechado
+const GRIPS = { relax: [.15, .22, .28, .34, .4], flat: [.1, .06, .05, .07, .1], point: [.55, .04, .8, .9, .95], hold: [.6, .55, .62, .7, .75], shake: [.25, .42, .46, .5, .55], thumb: [-.35, 1, 1, 1, 1], pinch: [.55, .5, .55, .6, .65] };
 
-  for (const s of [-1, 1]) {
-    add(root, caps(.075, .68), M.pants, s * .09, .47, 0);
-    add(root, rbox(.11, .08, .25, .035), M.shoe, s * .095, .04, .045);
+// pele: luz avermelhada na borda da sombra, como na pele de verdade
+const skinShader = s => {
+  s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>
+    void RE_Direct_Skin(const in IncidentLight l, const in vec3 p, const in vec3 n, const in vec3 v, const in vec3 c, const in PhysicalMaterial m, inout ReflectedLight r) {
+      RE_Direct_Physical(l, p, n, v, c, m, r);
+      float d = dot(n, l.direction); vec3 w = vec3(.42, .16, .09);
+      r.directDiffuse += l.color * BRDF_Lambert(m.diffuseColor) * max(vec3(0.), (vec3(d) + w) / (1. + w) - max(d, 0.));
+    }
+    #undef RE_Direct
+    #define RE_Direct RE_Direct_Skin`);
+};
+
+export const loadPeople = async () => {
+  // sem createImageBitmap o carregador usa <img>, que funciona em páginas que bloqueiam fetch (como o link do Claude)
+  const bitmap = window.createImageBitmap; window.createImageBitmap = undefined;
+  const load = d => new GLTFLoader().parseAsync(d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength), '');
+  const [tech, client] = await Promise.all([load(techData), load(clientData)]);
+  window.createImageBitmap = bitmap;
+  return { tech, client };
+};
+
+export function makePerson(kit, gltf) {
+  const root = gltf.scene, B = {}, env = kit.std('#fff').envMap, meshes = [];
+  root.traverse(o => { if (o.isBone) B[o.name] = o; if (o.isMesh) meshes.push(o); });
+  const bone = n => B[THREE.PropertyBinding.sanitizeNodeName(n)];
+  for (const m of meshes) {
+    m.castShadow = !/lash|brow|eye/.test(m.name); m.receiveShadow = true; m.frustumCulled = false;
+    const t = m.material; t.envMap = env; t.envMapIntensity = .3; if (t.map) t.map.anisotropy = 8;
+    if (m.name === 'skin') { t.onBeforeCompile = skinShader; t.bumpMap = t.map; t.bumpScale = 1.6; }
+    if (m.name === 'cloth') t.normalScale.setScalar(1.7);
+    if (m.name === 'eye') { t.envMapIntensity = .9; m.renderOrder = 1; }
+    if (/brow|lash/.test(m.name)) { t.depthWrite = false; m.renderOrder = 2; }
+    if (m.name === 'hair') {
+      // miolo opaco + pontas translúcidas dos fios
+      t.side = THREE.DoubleSide; t.envMapIntensity = .12; t.roughness = .7; t.alphaTest = .55; m.renderOrder = 3;
+      const soft = m.clone(); soft.material = t.clone(); Object.assign(soft.material, { transparent: true, depthWrite: false, alphaTest: .02 }); soft.castShadow = false; soft.renderOrder = 4; soft.frustumCulled = false;
+      soft.bind(m.skeleton, m.bindMatrix); m.parent.add(soft);
+    }
   }
-  const upper = new THREE.Group(); upper.position.y = .88; root.add(upper);
-  const torso = add(upper, new THREE.LatheGeometry([[0, -.08], [.1, -.075], [.165, -.03], [.17, .06], [.165, .2], [.185, .36], [.185, .45], [.13, .52], [.06, .545], [0, .55]].map(p => new THREE.Vector2(...p)), 40), M.top);
-  torso.scale.z = .68;
-  add(upper, new THREE.CylinderGeometry(.052, .058, .12, 20), M.skin, 0, .58, 0);
-  if (!bun) for (const s of [-1, 1]) add(upper, rbox(.075, .02, .05, .008), M.sleeve, s * .045, .545, .055).rotation.z = s * -.5;
+  const morph = (name, v) => { for (const m of meshes) if (m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary[name]] = v; };
 
-  const head = new THREE.Group(); head.position.set(0, .63, .01); upper.add(head);
-  add(head, new THREE.SphereGeometry(.135, 40, 30), M.skin, 0, .115, 0).scale.set(.93, 1.08, .98);
-  for (const s of [-1, 1]) add(head, new THREE.SphereGeometry(.028, 16, 12), M.skin, s * .125, .1, 0).scale.x = .6;
-  add(head, new THREE.SphereGeometry(.02, 16, 12), M.skin, 0, .095, .133);
-  const hairCap = new THREE.SphereGeometry(.143, 40, 20, 0, Math.PI * 2, 0, Math.PI * .52);
-  const h = add(head, hairCap, M.hair, 0, .125, -.012); h.scale.set(.96, 1.06, 1); h.rotation.x = -.38;
-  if (bun) { add(head, new THREE.SphereGeometry(.062, 20, 16), M.hair, 0, .24, -.1); }
-  if (cap) {
-    const cm = m(cap), c = add(head, new THREE.SphereGeometry(.15, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), cm, 0, .15, -.004); c.scale.set(.97, .85, 1);
-    const brim = add(head, new THREE.CylinderGeometry(.105, .105, .012, 32), cm, 0, .158, .125); brim.scale.z = .85; brim.rotation.x = .12;
-  }
-  // olhos e boca
-  const eyes = [], arcs = [];
-  for (const s of [-1, 1]) {
-    eyes.push(add(head, new THREE.SphereGeometry(.0135, 16, 12), M.eye, s * .046, .125, .122));
-    const a = add(head, new THREE.TorusGeometry(.017, .0045, 8, 20, Math.PI), M.eye, s * .046, .118, .125); a.visible = false; arcs.push(a);
-    add(head, rbox(.036, .007, .008, .003), M.hair, s * .047, .157, .122).rotation.z = s * -.08;
-  }
-  const smile = add(head, new THREE.TorusGeometry(happy ? .034 : .026, .005, 8, 24, Math.PI), std('#8c3b36', .5), 0, happy ? .072 : .066, .121); smile.rotation.z = Math.PI; smile.rotation.x = .12;
-  const grin = add(head, new THREE.CircleGeometry(.034, 24, Math.PI, Math.PI), std('#ffffff', .4, { side: THREE.DoubleSide }), 0, .072, .124); grin.visible = false; grin.rotation.x = -.12;
+  root.updateMatrixWorld(true);
+  const rest = {}; for (const n in B) rest[n] = B[n].getWorldPosition(V());
+  const R = n => rest[THREE.PropertyBinding.sanitizeNodeName(n)];
+  const dirOf = (a, b) => V().subVectors(R(b), R(a)).normalize();
+  // orientação de um osso no espaço da pessoa
+  const world = b => { const q = Q(); for (; b && b.isBone; b = b.parent) q.premultiply(b.quaternion); return q; };
+  const place = b => { const p = V(); for (; b && b.isBone; b = b.parent) p.applyQuaternion(b.quaternion).add(b.position); return p; };
+  const orient = (b, q) => b.quaternion.copy(world(b.parent)).invert().multiply(q);
 
-  // braços
-  const arms = [-1, 1].map(s => {
-    const up = add(root, caps(.049, L1), M.sleeve), fore = add(root, caps(.037, L2), M.skin), hand = new THREE.Group(); root.add(hand);
-    add(hand, new THREE.SphereGeometry(.052, 20, 16), M.skin).scale.set(.85, 1, 1);
-    // punho fechado com o polegar para cima
-    const thumb = new THREE.Group(); thumb.visible = false; hand.add(thumb);
-    add(thumb, rbox(.075, .085, .07, .025), M.skin, 0, .01, .01);
-    for (let i = 0; i < 4; i++) add(thumb, caps(.0125, .045).rotateZ(Math.PI / 2), M.skin, -.004, .04 - i * .022, .047);
-    const tip = add(thumb, caps(.017, .045), M.skin, s * -.018, .082, .012); tip.rotation.z = s * -.12;
-    return { s, up, fore, hand, thumb };
+  const arms = ['R', 'L'].map((k, i) => {
+    const s = i ? 1 : -1, n = x => `${x}.${k}`;
+    const up = dirOf(n('upperarm01'), n('lowerarm01')), fore = dirOf(n('lowerarm01'), n('wrist'));
+    const knuckle = R(n('finger3-1')), hand = V().subVectors(knuckle, R(n('wrist'))).normalize();
+    // normal da palma no repouso
+    const across = V().subVectors(R(n('finger5-1')), R(n('finger2-1')));
+    const palm = V().crossVectors(across, hand).multiplyScalar(s).normalize(); // aponta para dentro da mão
+    const hinge = V().crossVectors(up, V(0, 0, -1)).normalize();
+    const grip = V().subVectors(knuckle, R(n('wrist'))), holder = new THREE.Group();
+    bone(n('wrist')).add(holder); holder.position.copy(grip).multiplyScalar(.95).addScaledVector(palm, .035);
+    holder.quaternion.copy(turn(V(0, 1, 0), V(0, 0, 1), hand, palm));
+    const fingers = [1, 2, 3, 4, 5].map(f => [1, 2, 3].map(j => {
+      const b = bone(n(`finger${f}-${j}`)), e = j < 3 ? R(n(`finger${f}-${j + 1}`)) : V(...b.userData.tail);
+      const d = V().subVectors(e, R(n(`finger${f}-${j}`))).normalize();
+      return { b, ax: (f === 1 ? V().crossVectors(d, across.clone().normalize().addScaledVector(palm, .6)) : V().crossVectors(d, palm)).normalize() };
+    }));
+    return { s, n, up, fore, hand, palm, hinge, holder, fingers, len: grip.length(), l1: R(n('upperarm01')).distanceTo(R(n('lowerarm01'))), l2: R(n('lowerarm01')).distanceTo(R(n('wrist'))) };
   });
-  const bone = (mesh, a, b) => { mesh.position.copy(a).add(b).multiplyScalar(.5); mesh.quaternion.setFromUnitVectors(UP, V().subVectors(b, a).normalize()); };
 
-  if (logo) {
-    const img = new Image(), tex = canvasTexture(978, 314, () => {});
-    img.onload = () => {
-      const g = tex.image.getContext('2d'); g.drawImage(img, 0, 0, 978, 314);
-      const d = g.getImageData(0, 0, 978, 314), p = d.data;
-      for (let i = 0; i < p.length; i += 4) if (Math.max(p[i], p[i + 1], p[i + 2]) - Math.min(p[i], p[i + 1], p[i + 2]) < 40) p[i] = p[i + 1] = p[i + 2] = 245;
-      g.putImageData(d, 0, 0); tex.needsUpdate = true;
-    };
-    img.src = logoUrl;
-    const mat = std('#ffffff', .7, { map: tex, transparent: true });
-    // aplica na curvatura do peito e das costas
-    const wrap = (w, hh, back) => { const r = .187, g = new THREE.CylinderGeometry(r, r, hh, 24, 1, true, -w / r / 2, w / r); const q = new THREE.Mesh(g, mat); q.scale.z = .69; const o = new THREE.Group(); o.add(q); o.rotation.y = back ? Math.PI : 0; upper.add(o); return o; };
-    wrap(.25, .08, true).position.y = .36;
-    const chest = wrap(.115, .037, false); chest.position.set(0, .4, 0); chest.children[0].geometry.rotateY(.42);
+  function reach(a, spec, inv, rot) {
+    const { s, n } = a, U = bone(n('upperarm01')), L = bone(n('lowerarm01')), L2 = bone(n('lowerarm02')), Wr = bone(n('wrist'));
+    const at = spec?.at && V(...spec.at).applyMatrix4(inv), vec = v => v && V(...v).normalize().applyQuaternion(rot);
+    const kind = spec?.grip ?? 'relax', curl = GRIPS[kind], tip = kind === 'point' ? a.len + .085 : a.len * (kind === 'shake' ? .5 : .95);
+    const S0 = place(U);
+    // ombro acompanha quando a mão sobe
+    bone(n('clavicle')).quaternion.copy(axis(V(0, 0, 1), s * (at ? THREE.MathUtils.clamp((at.y - S0.y + .1) * .5, 0, .3) : -.1)));
+    const S = place(U), goal = at ?? V(s * .27, S.y - .62, .07);
+    let fingers = vec(spec?.fingers) ?? null, palm = vec(spec?.palm) ?? (at ? V(-s * .25, -1, 0).normalize() : V(-s, 0, -.25).normalize());
+    let E, W2, f = fingers ?? V().subVectors(goal, S).normalize();
+    for (let i = 0; i < 4; i++) {
+      const T = at ? goal.clone().addScaledVector(f, -tip) : goal;
+      const dir = V().subVectors(T, S), d = Math.min(dir.length(), (a.l1 + a.l2) * .995); a.miss = dir.length() - d; dir.normalize();
+      const k = (a.l1 ** 2 - a.l2 ** 2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a.l1 ** 2 - k * k));
+      const hint = V(s * (spec?.out ?? .45), -1, -.45); hint.addScaledVector(dir, -hint.dot(dir)).normalize();
+      E = S.clone().addScaledVector(dir, k).addScaledVector(hint, h); W2 = S.clone().addScaledVector(dir, d); a.pole = hint;
+      if (!fingers) f = V().subVectors(W2, E).normalize();
+    }
+    const du = V().subVectors(E, S).normalize(), df = V().subVectors(W2, E).normalize(), hinge = V().crossVectors(V().subVectors(W2, S).normalize(), a.pole).normalize();
+    orient(U, turn(a.up, a.hinge, du, hinge));
+    const qf = turn(a.fore, a.hinge, df, hinge), qh = turn(a.hand, a.palm, f, palm);
+    orient(L, qf);
+    // o antebraço absorve metade da torção da mão
+    const rel = qf.clone().invert().multiply(qh), tw = 2 * Math.atan2(V(rel.x, rel.y, rel.z).dot(a.fore), rel.w), half = Math.atan2(Math.sin(tw), Math.cos(tw)) * .55;
+    L2.quaternion.copy(axis(a.fore, half));
+    orient(Wr, qh);
+    a.fingers.forEach((js, i) => js.forEach(({ b, ax }, j) => b.quaternion.copy(axis(ax, curl[i] * (i ? [1.35, 1.6, 1.1] : [.35, .6, .9])[j]))));
   }
 
+  // pernas mais juntas, com os pés apoiados
+  for (const [k, s] of [['L', 1], ['R', -1]]) { bone('upperleg01.' + k).quaternion.copy(axis(V(0, 0, 1), -s * .1)); bone('foot.' + k).quaternion.copy(axis(V(0, 0, 1), s * .1)); }
+
+  const spine = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01'].map(bone), neck = ['neck01', 'neck02', 'neck03', 'head'].map(bone);
   root.userData = {
-    head, upper,
-    // left/right: alvos das mãos no espaço da sala; lean: inclinação do tronco; joy: 0..1
-    pose({ left, right, lean = 0, look = [0, 0], joy = 0, thumb }) {
-      upper.rotation.x = lean; head.rotation.set(look[1], look[0], 0);
-      eyes.forEach(e => e.visible = joy < .5); arcs.forEach(a => a.visible = joy >= .5); grin.visible = joy >= .5;
-      root.updateMatrix(); const inv = root.matrix.clone().invert();
-      arms.forEach((a, i) => {
-        const S = V(a.s * .205, .455, 0).applyAxisAngle(V(1, 0, 0), lean).add(V(0, .88, 0));
-        const goal = [left, right][i], T = goal ? V(...goal).applyMatrix4(inv) : V(a.s * .27, .82, .06);
-        const dir = V().subVectors(T, S), d = Math.min(dir.length(), L1 + L2 - .004); dir.normalize();
-        const k = (L1 * L1 - L2 * L2 + d * d) / (2 * d), hgt = Math.sqrt(Math.max(0, L1 * L1 - k * k));
-        const hint = V(a.s * .6, -1, -.35); hint.addScaledVector(dir, -hint.dot(dir)).normalize();
-        const E = S.clone().addScaledVector(dir, k).addScaledVector(hint, hgt), H = S.clone().addScaledVector(dir, d);
-        bone(a.up, S, E); bone(a.fore, E, H); a.hand.position.copy(H).addScaledVector(V().subVectors(H, E).normalize(), .03);
-        a.thumb.visible = thumb === i;
-      });
+    // right/left: { at: alvo na sala, palm, fingers: direções na sala, grip } ; look: [giro, inclinação]; joy: 0..1
+    pose({ left, right, lean = 0, sway = 0, look = [0, 0], tilt = 0, joy = 0, blink = 0, brow = 0, gaze = [0, 0] }) {
+      root.updateMatrix(); const inv = root.matrix.clone().invert(), rot = root.quaternion.clone().invert();
+      spine.forEach(b => b.quaternion.setFromEuler(new THREE.Euler(lean / 5, 0, sway / 5)));
+      neck.forEach(b => b.quaternion.setFromEuler(new THREE.Euler((look[1] - lean * .3) / 4, look[0] / 4, tilt / 4, 'YXZ')));
+      for (const k of 'LR') bone('eye.' + k).quaternion.setFromEuler(new THREE.Euler(gaze[1], gaze[0], 0));
+      reach(arms[0], right, inv, rot); reach(arms[1], left, inv, rot);
+      morph('smile', joy); morph('blink', blink); morph('brow', brow);
     },
-    hand: i => arms[i].hand,
+    miss: i => arms[i].miss, // quanto faltou para a mão chegar ao alvo
+    hand: i => arms[i].holder,
   };
   return root;
 }

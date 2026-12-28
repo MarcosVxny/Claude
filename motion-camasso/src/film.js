@@ -1,8 +1,13 @@
 // Vídeo de 15 s: o carro chega, o técnico faz a manutenção e o cliente fica feliz.
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeCar } from './car.js';
 import { makeCity } from './city.js';
 import { makeRoom, ROOM, SHOTS } from './room.js';
+import { loadPeople } from './people.js';
 import { path, CORNER_Z, TOTAL } from './route.js';
 import { span, curve } from './util.js';
 
@@ -19,8 +24,12 @@ sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0
 scene.add(sun, sun.target);
 
 makeCity(scene, { skipStore: true });
-const store = makeRoom(scene, renderer);
+let store;
 const car = makeCar(renderer), SCALE = 2.2; car.scale.setScalar(SCALE); scene.add(car);
+
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+const bokeh = new BokehPass(scene, camera, { focus: 6, aperture: .003, maxblur: .006 });
+composer.addPass(new RenderPass(scene, camera)); composer.addPass(bokeh); composer.addPass(new OutputPass());
 
 // externa: carro (0 a 4,2 s) e mergulho até a loja (4,2 a 6,1 s)
 const L = Math.log, rad = THREE.MathUtils.degToRad;
@@ -30,16 +39,16 @@ const elev = curve([[0, 19], [1.1, 24], [2.2, 90], [4.2, 90], [5.6, 42], [6.2, 4
 const azim = curve([[0, 60], [1.1, 70], [2.2, 0], [15, 0]]);
 // internas: alvo (m, na loja), distância (m), elevação e giro; do início ao fim do plano
 const cuts = [
-  { t: SHOTS.printer, a: [[-2.45, 1.24, -1.05], 2.75, 17, 24], b: [[-2.4, 1.2, -1], 2.35, 14, 17], title: 'Impressoras' },
+  { t: SHOTS.printer, a: [[-2.45, 1.24, -1.05], 2.6, 11, 26], b: [[-2.4, 1.2, -1], 2.15, 8, 18], title: 'Impressoras' },
   { t: SHOTS.totem, a: [[.95, .98, .1], 3.9, 13, 36], b: [[.98, 1.02, .1], 3.4, 17, 24], title: 'Totens de autoatendimento' },
   { t: SHOTS.pdv, a: [[2.82, 1.27, -1.1], 2.6, 12, -30], b: [[2.85, 1.25, -1.05], 2.3, 14, -20], title: 'PDVs' },
   { t: SHOTS.wall, a: [[-.62, 1.5, -3.4], 3.5, 4, 12], b: [[-.6, 1.53, -3.4], 3.2, 4, 7], title: 'Telas interativas' },
-  { t: SHOTS.client, a: [[-.4, 1.54, -1.7], 3.6, 16, 5], b: [[-.4, 1.58, -1.7], 3.1, 16, 1], title: '' },
+  { t: SHOTS.client, a: [[-1.12, 1.42, -1.6], 2.9, 4, 2], b: [[-1.12, 1.45, -1.6], 2.35, 3, -2], title: '' },
 ];
 const v = new THREE.Vector3();
 const project = (x, y, z) => { v.set(x, y, z).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 let W = 1, H = 1;
-function resize() { W = stage.clientWidth; H = stage.clientHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); }
+function resize() { W = stage.clientWidth; H = stage.clientHeight; renderer.setSize(W, H, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix(); }
 
 function draw(t) {
   const d = travel(t), here = path(d);
@@ -66,13 +75,15 @@ function draw(t) {
 
   const r = cut ? 9 : Math.max(20, dist * .62);
   sun.target.position.copy(target);
-  if (cut) sun.position.set(target.x + r * .45, target.y + r * 1.25, target.z + r * .8);
+  if (cut) sun.position.set(target.x + r * .75, target.y + r * .95, target.z + r * 1.15);
   else sun.position.set(target.x + r * .85, r * .8 + (r * .5) * span(t, 4.2, 5.6), target.z + r * .7);
   Object.assign(sun.shadow.camera, { left: -r * 1.3, right: r * 1.3, top: r * 1.3, bottom: -r * 1.3, near: .5, far: r * 5 });
   sun.shadow.camera.updateProjectionMatrix();
   // dentro da loja o sol é mais suave, para não estourar os brancos
-  const inside = span(t, 4.8, 5.8); sun.intensity = 1.7 - .35 * inside; hemi.intensity = 2 - .15 * inside;
-  renderer.render(scene, camera);
+  const inside = span(t, 4.8, 5.8); sun.intensity = 1.7 + .25 * inside; hemi.intensity = 2 - .55 * inside;
+  // dentro da loja, o fundo fica desfocado como numa câmera de verdade
+  if (cut) { Object.assign(bokeh.uniforms.focus, { value: dist }); bokeh.uniforms.aperture.value = .0032; bokeh.uniforms.maxblur.value = .006; composer.render(); }
+  else renderer.render(scene, camera);
 
   // textos
   const o = span(t, .9, 1.5);
@@ -88,8 +99,9 @@ function draw(t) {
 
 resize();
 const start = () => {
-  if (new URLSearchParams(location.search).has('capture')) { window.seek = draw; draw(0); window.ready = true; return; }
+  if (new URLSearchParams(location.search).has('capture')) { window.seek = draw; window.store = store; draw(0); window.ready = true; return; }
   addEventListener('resize', resize);
   const t0 = performance.now(); (function loop() { draw(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
 };
-let begun = false; car.userData.onLogo = () => { if (!begun) { begun = true; document.fonts.ready.then(() => setTimeout(start, 50)); } };
+const logo = new Promise(ok => { car.userData.onLogo = ok; });
+Promise.all([loadPeople(), logo, document.fonts.ready]).then(([people]) => { store = makeRoom(scene, renderer, people); setTimeout(start, 50); });
