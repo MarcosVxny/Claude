@@ -46,7 +46,7 @@ export const TOPBAR = [
 
 export const HERO = {
   eyebrow: "A Camasso resolve",
-  text: "Pulseiras, etiquetas, impressoras, PDVs e totens com fabricação própria, comodato e suporte técnico em todo o Brasil.",
+  text: "Pulseiras, etiquetas, impressoras, PDVs e totens com fabricação própria e entrega em todo o Brasil. Outsourcing com suporte técnico no estado de São Paulo.",
   cta: { label: "Conhecer soluções", href: "#solucoes" },
   video: "/video/camasso-hero.mp4",
   poster: "/video/camasso-hero-poster.jpg",
@@ -58,7 +58,7 @@ export const HERO = {
     },
     {
       pain: "Custo alto para ter impressoras e manutenção?",
-      benefit: "Impressoras em comodato: sem custo de aquisição e com suporte técnico nacional.",
+      benefit: "Impressoras em comodato: sem custo de aquisição e com suporte técnico no estado de São Paulo.",
     },
     {
       pain: "Operação parada por falta de suprimento?",
@@ -79,7 +79,7 @@ export const TRUST = [
   { big: `Desde ${COMPANY.since}`, small: "no mercado de identificação e impressão" },
   { big: "+10 mil", small: "produtos por mês" },
   { big: "ISO 9001 · 14001 · 45001", small: "operação certificada" },
-  { big: "Todo o Brasil", small: "entrega e suporte nacional" },
+  { big: "Todo o Brasil", small: "entrega de insumos e equipamentos" },
 ];
 
 const P = "/img/produtos";
@@ -120,7 +120,7 @@ export const CATEGORIES = [
   },
   {
     title: "Impressoras",
-    text: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com suporte técnico nacional.",
+    text: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com suporte técnico no estado de São Paulo.",
     image: `${P}/impressora-de-etiqueta.jpg`,
     href: "/equipamentos/impressoras-termicas/",
   },
@@ -267,7 +267,7 @@ export const FEATURED = [
   {
     bg: "#0b4a3a",
     title: "Impressoras em comodato",
-    text: "Equipamento sem custo de aquisição, com manutenção e suporte técnico nacional inclusos.",
+    text: "Equipamento sem custo de aquisição, com manutenção e suporte técnico inclusos, no estado de São Paulo.",
     items: ["Impressora de etiqueta e de pulseira", "Impressora industrial e de cupom", "Reposição de ribbon automática"],
     href: "/equipamentos/impressoras-termicas/",
     cta: "Ver impressoras",
@@ -308,7 +308,7 @@ export const FEATURED = [
     bg: "#0b4a3a",
     title: "Notebooks",
     text: "Computadores para a operação da sua empresa, em compra ou locação, com o suporte da Camasso.",
-    items: ["Compra ou locação", "Atendimento e suporte nacional", "Para equipes e filiais"],
+    items: ["Compra ou locação", "Suporte técnico em São Paulo", "Para equipes e filiais"],
     href: "/equipamentos/notebooks/",
     cta: "Ver notebooks",
     image: "/img/cards/07-notebooks.jpg",
@@ -347,7 +347,7 @@ export const CERTS = [
 export const FAQ = [
   {
     q: "A Camasso atende em todo o Brasil?",
-    a: "Sim, atendemos com excelência a todo o território nacional, com logística otimizada para garantir entregas rápidas e seguras em qualquer estado.",
+    a: "Para insumos e venda de equipamentos, sim: entregamos em todo o território nacional, com logística otimizada. O outsourcing (comodato com manutenção e suporte técnico) é atendido no estado de São Paulo.",
   },
   {
     q: "Onde comprar?",

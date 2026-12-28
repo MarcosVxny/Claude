@@ -65,7 +65,7 @@ export const FAMILIES: Record<Family, { name: string; title: string; description
   equipamentos: {
     name: "Equipamentos",
     title: "Equipamentos para a sua operação.",
-    description: "Impressoras térmicas, totens, PDVs, notebooks e telas interativas, em compra ou comodato, com suporte técnico em todo o Brasil.",
+    description: "Impressoras térmicas, totens, PDVs, notebooks e telas interativas, em compra ou comodato. Outsourcing com suporte técnico no estado de São Paulo.",
   },
   insumos: {
     name: "Insumos",
@@ -145,7 +145,7 @@ export const CATEGORIES: Category[] = [
     family: "equipamentos",
     slug: "impressoras-termicas",
     name: "Impressoras térmicas",
-    intro: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com manutenção e suporte técnico nacional.",
+    intro: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com manutenção e suporte técnico no estado de São Paulo.",
     image: "/img/banners/impressoras.webp",
     photo: "/img/banners/foto-impressoras-termicas.webp",
     tag: "Comodato com manutenção inclusa",
@@ -155,7 +155,7 @@ export const CATEGORIES: Category[] = [
     linhas: ["Desktop", "Industrial", "Pulseira", "Cupom"],
     marcas: ["Camasso"],
     headline: "Impressoras térmicas em comodato, sem custo de aquisição.",
-    benefits: ["Etiquetas, pulseiras e cupons", "Manutenção preventiva e corretiva", "Substituição de peças e equipamentos", "Suporte técnico em todo o Brasil"],
+    benefits: ["Etiquetas, pulseiras e cupons", "Manutenção preventiva e corretiva", "Substituição de peças e equipamentos", "Suporte técnico no estado de São Paulo"],
   },
   {
     family: "equipamentos",
@@ -172,7 +172,7 @@ export const CATEGORIES: Category[] = [
     linhas: ["Pro", "Smart"],
     marcas: ["Camasso"],
     headline: "Autoatendimento que acelera a fila.",
-    benefits: ["Tela touch e emissão de senha", "Triagem e check-in sem balcão", "Android e conectividade completa", "Em comodato, com suporte nacional"],
+    benefits: ["Tela touch e emissão de senha", "Triagem e check-in sem balcão", "Android e conectividade completa", "Em comodato, com suporte em SP"],
   },
   {
     family: "equipamentos",
@@ -188,7 +188,7 @@ export const CATEGORIES: Category[] = [
     linhas: ["HD-780Pro", "HD-280F"],
     marcas: ["Camasso"],
     headline: "Ponto de venda rápido e confiável.",
-    benefits: ["Tela touch com Android", "Impressora de cupom integrada", "Para varejo, supermercados e farmácias", "Em comodato, com suporte nacional"],
+    benefits: ["Tela touch com Android", "Impressora de cupom integrada", "Para varejo, supermercados e farmácias", "Em comodato, com suporte em SP"],
   },
   {
     family: "equipamentos",
@@ -204,7 +204,7 @@ export const CATEGORIES: Category[] = [
     linhas: ['43"', '65" a 86"'],
     marcas: ["Camasso"],
     headline: "Telas 4K para reunir, treinar e ensinar.",
-    benefits: ["4K com touch screen", "De 43 a 86 polegadas", "Reuniões, treinamento e educação", "Em comodato, com suporte nacional"],
+    benefits: ["4K com touch screen", "De 43 a 86 polegadas", "Reuniões, treinamento e educação", "Em comodato, com suporte em SP"],
   },
   {
     family: "equipamentos",

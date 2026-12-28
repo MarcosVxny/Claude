@@ -38,13 +38,7 @@ export function CatalogHub({ family }: { family: Family }) {
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.92)_0%,rgba(255,255,255,.75)_40%,rgba(255,255,255,0)_66%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,.9)_0%,rgba(255,255,255,.72)_calc(var(--cm-gx)+32%),rgba(255,255,255,0)_calc(var(--cm-gx)+54%))]" />
                 <div className={`relative flex items-start md:aspect-[2000/730] md:min-h-0 md:items-center ${first ? "min-h-[175vw] pt-[108px] md:pt-[92px]" : "min-h-[150vw] pt-9 md:pt-0"}`}>
                   <div className="w-full px-5 md:ml-[var(--cm-gx)] md:w-[40%] md:max-w-[580px] md:px-0">
-                    {c.tag && (
-                      <span className="inline-flex items-center gap-2 rounded-full border border-cm-green-dark/20 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-cm-green-dark backdrop-blur">
-                        <span className="size-1.5 rounded-full bg-cm-green" />
-                        {c.tag}
-                      </span>
-                    )}
-                    <div className="mt-4">{title}</div>
+                    <div>{title}</div>
                     <p className="mt-3 text-pretty text-[17px] leading-[25px] text-cm-text lg:text-[20px] lg:leading-[29px]">{c.headline}</p>
                     {chips.length > 0 && (
                       <ul className="mt-4 flex flex-wrap gap-2">

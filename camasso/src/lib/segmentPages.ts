@@ -57,7 +57,7 @@ const IMG = {
 export const DIFERENCIAIS = [
   { icon: "seguranca", title: "Outsourcing com manutenção inclusa", text: "Equipamento sem custo de aquisição, com manutenção preventiva e corretiva e troca de peças no mesmo contrato." },
   { icon: "fabrica", title: "Fabricação própria de insumos", text: "Pulseiras, etiquetas e embalagens produzidas em Barueri (SP), com controle de qualidade do início ao fim." },
-  { icon: "caminhao", title: "Entrega e suporte em todo o Brasil", text: "Logística e suporte técnico nacional para atender matriz, filiais e unidades em qualquer estado." },
+  { icon: "caminhao", title: "Suporte em SP, entrega no Brasil", text: "Outsourcing com suporte técnico no estado de São Paulo; insumos e equipamentos entregues em todo o Brasil." },
   { icon: "patrimonio", title: "Operação certificada", text: "ISO 9001 (qualidade), ISO 14001 (meio ambiente) e ISO 45001 (saúde e segurança do trabalho)." },
   { icon: "escritorio", title: "Um só parceiro", text: "Equipamento, insumo e suporte com a mesma empresa: menos fornecedores, menos chamados, mais controle." },
 ] as const satisfies readonly { icon: IconKey; title: string; text: string }[];
@@ -141,7 +141,7 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
       { icon: "recepcao", title: "Recepção e cadastro", image: IMG.autoatendimento, lead: "Totens para check-in, senha e atualização de cadastro antes da coleta.", bullets: ["Menos tempo de espera", "Dados do paciente conferidos na entrada", "Equipe focada no atendimento"] },
       { icon: "pulseira", title: "Identificação do paciente", image: IMG.pulseiraLeitura, lead: "Pulseiras com código de barras para conferir o paciente em cada etapa.", bullets: ["Leitura rápida por scanner", "Menos trocas de amostra", "Mais segurança no atendimento"] },
       { icon: "exame", title: "Coleta e amostras", image: IMG.enfermeiraBolsa, lead: "Impressoras térmicas e etiquetas que resistem a umidade, refrigeração e manuseio.", bullets: ["Etiqueta impressa na hora da coleta", "Código de barras legível nos equipamentos de análise", "Rastreabilidade da amostra"] },
-      { icon: "escritorio", title: "Laudos e administrativo", image: IMG.notebooks, lead: "Notebooks para a equipe e telas interativas para reuniões técnicas e treinamentos.", bullets: ["Equipamentos prontos para uso", "Suporte técnico nacional", "Troca rápida em caso de falha"] },
+      { icon: "escritorio", title: "Laudos e administrativo", image: IMG.notebooks, lead: "Notebooks para a equipe e telas interativas para reuniões técnicas e treinamentos.", bullets: ["Equipamentos prontos para uso", "Suporte técnico especializado", "Troca rápida em caso de falha"] },
     ],
     advantages: [
       { title: "Rastreabilidade", text: "Paciente e amostra identificados com o mesmo padrão, do cadastro ao laudo." },
@@ -170,7 +170,7 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
       { icon: "estoque", title: "Recebimento e estoque", image: IMG.galpao, lead: "Impressoras térmicas e etiquetas para identificar paletes, caixas e endereços de estoque.", bullets: ["Inventário mais rápido", "Leitura confiável do código de barras", "Menos erros de endereçamento"] },
       { icon: "caminhao", title: "Separação e expedição", image: IMG.caixa, lead: "Etiquetas de remessa e de volume impressas na hora, prontas para a transportadora.", bullets: ["Expedição sem gargalo", "Etiquetas que aderem em papelão e plástico", "Rastreabilidade de cada volume"] },
       { icon: "impressora", title: "Impressão de alto volume", image: IMG.impressoras, lead: "Impressoras industriais e desktop para turnos longos, com ribbon e etiqueta adequados a cada uso.", bullets: ["Equipamentos para operação contínua", "Manutenção e troca de peças inclusas", "Reposição de insumos programada"] },
-      { icon: "escritorio", title: "Gestão e equipe", image: IMG.notebooks, lead: "Notebooks para o time de gestão e telas interativas para reuniões de operação e treinamentos.", bullets: ["Equipamentos prontos para uso", "Suporte técnico nacional", "Troca rápida em caso de falha"] },
+      { icon: "escritorio", title: "Gestão e equipe", image: IMG.notebooks, lead: "Notebooks para o time de gestão e telas interativas para reuniões de operação e treinamentos.", bullets: ["Equipamentos prontos para uso", "Suporte técnico especializado", "Troca rápida em caso de falha"] },
     ],
     advantages: [
       { title: "Expedição sem parada", text: "Equipamentos e insumos dimensionados para o volume da sua operação." },
@@ -191,14 +191,14 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
   industria: {
     tag: "Indústria",
     heroTitle: "Tecnologia e identificação para a indústria",
-    heroText: "Rastreabilidade na produção, controle de patrimônio e de acesso, com equipamentos robustos e suporte nacional.",
+    heroText: "Rastreabilidade na produção, controle de patrimônio e de acesso, com equipamentos robustos e suporte técnico especializado.",
     journeyTitle: "Inovação do chão de fábrica ao escritório",
     journeyText: "Identificação durável para ambientes exigentes.",
     steps: [
       { icon: "fabrica", title: "Produção e rastreabilidade", image: IMG.ribbons, lead: "Impressoras industriais, etiquetas e ribbons para identificar lotes, produtos e componentes.", bullets: ["Impressão contínua em turnos longos", "Etiquetas resistentes a calor, óleo e abrasão", "Rastreabilidade de cada lote"] },
       { icon: "patrimonio", title: "Patrimônio e ativos", image: IMG.patrimonio, lead: "Etiquetas de poliéster para identificar máquinas, ferramentas e ativos fixos.", bullets: ["Inventário mais rápido", "Identificação que dura anos", "Controle por código de barras"] },
       { icon: "recepcao", title: "Controle de visitantes", image: IMG.totem, lead: "Totens de autoatendimento e pulseiras para o controle de acesso de visitantes e prestadores.", bullets: ["Entrada registrada e organizada", "Identificação visível dentro da planta", "Mais segurança na portaria"] },
-      { icon: "escritorio", title: "Treinamentos e gestão", image: IMG.telas, lead: "Telas interativas para treinamentos de segurança e reuniões, e notebooks para a equipe.", bullets: ["Treinamentos mais dinâmicos", "Equipamentos prontos para uso", "Suporte técnico nacional"] },
+      { icon: "escritorio", title: "Treinamentos e gestão", image: IMG.telas, lead: "Telas interativas para treinamentos de segurança e reuniões, e notebooks para a equipe.", bullets: ["Treinamentos mais dinâmicos", "Equipamentos prontos para uso", "Suporte técnico especializado"] },
     ],
     advantages: [
       { title: "Rastreabilidade", text: "Lotes e componentes identificados em toda a linha de produção." },
@@ -284,7 +284,7 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
       { icon: "hotel", title: "Check-in e recepção", image: IMG.totem, lead: "Totens de autoatendimento para check-in, emissão de ingressos e informações.", bullets: ["Menos filas na chegada", "Experiência digital para o hóspede", "Recepção focada no atendimento"] },
       { icon: "pulseira", title: "Acesso e identificação", image: IMG.pulseiraEvento, lead: "Pulseiras para controle de acesso em hotéis, resorts, parques, piscinas e eventos.", bullets: ["Cores por área ou tipo de acesso", "Resistentes à água e ao uso", "Identificação visível à distância"] },
       { icon: "impressora", title: "Impressão na hora", image: IMG.impressoras, lead: "Impressoras térmicas para pulseiras, ingressos e etiquetas impressas no momento da entrada.", bullets: ["Nome, QR Code e código de barras", "Agilidade em grandes volumes", "Manutenção e suporte inclusos"] },
-      { icon: "evento", title: "Reuniões e eventos", image: IMG.telas, lead: "Telas interativas para salas de reunião, convenções e eventos corporativos.", bullets: ["Apresentações mais interativas", "Equipamentos prontos para uso", "Suporte técnico nacional"] },
+      { icon: "evento", title: "Reuniões e eventos", image: IMG.telas, lead: "Telas interativas para salas de reunião, convenções e eventos corporativos.", bullets: ["Apresentações mais interativas", "Equipamentos prontos para uso", "Suporte técnico especializado"] },
     ],
     advantages: [
       { title: "Chegada sem fila", text: "Check-in e emissão de ingressos automatizados." },
@@ -311,7 +311,7 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
     steps: [
       { icon: "escola", title: "Sala de aula", image: IMG.telas, lead: "Telas interativas para aulas mais dinâmicas, com conteúdo digital e escrita na tela.", bullets: ["Mais participação dos alunos", "Aulas com vídeo, internet e anotações", "Instalação e suporte inclusos"] },
       { icon: "biblioteca", title: "Biblioteca e secretaria", image: IMG.autoatendimento, lead: "Totens de autoatendimento para empréstimo, devolução, senhas e informações.", bullets: ["Menos filas na secretaria", "Atendimento fora do horário de pico", "Equipe livre para outras tarefas"] },
-      { icon: "notebook", title: "Professores e equipe", image: IMG.notebookMesa, lead: "Notebooks para professores, coordenação e administrativo.", bullets: ["Equipamentos prontos para uso", "Troca rápida em caso de falha", "Suporte técnico nacional"] },
+      { icon: "notebook", title: "Professores e equipe", image: IMG.notebookMesa, lead: "Notebooks para professores, coordenação e administrativo.", bullets: ["Equipamentos prontos para uso", "Troca rápida em caso de falha", "Suporte técnico especializado"] },
       { icon: "patrimonio", title: "Patrimônio e acervo", image: IMG.patrimonio, lead: "Etiquetas e impressoras para identificar equipamentos, mobiliário e livros.", bullets: ["Inventário mais rápido", "Controle por código de barras", "Etiquetas que duram"] },
     ],
     advantages: [
@@ -333,18 +333,18 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
   "orgaos-publicos": {
     tag: "Órgãos públicos",
     heroTitle: "Tecnologia e insumos para órgãos públicos",
-    heroText: "Atendimento ao cidadão, saúde pública e controle de patrimônio, com fornecimento por licitação e suporte em todo o Brasil.",
+    heroText: "Atendimento ao cidadão, saúde pública e controle de patrimônio, com fornecimento por licitação e entrega de insumos em todo o Brasil.",
     journeyTitle: "Inovação no serviço público",
     journeyText: "Tecnologia para atender melhor o cidadão.",
     steps: [
       { icon: "cidadao", title: "Atendimento ao cidadão", image: IMG.totem, lead: "Totens de autoatendimento para senhas, agendamentos e serviços.", bullets: ["Menos filas", "Atendimento mais organizado", "Acessível para todos"] },
       { icon: "pulseira", title: "Saúde pública", image: IMG.pulseira, lead: "Pulseiras, etiquetas e impressoras para UPAs, hospitais e unidades de saúde.", bullets: ["Segurança do paciente", "Classificação de risco por cores", "Rastreabilidade de amostras e medicamentos"] },
       { icon: "patrimonio", title: "Patrimônio público", image: IMG.patrimonio, lead: "Etiquetas de poliéster para identificar bens e ativos.", bullets: ["Inventário organizado", "Identificação que dura anos", "Controle por código de barras"] },
-      { icon: "escritorio", title: "Administração", image: IMG.reuniao, lead: "Notebooks e telas interativas para as equipes e salas de reunião.", bullets: ["Equipamentos prontos para uso", "Suporte técnico nacional", "Troca rápida em caso de falha"] },
+      { icon: "escritorio", title: "Administração", image: IMG.reuniao, lead: "Notebooks e telas interativas para as equipes e salas de reunião.", bullets: ["Equipamentos prontos para uso", "Suporte técnico especializado", "Troca rápida em caso de falha"] },
     ],
     advantages: [
       { title: "Fornecimento por licitação", text: "Documentação e processos para contratação pública." },
-      { title: "Atendimento nacional", text: "Entrega e suporte em qualquer estado." },
+      { title: "Entrega em todo o Brasil", text: "Insumos e equipamentos em qualquer estado; outsourcing no estado de São Paulo." },
       { title: "Operação certificada", text: "ISO 9001, ISO 14001 e ISO 45001." },
     ],
     solutionsTitle: "O que a Camasso fornece para órgãos públicos",
@@ -368,7 +368,7 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
       { icon: "patrimonio", title: "Identificação do bem", image: IMG.patrimonio, lead: "Etiquetas de poliéster com número e código de barras para cada ativo.", bullets: ["Resistentes a atrito, umidade e produtos químicos", "Identificação que dura anos", "Personalizadas com a sua marca"] },
       { icon: "impressora", title: "Impressão", image: IMG.ribbons, lead: "Impressoras térmicas e ribbons de resina ou misto para impressão durável.", bullets: ["Numeração sequencial", "Código sempre legível", "Manutenção e suporte inclusos"] },
       { icon: "inventario", title: "Inventário", image: IMG.patrimonioClose, lead: "Leitura por código de barras para inventários rápidos e sem erro.", bullets: ["Menos tempo de inventário", "Dados confiáveis", "Controle de movimentação"] },
-      { icon: "escritorio", title: "Gestão", image: IMG.notebooks, lead: "Notebooks para a equipe que faz a gestão do patrimônio.", bullets: ["Equipamentos prontos para uso", "Suporte técnico nacional", "Troca rápida em caso de falha"] },
+      { icon: "escritorio", title: "Gestão", image: IMG.notebooks, lead: "Notebooks para a equipe que faz a gestão do patrimônio.", bullets: ["Equipamentos prontos para uso", "Suporte técnico especializado", "Troca rápida em caso de falha"] },
     ],
     advantages: [
       { title: "Durabilidade", text: "Etiquetas e impressão feitas para durar toda a vida útil do bem." },

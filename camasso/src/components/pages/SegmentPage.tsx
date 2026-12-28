@@ -46,11 +46,7 @@ export function SegmentPage({ seg }: { seg: Seg }) {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(1,42,39,.55)_0%,rgba(1,42,39,.8)_45%,#012a27_80%)] md:bg-[linear-gradient(90deg,#012a27_0%,#012a27_40%,rgba(1,42,39,.6)_58%,rgba(1,42,39,.05)_100%)]" />
         <div className="cm-container flex min-h-[620px] flex-col justify-end pb-14 pt-[140px] md:min-h-[600px] md:justify-center md:pb-20 lg:min-h-[660px]">
           <div className="max-w-[620px]">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/90 backdrop-blur-sm">
-              <span className="size-1.5 rounded-full bg-cm-green" />
-              {c.tag}
-            </span>
-            <h1 className="mt-5 text-balance text-[38px] font-semibold leading-[1.05] tracking-[-0.025em] sm:text-[48px] lg:text-[58px]">{c.heroTitle}</h1>
+            <h1 className="text-balance text-[38px] font-semibold leading-[1.05] tracking-[-0.025em] sm:text-[48px] lg:text-[58px]">{c.heroTitle}</h1>
             <p className="mt-5 max-w-[560px] text-pretty text-[17px] leading-[26px] text-white/85 lg:text-[19px] lg:leading-[29px]">{c.heroText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contato" className="cm-btn !bg-cm-green !text-cm-footer">
@@ -124,7 +120,7 @@ export function SegmentPage({ seg }: { seg: Seg }) {
 
       {/* O que fornecemos: só ícones, sem fotos de produto */}
       <section className="py-[clamp(56px,7vw,110px)]">
-        <Heading title={c.solutionsTitle} text="Equipamentos em outsourcing e insumos de fabricação própria, com suporte em todo o Brasil." />
+        <Heading title={c.solutionsTitle} text="Equipamentos em outsourcing, com suporte técnico no estado de São Paulo, e insumos de fabricação própria entregues em todo o Brasil." />
         <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5" data-reveal>
           {c.solutions.map((x) => {
             const Icon = ICONS[x.icon];

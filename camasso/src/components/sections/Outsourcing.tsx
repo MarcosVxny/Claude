@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 
 const ITEMS = [
   { name: "Impressoras", text: "Etiqueta, pulseira e cupom em comodato, com manutenção inclusa.", image: "/img/solucoes/impressoras.jpg", href: "/equipamentos/impressoras-termicas/", tone: "#e6fbef" },
-  { name: "Totens de autoatendimento", short: "Totens Auto", text: "Triagem e check-in sem fila, com suporte técnico em todo o Brasil.", image: "/img/solucoes/totens.jpg", href: "/equipamentos/totens/", tone: "#c9f5dc" },
+  { name: "Totens de autoatendimento", short: "Totens Auto", text: "Triagem e check-in sem fila, com suporte técnico em São Paulo.", image: "/img/solucoes/totens.jpg", href: "/equipamentos/totens/", tone: "#c9f5dc" },
   { name: "PDVs", text: "Terminais touch com impressora, instalados e mantidos pela Camasso.", image: "/img/solucoes/pdvs.jpg", href: "/equipamentos/pdvs/", tone: "#a6edc6" },
   { name: "Notebooks", text: "Para a operação da sua empresa, em compra ou locação.", image: "/img/solucoes/notebooks.jpg", href: "/equipamentos/notebooks/", tone: "#7be4a9" },
   { name: "Telas interativas", short: "Telas Interativas", text: "4K touch de 43 a 86 polegadas, prontas para uso.", image: "/img/solucoes/telas-interativas.jpg", href: "/equipamentos/telas-interativas/", tone: "#4fd88c" },

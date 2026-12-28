@@ -23,7 +23,7 @@ export function productFaq(p: Product, isEquip: boolean): { q: string; a: string
     out.push({ q: `${k}: qual a informação para ${n}?`, a: v });
   }
   out.push(
-    { q: "A Camasso atende todo o Brasil?", a: "Sim. Entregamos e damos suporte técnico em todo o país." },
+    { q: "A Camasso atende todo o Brasil?", a: "Entregamos insumos e equipamentos em todo o país. O outsourcing, com manutenção e suporte técnico, é atendido no estado de São Paulo." },
     { q: "Posso receber o catálogo?", a: "Pode. Use o botão “Baixar catálogo” em Recursos, nesta página, para abrir o catálogo em PDF." },
   );
   return out;

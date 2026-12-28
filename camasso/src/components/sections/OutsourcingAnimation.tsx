@@ -40,7 +40,7 @@ export function OutsourcingAnimation() {
       <SectionTitle
         center
         lead="Outsourcing"
-        description="Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico em todo o Brasil."
+        description="Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico no estado de São Paulo."
       />
       <div id="manut-wrap">
         <div id="track">

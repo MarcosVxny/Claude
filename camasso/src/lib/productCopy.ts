@@ -12,7 +12,7 @@ export type Copy = {
 };
 
 const OUTSOURCING = [
-  "O que o contrato inclui: equipamento em comodato, manutenção preventiva e corretiva, substituição de peças e equipamentos e suporte técnico em todo o Brasil.",
+  "O que o contrato inclui: equipamento em comodato, manutenção preventiva e corretiva, substituição de peças e equipamentos e suporte técnico (outsourcing atendido no estado de São Paulo).",
   "Sem custo de aquisição: você usa o equipamento e paga pelo serviço, com custo previsível e sem imobilizar capital.",
 ];
 
@@ -39,7 +39,7 @@ const equip = (name: string, uso: string, escolha: string[], insumo: string): Bl
     h: "Instalação, manutenção e suporte",
     p: [
       "Nossa equipe técnica acompanha o equipamento durante todo o contrato. Em caso de falha, atuamos na correção e, quando necessário, substituímos peças ou o equipamento para que a sua operação não pare.",
-      "O atendimento é nacional, com a estrutura própria da Camasso, e você tem um único parceiro para equipamento, insumos e suporte.",
+      "O outsourcing é atendido no estado de São Paulo, com a estrutura própria da Camasso, e você tem um único parceiro para equipamento, insumos e suporte.",
     ],
   },
   {
@@ -72,14 +72,14 @@ const faqBase = (name: string, tipo: "equip" | "insumo") => [
   },
   {
     q: "A Camasso atende todo o Brasil?",
-    a: "Sim. Entregamos e damos suporte técnico em todo o país, com a estrutura própria da Camasso.",
+    a: "Entregamos insumos e equipamentos em todo o país. O outsourcing, com manutenção e suporte técnico, é atendido no estado de São Paulo.",
   },
   {
     q: "Posso receber o catálogo?",
     a: "Pode. Use o botão “Ver catálogo” para pedir o catálogo atualizado pelo WhatsApp.",
   },
   tipo === "equip"
-    ? { q: "O que está incluído no outsourcing?", a: "Equipamento em comodato, manutenção preventiva e corretiva, substituição de peças e equipamentos e suporte técnico nacional." }
+    ? { q: "O que está incluído no outsourcing?", a: "Equipamento em comodato, manutenção preventiva e corretiva, substituição de peças e equipamentos e suporte técnico, no estado de São Paulo." }
     : { q: "Dá para personalizar medidas e cores?", a: "Sim, sob demanda. Informe a aplicação e a quantidade e a nossa equipe indica a melhor configuração." },
   {
     q: "Quais certificações a Camasso possui?",

@@ -618,3 +618,36 @@
 
 
 @keyframes cm-gal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- v118: grid da home no site todo + animações das páginas internas ---------- */
+/* O mesmo grid de linhas da home vale para todas as páginas internas (fundo claro) e para as faixas escuras (.cm-grid-w). */
+.cm-interior { background-color: #f4f8f6; background-image: var(--grid-dark); background-size: 64px 64px; }
+.cm-grid-w { background-image: var(--grid-white); background-size: 64px 64px; }
+
+/* Ícones vivos da plataforma NDD */
+@keyframes cm-dash { from { stroke-dashoffset: 120; } to { stroke-dashoffset: -120; } }
+.cm-pulse-line { stroke-dasharray: 120 120; animation: cm-dash 2.4s linear infinite; }
+@keyframes cm-ring { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
+.cm-ring { animation: cm-ring 2s ease-out infinite; }
+.cm-ring-2 { animation-delay: 1s; }
+@keyframes cm-bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+.cm-bar { transform-origin: bottom; animation: cm-bar 1.8s ease-in-out infinite; }
+@keyframes cm-spin { to { transform: rotate(360deg); } }
+.cm-hand { transform-origin: 50% 50%; animation: cm-spin 6s linear infinite; }
+.cm-spin-slow { animation: cm-spin 26s linear infinite; }
+@keyframes cm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.cm-float { animation: cm-float 3.2s ease-in-out infinite; }
+@keyframes cm-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.cm-blink { animation: cm-blink 1.6s ease-in-out infinite; }
+
+/* Fundo do hero que troca de imagem (crossfade com leve zoom) */
+.cm-slide { opacity: 0; transform: scale(1.08); transition: opacity 1.4s ease, transform 7s linear; }
+.cm-slide.is-on { opacity: 1; transform: scale(1.02); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-pulse-line, .cm-ring, .cm-bar, .cm-hand, .cm-spin-slow, .cm-float, .cm-blink { animation: none; }
+  .cm-slide { transition: opacity .6s ease; transform: none !important; }
+}
+@keyframes cm-card-lite { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.tl-card-lite { animation: cm-card-lite .45s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tl-card-lite { animation: none; } }

@@ -6,7 +6,7 @@ const STEPS = [
   { icon: ScrollText, title: "Proposta", text: "Definimos equipamentos e insumos em um contrato de comodato." },
   { icon: Truck, title: "Instalação", text: "Entregamos, instalamos e configuramos tudo no seu local." },
   { icon: Printer, title: "Operação", text: "Você usa e recebe os insumos para não parar a rotina." },
-  { icon: Headset, title: "Suporte", text: "Manutenção e suporte técnico em todo o Brasil, com troca se preciso." },
+  { icon: Headset, title: "Suporte", text: "Manutenção e suporte técnico no estado de São Paulo, com troca se preciso." },
 ];
 
 export function HowItWorks() {

@@ -56,7 +56,7 @@ export function About() {
           <YouTubeFacade id="1YkUxyh1-UA" title="Vídeo institucional da Camasso" />
         </div>
         <p data-reveal className="mx-auto mt-8 max-w-[760px] text-pretty text-center text-[17px] leading-[26px] text-white/85 lg:text-[19px] lg:leading-[29px]">
-          Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), e unimos equipamento, insumo e suporte em uma única solução para todo o Brasil.
+          Hoje desenvolvemos e produzimos pulseiras e etiquetas em fábrica própria, em Barueri (SP), entregamos em todo o Brasil e, no estado de São Paulo, unimos equipamento, insumo e suporte em um único contrato de outsourcing.
         </p>
         <div data-reveal className="mt-8 grid w-full max-w-[900px] grid-cols-1 gap-3 text-center sm:grid-cols-3 lg:gap-4">
           {STATS.map((s) => (

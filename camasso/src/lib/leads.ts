@@ -16,7 +16,7 @@ export const INTEREST_GROUPS: InterestGroup[] = [
   {
     id: "outsourcing",
     label: "Outsourcing de equipamentos",
-    hint: "Comodato ou locação, com manutenção",
+    hint: "Comodato com manutenção, no estado de SP",
     items: [
       { id: "impressoras", label: "Impressoras térmicas", phrase: "outsourcing de impressoras térmicas" },
       { id: "totens", label: "Totens de autoatendimento", phrase: "outsourcing de totens de autoatendimento" },
