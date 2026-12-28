@@ -71,7 +71,7 @@ export const CATEGORIES: Category[] = [
     name: "Pulseiras",
     intro: "Pulseiras de identificação para hospitais, eventos, festivais, shows, parques e controle de acesso, com impressão de nome, prontuário, código de barras e QR Code e fechamento adesivo inviolável. O tipo certo depende de quanto tempo a pulseira precisa durar.",
     image: `${P}/pulseira-premium.jpg`,
-    linhas: ["Premium", "Infantil", "Neonatal", "Soft", "Cartucho", "Classificação em rolo", "Classificação em folha", "Pronto atendimento"],
+    linhas: ["Premium", "Soft", "Cartucho", "Classificação em rolo", "Classificação em folha", "Pronto atendimento"],
     marcas: ["Camasso"],
     headline: "Identificação segura do paciente, do início ao fim.",
     benefits: ["Resistente a água e álcool", "Material hipoalergênico", "Fechamento adesivo inviolável", "Impressão de nome, prontuário e código de barras"],

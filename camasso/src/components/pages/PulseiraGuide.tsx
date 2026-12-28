@@ -12,7 +12,7 @@ export function PulseiraGuide() {
   return (
     <section className="cm-container pb-[clamp(48px,6vw,88px)]">
       <h2 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark sm:text-[32px]">Qual pulseira escolher?</h2>
-      <p className="mt-3 max-w-[900px] text-[17px] leading-[28px] text-cm-text">
+      <p className="mt-3 text-[17px] leading-[28px] text-cm-text">
         Pulseiras servem a muitos segmentos: hospitais e laboratórios, mas também eventos, festivais, shows, parques, piscinas e controle de acesso. A escolha depende de quanto tempo a pulseira precisa durar: quanto maior a durabilidade e a resistência, maior o custo. A pulseira em folha dura menos e custa bem menos que a de classificação em rolo, que dura mais. As linhas Premium e Cartucho são hospitalares; Soft e as de classificação atendem também outros segmentos.
       </p>
       <div className="mt-6 overflow-x-auto rounded-[18px] border border-black/10 bg-white">

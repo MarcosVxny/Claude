@@ -1,6 +1,7 @@
 import { Check, Leaf, Download, Zap, Recycle, Factory, BadgeCheck } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { ProductGallery } from "./ProductGallery";
+import { COVER } from "@/lib/productImages";
 import { ProductTabs } from "./ProductTabs";
 import { SpecTable } from "./SpecTable";
 import { wa } from "@/components/sections/data";
@@ -54,7 +55,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="pt-[100px] lg:pt-[112px]">
         <div className="cm-container grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
-          <ProductGallery images={gallery} alt={product.name} />
+          <ProductGallery images={gallery} alt={product.name} cover={gallery.map((g) => COVER.has(g))} />
           <div className="flex flex-col justify-between gap-8">
             <div>
             <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-cm-dark sm:text-[38px]">{product.name}</h1>
