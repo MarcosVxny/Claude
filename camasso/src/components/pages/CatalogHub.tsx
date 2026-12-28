@@ -33,7 +33,7 @@ export function CatalogHub({ family }: { family: Family }) {
               side === "center"
                 ? "items-center justify-center text-center"
                 : side === "right"
-                  ? "items-center justify-end text-left"
+                  ? "items-center justify-start text-left"
                   : "items-center justify-start text-left";
             // O primeiro bloco passa por trás do menu fixo (arte 1920×860 / 390×665); os demais 1920×738 / 390×581.
             const first = idx === 0;
@@ -59,7 +59,7 @@ export function CatalogHub({ family }: { family: Family }) {
                   </div>
                 </div>
                 <div className={`absolute inset-0 hidden md:flex ${box} ${first ? "pt-[92px]" : ""}`}>
-                  <div className={side === "center" ? "max-w-[560px] px-6" : side === "right" ? "mr-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0" : "ml-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0"}>
+                  <div className={side === "center" ? "max-w-[560px] px-6" : side === "right" ? "ml-[62%] w-[34%] max-w-[520px] shrink-0" : "ml-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0"}>
                     {title}
                     <p className={`mt-3 text-balance text-[19px] leading-[27px] text-cm-text lg:text-[21px] lg:leading-[30px] ${side === "center" ? "mx-auto" : ""}`}>{c.headline}</p>
                     {actions(side === "center" ? "justify-center" : "justify-start")}
