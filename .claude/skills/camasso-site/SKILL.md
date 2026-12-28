@@ -17,6 +17,8 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- Páginas-mãe `/equipamentos/` e `/insumos/` (v91, estilo Apple): abertura em tela cheia (`HubHero`) com texto central que troca (nomes das categorias) e imagens desfocadas em fade ao fundo; depois um bloco grande branco por categoria (título, frase, botões "Ver produtos"/"Falar com especialista", imagem grande embaixo) separados por 12–16px. Sem cards pequenos e sem lista de vantagens na página-mãe. Marcos vai fornecer imagens PNG sem fundo; trocar quando chegarem.
+- SEM textura quadriculada (grid) nas páginas internas, nem no hero nem no CtaBand; só degradê verde nos cantos.
 - Dropdown do menu: só o título dos itens, SEM imagens (Marcos, v90).
 - Cards pequenos: páginas-mãe (`/equipamentos/`, `/insumos/`) têm uma faixa de cards compactos (5 por linha) e, abaixo, UMA SEÇÃO POR CATEGORIA (imagem + título + vantagens + botão), alternando lados, como a Simpress. Cards de produto na listagem: 3 colunas (4 em 2xl), nunca gigantes. Vantagens ficam em `headline`/`benefits` de cada categoria no catalog.ts (rascunho).
 - Estrutura de menu (Marcos, v89): Soluções (Outsourcing) | Equipamentos (impressoras térmicas, totens, PDVs, telas interativas, notebooks) | Insumos (pulseiras, etiquetas, ribbons, unitarização) | Para sua empresa (segmentos) | Institucional (Quem somos, Certificações, Trabalhe conosco) | Conteúdos (Blog, YouTube) | Contato. NÃO usar "Produtos". Menu = `MENU` em `src/lib/catalog.ts`.
@@ -44,7 +46,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v90.
+- Última versão entregue: v91.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
