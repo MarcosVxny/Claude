@@ -563,7 +563,7 @@ const RAW: Product[] = [
 const INSUMOS = new Set(["pulseiras", "etiquetas", "ribbons", "unitarizacao"]);
 /** Regra: a Camasso NÃO é fabricante de equipamentos — nada de fabricante/fornecedor/marca Camasso neles. Só insumos mostram "Camasso". */
 const SEG = {
-  hosp: "hospitalar-e-saude", farm: "farmacia-e-farmacia-hospitalar", lab: "laboratorios-e-diagnostico",
+  hosp: "hospitalar-e-saude", farm: "farmacia", lab: "laboratorios-e-diagnostico",
   log: "logistica-armazens-distribuicao-e-transporte", ind: "industria", var: "varejo-supermercados-e-conveniencia",
   ali: "alimentos-bebidas-e-restaurantes", hot: "hotelaria-eventos-e-entretenimento", edu: "educacao-e-bibliotecas",
   ativ: "controle-de-ativos-e-patrimonio",

@@ -118,7 +118,7 @@ export const COPY: Record<string, Copy> = {
     faq: (n) => faqBase(n, "insumo"),
   },
   unitarizacao: {
-    segments: ["farmacia-e-farmacia-hospitalar", "hospitalar-e-saude"],
+    segments: ["farmacia", "hospitalar-e-saude"],
     config: [{ title: "Compatibilidade", desc: "Máquinas unitarizadoras atendidas.", options: ["Opuspac", "SisnacMed", "Mea Modul"] }],
     sections: (n) => insumo(n, "A dispensação unitária de medicamentos exige embalagem e impressão confiáveis para garantir rastreabilidade do medicamento até o paciente.", ["Qual máquina unitarizadora você utiliza?", "Qual o volume mensal de embalagens?", "Você usa ribbon Near Edge?"], "Embalagens e ribbons compatíveis com Opuspac, SisnacMed e Mea Modul."),
     faq: (n) => faqBase(n, "insumo"),
@@ -140,7 +140,7 @@ export const COPY: Record<string, Copy> = {
     faq: (n) => faqBase(n, "equip"),
   },
   pdvs: {
-    segments: ["varejo-supermercados-e-conveniencia", "farmacia-e-farmacia-hospitalar", "alimentos-bebidas-e-restaurantes"],
+    segments: ["varejo-supermercados-e-conveniencia", "farmacia", "alimentos-bebidas-e-restaurantes"],
     config: [{ title: "Posição", desc: "Onde o PDV fica.", options: ["Caixa", "Balcão"] }, { title: "Contratação", desc: "Como ter o equipamento.", options: ["Outsourcing (comodato)", "Compra"] }],
     sections: (n) => equip(n, "O PDV é o coração do caixa: tela touch, Android e impressora de cupom em um só equipamento.", ["Quantos caixas e qual o movimento?", "Qual sistema de vendas você usa?", "Qual o espaço no balcão?"], "Bobinas e insumos de impressão fornecidos pela Camasso."),
     faq: (n) => faqBase(n, "equip"),

@@ -33,7 +33,7 @@ function Line({ name, label, type = "text", required = false, value, onChange, a
 
 const EMPTY: Lead = { nome: "", sobrenome: "", empresa: "", localizacao: "", email: "", telefone: "", tipo: "", interesses: [], mensagem: "" };
 
-export function ContactForm() {
+export function ContactForm({ heading, intro, origem = "site-home" }: { heading?: string; intro?: string; origem?: string } = {}) {
   const [step, setStep] = useState<1 | 2>(1);
   const [lead, setLead] = useState<Lead>(EMPTY);
   const [sent, setSent] = useState(false);
@@ -78,7 +78,7 @@ export function ContactForm() {
     const msg = whatsappMessage(lead);
     window.open(wa(msg), "_blank", "noopener");
     if (CRM_ENDPOINT) {
-      const body = JSON.stringify({ ...lead, origem: "site-home", mensagemWhatsapp: msg, recaptchaToken: token.current, enviadoEm: new Date().toISOString() });
+      const body = JSON.stringify({ ...lead, origem, mensagemWhatsapp: msg, recaptchaToken: token.current, enviadoEm: new Date().toISOString() });
       const ok = navigator.sendBeacon?.(CRM_ENDPOINT, new Blob([body], { type: "application/json" }));
       if (!ok) fetch(CRM_ENDPOINT, { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true, mode: "no-cors" }).catch(() => {});
     }
@@ -92,10 +92,16 @@ export function ContactForm() {
       <div className="cm-container">
         <div data-reveal className="rounded-[26px] border border-black/10 bg-white/50 p-2.5 sm:p-3.5">
           <div className="rounded-[18px] bg-white px-5 py-12 shadow-[0_2px_14px_rgba(6,31,30,0.05)] sm:px-10 lg:py-16">
-            <h2 className="text-center text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[38px] lg:text-[45px]">
-              <span className="text-cm-green-dark">Solicite</span> uma reunião
+            <h2 className="mx-auto max-w-[900px] text-balance text-center text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[38px] lg:text-[45px]">
+              {heading ? (
+                <span className="text-cm-dark">{heading}</span>
+              ) : (
+                <>
+                  <span className="text-cm-green-dark">Solicite</span> uma reunião
+                </>
+              )}
             </h2>
-            <p className="mx-auto mt-3 max-w-[560px] text-center text-[17px] leading-[26px] text-cm-text">Conte quem você é e o que procura. Nosso time responde pelo WhatsApp em horário comercial.</p>
+            <p className="mx-auto mt-3 max-w-[560px] text-pretty text-center text-[17px] leading-[26px] text-cm-text">{intro ?? "Conte quem você é e o que procura. Nosso time responde pelo WhatsApp em horário comercial."}</p>
             {/* etapas */}
             <div className="mt-7 flex justify-center gap-1.5" aria-label={`Etapa ${step} de 2`}>
               {[1, 2].map((n) => (

@@ -168,8 +168,8 @@ export const SEGMENTS = [
   },
   {
     image: "/img/segmentos/02-farmacia.jpg",
-    title: "Farmácia e farmácia hospitalar",
-    text: "Soluções para unitarização e dispensação de medicamentos.",
+    title: "Farmácia",
+    text: "Farmácias, drogarias e farmácias hospitalares: atendimento, unitarização e dispensação de medicamentos.",
     items: [
       "Embalagem de unitarização (compatível com Opuspac, SisnacMed e Mea Modul)",
       "Ribbon Near Edge para unitarizadoras",
