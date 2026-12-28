@@ -7,7 +7,7 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="cm-interior flex-1">{children}</main>
       <Footer />
     </>
   );

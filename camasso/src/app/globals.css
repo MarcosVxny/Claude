@@ -612,3 +612,6 @@
     radial-gradient(ellipse 50% 70% at 0% 0%, rgb(18 144 125 / 0.28), transparent 70%),
     radial-gradient(ellipse 50% 70% at 100% 100%, rgb(18 144 125 / 0.22), transparent 70%);
 }
+
+/* Páginas internas: margens laterais menores que as da home */
+.cm-interior .cm-container { padding-inline: clamp(15px, 2.4vw, 44px); }

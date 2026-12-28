@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 type Item = { label: string; image: string };
 
 /** Abertura em tela cheia: texto central que troca, com imagens desfocadas ao fundo em fade. */
-export function HubHero({ title, items }: { title: string; items: Item[] }) {
+export function HubHero({ title, description, items }: { title: string; description: string; items: Item[] }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -26,7 +26,7 @@ export function HubHero({ title, items }: { title: string; items: Item[] }) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-[#061f1e]/60" />
       <div className="cm-container">
         <h1 className="text-[22px] font-medium tracking-[-0.01em] text-white/85 sm:text-[26px]">{title}</h1>
-        <div className="relative mx-auto mt-3 h-[2.3em] max-w-[1100px] text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[68px] lg:text-[88px]" aria-live="polite">
+        <div className="relative mx-auto mt-4 h-[1.15em] max-w-[1100px] text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[68px] lg:text-[88px]" aria-live="polite">
           {items.map((it, k) => (
             <span
               key={it.label}
@@ -36,6 +36,15 @@ export function HubHero({ title, items }: { title: string; items: Item[] }) {
               {it.label}
             </span>
           ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-[680px] text-balance text-[17px] leading-[26px] text-white/90 lg:text-[20px] lg:leading-[30px]">{description}</p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="/#contato" className="cm-btn !bg-cm-green !text-cm-footer">
+            Solicitar contato
+          </a>
+          <a href="#categorias" className="cm-btn !border !border-white/60 !bg-transparent !text-white hover:!bg-white/10">
+            Ver categorias
+          </a>
         </div>
       </div>
     </section>

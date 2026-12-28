@@ -17,6 +17,9 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- Páginas internas (v92): margens laterais menores que a home (`.cm-interior .cm-container`, 15–44px). Blocos da página-mãe NÃO são 100vh (≈640px a 1440). Hero da mãe tem descrição geral + botões "Solicitar contato" (→ `/#contato`) e "Ver categorias".
+- Listagem: sidebar tem busca, "← Todos os equipamentos/insumos", "Tipo" (linhas da categoria, escolha única) e "Marca" (só se >1). NUNCA listar outras categorias na lateral. Quando Marcos enviar o catálogo, criar subcategorias reais (multifuncionais, plotters etc.) em `catalog.ts`.
+- Página de produto: formato marketplace Simpress, SEM banner/hero: breadcrumb, título, imagem + descrição + CTAs, "Informações do produto", "Sustentabilidade" (texto rascunho; ISO 14001 é real), "Produtos similares", rodapé (sem CtaBand).
 - Páginas-mãe `/equipamentos/` e `/insumos/` (v91, estilo Apple): abertura em tela cheia (`HubHero`) com texto central que troca (nomes das categorias) e imagens desfocadas em fade ao fundo; depois um bloco grande branco por categoria (título, frase, botões "Ver produtos"/"Falar com especialista", imagem grande embaixo) separados por 12–16px. Sem cards pequenos e sem lista de vantagens na página-mãe. Marcos vai fornecer imagens PNG sem fundo; trocar quando chegarem.
 - SEM textura quadriculada (grid) nas páginas internas, nem no hero nem no CtaBand; só degradê verde nos cantos.
 - Dropdown do menu: só o título dos itens, SEM imagens (Marcos, v90).
@@ -46,7 +49,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v91.
+- Última versão entregue: v92.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

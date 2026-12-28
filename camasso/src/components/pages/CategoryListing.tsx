@@ -14,6 +14,7 @@ export function CategoryListing({ family, category, products, siblings }: { fami
   const [linhas, setLinhas] = useState<string[]>([]);
   const [marcas, setMarcas] = useState<string[]>([]);
   const toggle = (set: (f: (v: string[]) => string[]) => void, v: string) => set((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
+  void siblings;
 
   const shown = useMemo(
     () =>
@@ -42,24 +43,24 @@ export function CategoryListing({ family, category, products, siblings }: { fami
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cm-text" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" className="w-full rounded-full bg-cm-muted py-2.5 pl-10 pr-4 text-[15px] outline-none ring-cm-green/40 focus:ring-2" />
           </label>
-          <h2 className="mt-6 text-[16px] font-semibold text-cm-dark">Categoria</h2>
-          <ul className="mt-2 space-y-1">
-            {siblings.map((s) => (
-              <li key={s.slug}>
-                <a href={`/${family}/${s.slug}/`} className={`block py-1 text-[15px] ${s.slug === category.slug ? "font-semibold text-cm-green-dark" : "text-cm-dark/80 hover:text-cm-green-dark"}`}>
-                  {s.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <a href={`/${family}/`} className="mt-5 block text-[14px] font-medium text-cm-green-dark hover:underline">
+            ← Todos os {family === "equipamentos" ? "equipamentos" : "insumos"}
+          </a>
           {category.linhas.length > 0 && (
             <>
-              <h2 className="mt-6 text-[16px] font-semibold text-cm-dark">Linha</h2>
-              <div className="mt-2">
-                {category.linhas.map((l) => (
-                  <Check key={l} label={l} on={linhas.includes(l)} onChange={() => toggle(setLinhas, l)} />
-                ))}
-              </div>
+              <h2 className="mt-5 text-[16px] font-semibold text-cm-dark">Tipo</h2>
+              <ul className="mt-2 space-y-1">
+                {["Todos", ...category.linhas].map((l) => {
+                  const on = l === "Todos" ? linhas.length === 0 : linhas.includes(l);
+                  return (
+                    <li key={l}>
+                      <button type="button" onClick={() => setLinhas(l === "Todos" ? [] : [l])} className={`block py-1 text-left text-[15px] ${on ? "font-semibold text-cm-green-dark" : "text-cm-dark/80 hover:text-cm-green-dark"}`}>
+                        {l}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </>
           )}
           {category.marcas.length > 1 && (

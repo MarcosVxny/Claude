@@ -353,7 +353,7 @@ export const PRODUCTS: Product[] = [
     name: "Impressora de cupom WP80C",
     short: "Impressora térmica de cupom para PDVs e totens.",
     description: "A WP80C imprime cupons e senhas em PDVs e totens de autoatendimento, em comodato com suporte técnico nacional.",
-    image: `${P}/pdv-varejo.jpg`,
+    image: `${P}/impressora-de-etiqueta.jpg`,
     linha: "Cupom",
     marca: "Gainscha",
     highlights: ["Cupom e senha", "Para PDV e totem", "Em comodato", "Suporte técnico nacional"],
