@@ -489,18 +489,14 @@
    esmaecimento no começo da zona.
    .cm-zone-light = Outsourcing e Como funciona (fundo claro, texto escuro);
    .cm-band = do Quem somos até Nossos valores (fundo #012a27, texto branco). A troca de cor é um corte seco. */
-/* Grid de linhas a 8%, com um halo fino que imita o leve blur sem usar filter (que pesa na rolagem) */
+/* Grid de linhas finas (1px, ~5%): sem blur nem halo, que na tela real parecia linha dupla */
 :root {
   --grid-dark:
     linear-gradient(rgb(1 42 39 / 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(1 42 39 / 0.055) 1px, transparent 1px),
-    linear-gradient(rgb(1 42 39 / 0.022) 3px, transparent 3px),
-    linear-gradient(90deg, rgb(1 42 39 / 0.022) 3px, transparent 3px);
+    linear-gradient(90deg, rgb(1 42 39 / 0.055) 1px, transparent 1px);
   --grid-white:
     linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(rgb(255 255 255 / 0.02) 3px, transparent 3px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.02) 3px, transparent 3px);
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
 }
 .cm-zone-light,
 .cm-band {
