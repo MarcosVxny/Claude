@@ -2,7 +2,7 @@
   "name": "motion-camasso",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "video": "node build.mjs && node render.mjs", "video:manutencao": "node build.mjs && node render-film.mjs" },
+  "scripts": { "build": "node build.mjs", "video": "node build.mjs && node render.mjs", "video:manutencao": "node build.mjs && node render-film.mjs && node render-film.mjs --celular" },
   "dependencies": { "three": "^0.180.0" },
   "devDependencies": { "esbuild": "^0.25.0", "playwright": "^1.55.0" }
 }

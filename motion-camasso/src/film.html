@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Camasso | Manutenção no Outsourcing</title>
-<meta name="claude:search" content="Animação 3D de 15 segundos da Camasso sobre outsourcing: o carro da empresa cruza a cidade, um técnico realista faz manutenção em impressora, totem de autoatendimento, PDV e tela interativa, e a cliente agradece com aperto de mãos e joinha. Toca sozinha, em loop. Vídeo, motion, maquete branca com verde.">
-<meta name="claude:search" content="Animação 3D de 15 segundos em loop: o carro da Camasso cruza uma cidade branca, chega à empresa do cliente, e o técnico faz a manutenção de impressora, totem, PDV e tela interativa. Termina com aperto de mãos e o cliente feliz.">
+<meta name="claude:search" content="Animação 3D de 15 segundos em loop da Camasso sobre outsourcing: o carro da empresa cruza uma cidade branca até o cliente, e um técnico de polo preta faz a manutenção de impressora, totem de autoatendimento, PDV e tela interativa. Termina com a TV mostrando Tudo funcionando. Adapta-se a tela deitada e em pé (celular). Vídeo, motion.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#f4f8f6;font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:#0a2a2a;overflow:hidden}
-  #stage{position:relative;height:100vh;overflow:hidden;--u:min(1vw,1.78vh)}
+  #stage{position:relative;height:100vh;height:100dvh;overflow:hidden;--u:min(1vw,1.78vh)}
   canvas{display:block;width:100%;height:100%}
   #route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0fb34b;stroke-width:calc(var(--u)*.45);stroke-linecap:round;stroke-linejoin:round}
   #headline{position:absolute;left:6%;right:6%;top:9%;text-align:center;font-weight:600;color:#5d6b68;font-size:calc(var(--u)*2.2);line-height:1.3}
@@ -18,6 +17,12 @@
   #cap{position:absolute;left:5%;bottom:8%;opacity:0;background:rgba(10,42,42,.9);color:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.3) calc(var(--u)*2)}
   #capt{display:block;font-weight:700;font-size:calc(var(--u)*2.9);line-height:1.2;letter-spacing:-.01em}
   #cap small{display:block;font-size:calc(var(--u)*1.5);margin-top:.25em;color:#cfe5dc}
+  /* tela em pé (celular) */
+  .tall{--u:min(2.1vw,1.25vh)!important}
+  .tall #headline{left:4%;right:4%;top:11%}
+  .tall #client{font-size:calc(var(--u)*2)}
+  .tall #cap{left:50%;translate:-50% 0;bottom:9%;text-align:center;white-space:nowrap}
+  .tall #cap small{font-size:calc(var(--u)*1.75)}
 </style>
 </head>
 <body>

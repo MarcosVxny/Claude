@@ -56,7 +56,7 @@ const wallUI = () => canvasTexture(1600, 900, (g, w, h) => {
   g.fillStyle = '#0a2a2a'; g.fillRect(0, 0, w, h);
   check(g, w / 2, 270, 130);
   F(g, 800, 110, '#fff', 'center'); g.fillText('Tudo funcionando', w / 2, 520);
-  ['Impressoras', 'Totens', 'PDVs', 'Telas'].forEach((t, i) => { rr(g, 90 + i * 365, 660, 325, 120, 60, '#0fb34b'); F(g, 700, 46, '#fff', 'center'); g.fillText(t, 252 + i * 365, 722); });
+  ['Impressoras', 'Totens', 'PDVs', 'Telas'].forEach((t, i) => { rr(g, 90 + i * 365, 660, 325, 120, 60, '#0fb34b'); F(g, 700, 42, '#fff', 'center'); g.fillText(t, 252 + i * 365, 722); });
 });
 
 // papel que sai da máquina: ângulo inicial, curvatura e comprimento

@@ -6,7 +6,7 @@ import { span, clamp } from './util.js';
 
 export const ROOM = { x: -22, y: .3, z: -267, s: 2.2 };
 // cortes do vídeo, em segundos
-export const SHOTS = { printer: 6.1, totem: 7.9, pdv: 9.5, wall: 11, client: 12.2 };
+export const SHOTS = { printer: 6.1, totem: 8.1, pdv: 10, wall: 11.8 };
 
 const noise = () => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 const woodTexture = () => { const r = noise(); return canvasTexture(1024, 512, (g, w, h) => {
@@ -21,20 +21,26 @@ const floorTexture = () => { const r = noise(), t = canvasTexture(1024, 1024, (g
 // folha comprida que sobe do vaso e cai na ponta
 const leafGeometry = (len, out) => { const g = new THREE.PlaneGeometry(1, 1, 4, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getY(i) + .5, s = p.getX(i), w = .085 * Math.sin(Math.PI * Math.min(1, u * .93 + .07)) ** .8; p.setXYZ(i, s * w * 2, len * (u - out * u * u * .9), out * len * u * (.6 + u) + Math.abs(s) * w * .9); } g.computeVertexNormals(); return g; };
 
+const TAP = SHOTS.wall + 1; // instante do toque na TV
+
 export function makeRoom(scene, renderer, people) {
   const kit = makeKit(renderer), { add, rbox, std, mats, cylX } = kit;
   const room = new THREE.Group(); room.position.set(ROOM.x, ROOM.y, ROOM.z); room.scale.setScalar(ROOM.s); scene.add(room);
   const wall = std('#ecf2ef', .95, { envMapIntensity: .08 }), green = std('#0aa03f', .6, { envMapIntensity: .12 }), wood = std('#ffffff', .55, { envMapIntensity: .2, map: woodTexture() }), leaf = std('#2c7a45', .55, { envMapIntensity: .25, side: THREE.DoubleSide }), soil = std('#3b2d22', 1, { envMapIntensity: 0 }), glass = new THREE.MeshStandardMaterial({ color: '#cfe8e2', transparent: true, opacity: .16, roughness: .1 });
   const W = 9, D = 7.6, H = 2.5;
-  const box = (w, h, d, x, y, z, m, r = .01) => add(room, rbox(w, h, d, r), m, x, y, z);
+  const box = (w, h, d, x, y, z, m, r = .01, to = room) => add(to, rbox(w, h, d, r), m, x, y, z);
 
   box(W, .04, D, 0, 0, 0, std('#ffffff', .45, { envMapIntensity: .22, map: floorTexture() }));
   box(W, H, .14, 0, H / 2, -D / 2, wall); box(.14, H, D, -W / 2, H / 2, 0, wall); box(.14, H, D, W / 2, H / 2, 0, wall);
   box(W, .16, .015, 0, .45, -D / 2 + .08, green);
   // fachada de vidro
-  for (const x of [-4.4, -1.1, 1.1, 4.4]) box(.09, H, .09, x, H / 2, D / 2, mats.dark);
-  for (const [x, w] of [[-2.75, 3.2], [2.75, 3.2]]) { const g = box(w, H - .2, .03, x, H / 2, D / 2, glass); g.castShadow = false; }
-  box(W, .22, .16, 0, H - .05, D / 2, green);
+  const front = new THREE.Group(); room.add(front); // some nas cenas internas, para não ficar entre a câmera e o técnico
+  for (const x of [-4.4, -1.1, 1.1, 4.4]) box(.09, H, .09, x, H / 2, D / 2, mats.dark, .01, front);
+  for (const [x, w] of [[-2.75, 3.2], [2.75, 3.2]]) { const g = box(w, H - .2, .03, x, H / 2, D / 2, glass, .01, front); g.castShadow = false; }
+  box(W, .22, .16, 0, H - .05, D / 2, green, .01, front);
+  // continuação das paredes, só nas cenas internas: no vertical a câmera enxerga mais alto
+  const inner = new THREE.Group(); room.add(inner);
+  for (const [w, d, x, z] of [[W, .14, 0, -D / 2 + .008], [.14, D, -W / 2 + .008, 0], [.14, D, W / 2 - .008, 0]]) add(inner, new THREE.BoxGeometry(w, 6, d), wall, x, 3, z).castShadow = false;
   // teto que recolhe para a esquerda
   const roof = new THREE.Group(); roof.position.set(-W / 2 - .1, H, 0); room.add(roof);
   add(roof, new THREE.BoxGeometry(W + .2, .1, D + .2), wall, W / 2 + .1, .06, 0);
@@ -78,7 +84,7 @@ export function makeRoom(scene, renderer, people) {
       u.led.visible = close >= 1;
       totem.userData.screen.userData.on(t > S.totem + 1);
       pdv.userData.screen.userData.on(t > S.pdv + .55); pdv.userData.receipt.userData.set(.2 * clamp((t - S.pdv - .75) / .6));
-      tv.userData.screen.userData.on(t > S.wall + .5);
+      tv.userData.screen.userData.on(t > TAP); inner.visible = t >= S.printer; front.visible = !inner.visible; client.visible = true;
       tool.visible = false;
 
       const T = tech.userData, C = client.userData, breathe = Math.sin(t * 2.4) * .008;
@@ -92,29 +98,21 @@ export function makeRoom(scene, renderer, people) {
         T.pose({
           right: { at: mix(mix(rollL, edge, close), rest, done), palm: mix([.9, -.6, 0], [0, -1, 0], close), grip: done > .5 ? 'flat' : 'hold' },
           left: { at: mix(rollR, at(printer, .05, .21, .1), close), palm: mix([-.9, -.6, 0], [0, -1, 0], close), grip: close > .5 ? 'flat' : 'hold' },
-          lean: .27 + breathe, look: [.12, .4], gaze: [.05, .12], blink, joy: done * .35 });
+          lean: .27 + breathe, look: [.12, .4], gaze: [.05, .12], blink });
       } else if (t < S.pdv) {
         tech.position.set(.5, .02, .22); tech.rotation.y = 1.35;
         const work = 1 - span(t, S.totem + .85, S.totem + 1.05), w = Math.sin(q(S.totem) * 16) * .012 * work;
-        T.pose({ left: { at: at(totem, -.3, 1.24, -.1), palm: [.6, 0, -.8], grip: 'flat' }, right: { at: mix([.66, .93, .55], at(totem, -.4, .95 + w, .2), work), palm: [.3, -.8, -.5], grip: 'pinch' }, lean: .14 + breathe, look: [.05, .3 * work + .05], gaze: [0, .1 * work], blink, joy: (1 - work) * .5 });
+        T.pose({ left: { at: at(totem, -.3, 1.24, -.1), palm: [.6, 0, -.8], grip: 'flat' }, right: { at: mix([.66, .93, .55], at(totem, -.4, .95 + w, .2), work), palm: [.3, -.8, -.5], grip: 'pinch' }, lean: .14 + breathe, look: [.05, .3 * work + .05], gaze: [0, .1 * work], blink });
         tool.visible = work > .5;
       } else if (t < S.wall) {
         tech.position.set(2.52, .02, -1.5); tech.rotation.y = .55;
         const rest = span(t, S.pdv + .6, S.pdv + .85), tap = Math.abs(Math.sin(q(S.pdv) * 5.2)) * .05 * (1 - rest);
-        T.pose({ right: { at: at(pdv, -.21, .3, -.05), palm: [1, 0, .2], grip: 'flat' }, left: { at: mix(at(pdv, -.06 + tap, .36 + tap * .4, .06), [2.98, .97, -.78], rest), palm: [-.2, -1, -.3], grip: 'point' }, lean: .18 + breathe, look: [.2, .38], gaze: [.05, .1], blink, joy: rest * .4 });
-      } else if (t < S.client) {
-        tech.position.set(-1.38, .02, -3.2); tech.rotation.y = 2.3;
-        const k = span(t, S.wall + .2, S.wall + .5) * (1 - span(t, S.wall + .55, S.wall + .85));
-        T.pose({ left: { at: mix([-1.1, 1.38, -3.4], [-.98, 1.5, -3.64], k), palm: [.2, -.7, -.7], grip: 'point' }, lean: .03 + breathe, look: [-.1, -.05], blink, joy: .3 });
+        T.pose({ right: { at: at(pdv, -.21, .3, -.05), palm: [1, 0, .2], grip: 'flat' }, left: { at: mix(at(pdv, -.06 + tap, .36 + tap * .4, .06), [2.98, .97, -.78], rest), palm: [-.2, -1, -.3], grip: 'point' }, lean: .18 + breathe, look: [.2, .38], gaze: [.05, .1], blink });
       } else {
-        // aperto de mãos e joinha
-        const k = q(S.client), shake = Math.sin(k * 11) * .022 * (1 - span(t, S.client + .8, S.client + 1));
-        const meet = (x, z) => [-1.5 + x, 1.08 + shake, -1.47 + z], happy = span(t, S.client - .3, S.client + .4);
-        tech.position.set(-1.79, .02, -1.72); tech.rotation.y = .7;
-        client.position.set(-1.22, .02, -1.66); client.rotation.y = -.6;
-        const up = span(t, S.client + .15, S.client + .5);
-        T.pose({ right: { at: meet(.01, .022), fingers: [1, 0, .1], palm: [.1, 0, -1], grip: 'shake' }, lean: .09 + breathe, look: [.02, .02], gaze: [.12, .05], tilt: -.04, joy: .75 * happy, blink });
-        C.pose({ right: { at: meet(-.01, -.022), fingers: [-1, 0, .1], palm: [.1, 0, 1], grip: 'shake' }, left: { at: mix([-.95, .9, -1.48], [-.96, 1.24, -1.28], up), fingers: [-.25, .15, 1], palm: [-1, 0, -.25], grip: up > .3 ? 'thumb' : 'relax' }, look: [.3, -.02], tilt: .07 + Math.sin(k * 2) * .02, lean: .02 - breathe, joy: happy, brow: .5 * happy, blink: wink(.5) });
+        // toca na tela, ela volta a funcionar, e ele abaixa a mão
+        tech.position.set(-1.42, .02, -3.16); tech.rotation.y = 2.75; client.visible = false;
+        const k = span(t, S.wall + .45, TAP) * (1 - span(t, TAP + .3, TAP + .8)), down = span(t, TAP + .35, TAP + 1.2);
+        T.pose({ right: { at: mix(mix([-1.06, 1.36, -3.4], [-.95, 1.52, -3.645], k), [-1.12, .98, -3.3], down), fingers: mix([.72, .12, -.68], [.1, -1, -.25], down), palm: mix([-.35, -.85, -.4], [-1, 0, -.2], down), grip: down > .5 ? 'relax' : 'point' }, lean: .03 + breathe, look: [-.35, -.08], blink });
       }
       kitBox.position.set(...(t < S.totem ? [-3.05, .95, -.98] : t < S.pdv ? [.45, .02, .7] : t < S.wall ? [3.5, .95, -1] : [-2.5, .02, -2.6]));
       kitBox.rotation.y = .3;

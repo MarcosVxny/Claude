@@ -1,4 +1,4 @@
-// Pessoas realistas (modelos em ../pessoas, gerados por gerar.py) com braços por alvo (IK), dedos, olhar e sorriso.
+// Pessoas realistas (modelos em ../pessoas, gerados por gerar.py) com braços por alvo (IK), dedos, olhar e piscar.
 // Frente em +z, medidas em metros. Os ossos têm rotação zero no repouso, então todo giro é dado nos eixos do corpo.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -42,6 +42,7 @@ export function makePerson(kit, gltf) {
   for (const m of meshes) {
     m.castShadow = !/lash|brow|eye/.test(m.name); m.receiveShadow = true; m.frustumCulled = false;
     const t = m.material; t.envMap = env; t.envMapIntensity = .3; if (t.map) t.map.anisotropy = 8;
+    if (t.alphaTest && m.name === 'cloth') { t.side = THREE.DoubleSide; t.alphaTest = .5; t.alphaToCoverage = true; }
     if (m.name === 'skin') { t.onBeforeCompile = skinShader; t.bumpMap = t.map; t.bumpScale = 1.6; }
     if (m.name === 'cloth') t.normalScale.setScalar(1.7);
     if (m.name === 'eye') { t.envMapIntensity = .9; m.renderOrder = 1; }
@@ -117,14 +118,14 @@ export function makePerson(kit, gltf) {
 
   const spine = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01'].map(bone), neck = ['neck01', 'neck02', 'neck03', 'head'].map(bone);
   root.userData = {
-    // right/left: { at: alvo na sala, palm, fingers: direções na sala, grip } ; look: [giro, inclinação]; joy: 0..1
-    pose({ left, right, lean = 0, sway = 0, look = [0, 0], tilt = 0, joy = 0, blink = 0, brow = 0, gaze = [0, 0] }) {
+    // right/left: { at: alvo na sala, palm, fingers: direções na sala, grip } ; look: [giro, inclinação]
+    pose({ left, right, lean = 0, sway = 0, look = [0, 0], tilt = 0, blink = 0, brow = 0, gaze = [0, 0] }) {
       root.updateMatrix(); const inv = root.matrix.clone().invert(), rot = root.quaternion.clone().invert();
       spine.forEach(b => b.quaternion.setFromEuler(new THREE.Euler(lean / 5, 0, sway / 5)));
       neck.forEach(b => b.quaternion.setFromEuler(new THREE.Euler((look[1] - lean * .3) / 4, look[0] / 4, tilt / 4, 'YXZ')));
       for (const k of 'LR') bone('eye.' + k).quaternion.setFromEuler(new THREE.Euler(gaze[1], gaze[0], 0));
       reach(arms[0], right, inv, rot); reach(arms[1], left, inv, rot);
-      morph('smile', joy); morph('blink', blink); morph('brow', brow);
+      morph('blink', blink); morph('brow', brow);
     },
     miss: i => arms[i].miss, // quanto faltou para a mão chegar ao alvo
     hand: i => arms[i].holder,
