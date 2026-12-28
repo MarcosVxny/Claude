@@ -31,24 +31,58 @@ const bracelet = (name: string, p: Partial<Product> & Pick<Product, "slug" | "sh
 const RAW: Product[] = [
   // ================= PULSEIRAS (catálogos validados) =================
   bracelet(
-    "Pulseira Premium",
+    "Pulseira Premium Adulto",
     {
-      slug: "pulseira-premium",
-      short: "Pulseira hospitalar em BOPP, térmica direta, resistente a água e álcool, com duração mínima de 10 dias.",
+      slug: "pulseira-premium-adulto",
+      short: "Pulseira hospitalar adulto em BOPP, térmica direta, resistente a água e álcool, com duração mínima de 10 dias.",
       description:
-        "A Pulseira Premium garante a identificação imediata e segura do paciente assim que ele chega à unidade e ajuda a organizar o fluxo de entrada, evitando trocas de prontuário ou medicação. É leve, ajustável e confortável mesmo em uso prolongado. Fabricada em polímero sintético de alta resistência (BOPP), resiste a água, álcool, suor e produtos de higiene hospitalar, não rasga facilmente e dura no mínimo 10 dias. Está disponível nos modelos Adulto, Infantil e Neonatal.",
+        "A Pulseira Premium garante a identificação imediata e segura do paciente assim que ele chega à unidade e ajuda a organizar o fluxo de entrada, evitando trocas de prontuário ou medicação. Fabricada em polímero sintético de alta resistência (BOPP), resiste a água, álcool, suor e produtos de higiene hospitalar, não rasga facilmente e dura no mínimo 10 dias. É leve, ajustável e confortável mesmo em uso prolongado.",
       highlights: ["Identificação imediata e segura na chegada à unidade", "Alta resistência a água, álcool, suor e produtos de higiene hospitalar", "Não rasga facilmente: uso prolongado de no mínimo 10 dias", "Leve, ajustável e confortável"],
       image: `${P}/pulseira-premium.jpg`,
       linha: "Premium",
     },
-    [["Fabricante", C], ["Produto", "Pulseira Premium"], ["Material", "BOPP (polímero sintético de alta resistência)"], ["Resistência", "Alta"], ["Tipo de impressão", "Térmico direto"], ["Duração mínima", "10 dias"], ["Modelos", "Adulto, Infantil e Neonatal"]],
+    [["Fabricante", C], ["Produto", "Pulseira Premium Adulto"], ["Material", "BOPP (polímero sintético de alta resistência)"], ["Resistência", "Alta"], ["Tipo de impressão", "Térmico direto"], ["Duração mínima", "10 dias"], ["Dimensões da pulseira", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Cores disponíveis", "7 opções"]],
+    [],
     [
-      { title: "Modelo Adulto", rows: [["Dimensões da pulseira", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Cores disponíveis", "7 opções"]] },
-      { title: "Modelo Infantil", rows: [["Dimensões da pulseira", "20 x 210 mm"], ["Área de impressão", "20 x 150 mm"], ["Cores disponíveis", "Branco"], ["Indicação", "Pacientes infantis em hospitais e clínicas; fechamento inviolável"]] },
-      { title: "Modelo Neonatal", rows: [["Dimensões da pulseira", "26 x 204 mm"], ["Área de impressão", "40 mm"], ["Cores disponíveis", "3 opções: branco, ursinho rosa e ursinho azul"], ["Indicação", "Recém-nascidos em maternidades e UTIs neonatais; fechamento inviolável, uso único"]] },
+      { title: "Modelo", desc: "Tamanho conforme o paciente.", options: ["Adulto"] },
+      { title: "Impressão", desc: "Impressora térmica direta, sem ribbon.", options: ["Térmico direto"] },
+      { title: "Apresentação", desc: "Fornecida em rolo.", options: ["Rolo", "Personalizado"] },
     ],
+  ),
+  bracelet(
+    "Pulseira Premium Infantil",
+    {
+      slug: "pulseira-premium-infantil",
+      short: "Pulseira Premium infantil: identificação segura e confortável para crianças, com fechamento inviolável.",
+      description:
+        "Indicada para a identificação de pacientes infantis em hospitais e clínicas, pode conter nome, número de prontuário, código de barras e QR Code, com sistema de fechamento inviolável. Material macio, flexível e seguro para a pele delicada das crianças, com tamanho ajustável. Em polímero sintético (BOPP), resiste a água, álcool, suor e produtos de higiene hospitalar e dura no mínimo 10 dias.",
+      highlights: ["Identificação segura e confortável para crianças", "Material macio, flexível e seguro para a pele delicada", "Tamanho ajustável: nem apertada nem solta", "Fechamento inviolável"],
+      image: `${P}/pulseira-premium.jpg`,
+      linha: "Infantil",
+    },
+    [["Fabricante", C], ["Produto", "Pulseira Premium Infantil"], ["Material", "BOPP (polímero sintético de alta resistência)"], ["Resistência", "Alta"], ["Tipo de impressão", "Térmico direto"], ["Duração mínima", "10 dias"], ["Dimensões da pulseira", "20 x 210 mm"], ["Área de impressão", "20 x 150 mm"], ["Cores disponíveis", "Branco"]],
+    [],
     [
-      { title: "Modelo", desc: "Escolha o tamanho conforme o paciente.", options: ["Adulto", "Infantil", "Neonatal"] },
+      { title: "Modelo", desc: "Tamanho conforme o paciente.", options: ["Infantil"] },
+      { title: "Impressão", desc: "Impressora térmica direta, sem ribbon.", options: ["Térmico direto"] },
+      { title: "Apresentação", desc: "Fornecida em rolo.", options: ["Rolo", "Personalizado"] },
+    ],
+  ),
+  bracelet(
+    "Pulseira Premium Neonatal",
+    {
+      slug: "pulseira-premium-neonatal",
+      short: "Pulseira Premium neonatal: identificação delicada e segura para recém-nascidos, em maternidades e UTIs neonatais.",
+      description:
+        "Especialmente indicada para a identificação de recém-nascidos em maternidades e UTIs neonatais. Permite imprimir nome, número de prontuário, código de barras e QR Code, com fechamento inviolável que garante uso único e seguro. Material suave, pensado para a pele sensível do bebê, em tamanho reduzido e ajustável, com formato ergonômico que evita apertos e irritações. Em polímero sintético ultrarresistente e leve, resiste a água, suor e produtos de higiene hospitalar e dura no mínimo 10 dias.",
+      highlights: ["Identificação delicada e segura para recém-nascidos", "Tamanho reduzido e ajustável para pulsos neonatais", "Fechamento inviolável, para uso único", "Modelos branco, ursinho rosa e ursinho azul"],
+      image: `${P}/pulseira-premium.jpg`,
+      linha: "Neonatal",
+    },
+    [["Fabricante", C], ["Produto", "Pulseira Premium Neonatal"], ["Material", "BOPP (polímero sintético de alta resistência)"], ["Resistência", "Alta"], ["Tipo de impressão", "Térmico direto"], ["Duração mínima", "10 dias"], ["Dimensões da pulseira", "26 x 204 mm"], ["Área de impressão", "40 mm"], ["Cores disponíveis", "3 opções: branco, ursinho rosa e ursinho azul"]],
+    [],
+    [
+      { title: "Modelo", desc: "Tamanho conforme o paciente.", options: ["Neonatal"] },
       { title: "Impressão", desc: "Impressora térmica direta, sem ribbon.", options: ["Térmico direto"] },
       { title: "Apresentação", desc: "Fornecida em rolo.", options: ["Rolo", "Personalizado"] },
     ],
@@ -104,7 +138,7 @@ const RAW: Product[] = [
         "Indicada para hospitais, clínicas e laboratórios com alto fluxo de pacientes, a pulseira de classificação em rolo permite imprimir dados variáveis como nome, código de barras e QR Code, com sistema de fechamento inviolável. Produzida em material sintético de alta resistência, é compatível com impressoras térmicas diretas e resiste a água, suor, álcool e ao manuseio hospitalar. É leve, ajustável e confortável em uso prolongado.",
       highlights: ["Identificação rápida e segura em situações de emergência", "Fechamento inviolável durante todo o uso", "Resiste a água, suor, álcool e manuseio hospitalar", "Compatível com impressoras térmicas diretas"],
       image: `${P}/pulseira-classificacao-rolo.jpg`,
-      linha: "Classificação de risco",
+      linha: "Classificação em rolo",
     },
     [["Fabricante", C], ["Produto", "Pulseira de Classificação em Rolo"], ["Dimensões da pulseira", "15 x 270 mm"], ["Resistência", "Alta"], ["Material", "BOPP"], ["Tipo de impressão", "Térmico direto"], ["Duração mínima", "10 dias"], ["Cores disponíveis", "7 opções"], ["Área de impressão", "12 x 110 mm"]],
     [],
@@ -123,7 +157,7 @@ const RAW: Product[] = [
         "Identificação prática, econômica e personalizada para uso hospitalar. Produzida em papel sintético de alta resistência, própria para impressão, é compatível com impressoras laser e térmicas e permite impressão em lote diretamente da folha, otimizando o tempo das equipes. Tem fechamento com adesivo inviolável, material flexível que se adapta ao pulso e não irrita a pele, e resiste a água, álcool e ao manuseio durante a internação. Também disponível nos modelos Autismo e Doenças Ocultas.",
       highlights: ["Impressão em lote diretamente da folha", "Compatível com impressoras laser e térmicas", "29 opções de cores e modelos personalizáveis", "Modelos Autismo e Doenças Ocultas"],
       image: `${P}/pulseira-classificacao-rolo.jpg`,
-      linha: "Em folhas",
+      linha: "Classificação em folha",
     },
     [["Fabricante", C], ["Produto", "Pulseira Classificação em Folha"], ["Dimensões da pulseira", "18 x 240 mm"], ["Resistência", "Baixa"], ["Material", "Similar a Tyvek"], ["Tipo de impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Cores disponíveis", "29 opções"], ["Área de impressão", "24 x 110 mm"], ["Outros modelos", "Pulseira em folha Autismo e Doenças Ocultas"]],
     [],
@@ -504,11 +538,13 @@ const SEG = {
 };
 /** Nichos (segmentos), "Mercados atendidos" e catálogos em PDF de cada produto, conforme os catálogos validados. */
 const EXTRA: Record<string, { segmentos: string[]; mercados: string[]; catalogos: { label: string; file: string }[] }> = {
-  "pulseira-premium": { segmentos: [SEG.hosp, SEG.lab], mercados: ["Hospitais e clínicas particulares", "Unidades de pronto atendimento (UPAs)", "Clínicas de exames laboratoriais", "Ambulatórios de grandes empresas", "Hospitais e clínicas pediátricas", "Maternidades, UTIs neonatais e centros de parto humanizado"], catalogos: [{ label: "Catálogo Premium Adulto", file: "catalogo-pulseira-premium.pdf" }, { label: "Catálogo Premium Infantil", file: "catalogo-pulseira-premium-infantil.pdf" }, { label: "Catálogo Premium Neonatal", file: "catalogo-pulseira-neonatal.pdf" }] },
-  "pulseira-soft": { segmentos: [SEG.hosp, SEG.lab], mercados: ["Hospitais e clínicas particulares", "Maternidades e UTIs", "Clínicas de exames laboratoriais", "Ambulatórios de grandes empresas"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-soft.pdf" }] },
-  "pulseira-cartucho": { segmentos: [SEG.hosp, SEG.lab], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-cartucho.pdf" }] },
-  "pulseira-classificacao-em-rolo": { segmentos: [SEG.hosp, SEG.lab], mercados: ["Unidades de pronto atendimento (UPAs)", "Setores de emergência hospitalar", "Clínicas de pronto-socorro"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-rolo.pdf" }] },
-  "pulseira-em-folhas": { segmentos: [SEG.hosp, SEG.lab], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-folha.pdf" }] },
+  "pulseira-premium-adulto": { segmentos: [SEG.hosp], mercados: ["Hospitais e clínicas particulares", "Unidades de pronto atendimento (UPAs)", "Clínicas de exames laboratoriais", "Ambulatórios de grandes empresas"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-premium.pdf" }] },
+  "pulseira-premium-infantil": { segmentos: [SEG.hosp], mercados: ["Hospitais e clínicas pediátricas", "Unidades de pronto atendimento (UPAs)", "Clínicas de exames laboratoriais", "Ambulatórios de empresas com atendimento infantil"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-premium-infantil.pdf" }] },
+  "pulseira-premium-neonatal": { segmentos: [SEG.hosp], mercados: ["Hospitais e maternidades", "Clínicas especializadas em pediatria e neonatologia", "UTIs neonatais", "Centros de parto humanizado"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-neonatal.pdf" }] },
+  "pulseira-soft": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Hospitais e clínicas particulares", "Maternidades e UTIs", "Clínicas de exames laboratoriais", "Ambulatórios de grandes empresas", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-soft.pdf" }] },
+  "pulseira-cartucho": { segmentos: [SEG.hosp], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-cartucho.pdf" }] },
+  "pulseira-classificacao-em-rolo": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Unidades de pronto atendimento (UPAs)", "Setores de emergência hospitalar", "Clínicas de pronto-socorro", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-rolo.pdf" }] },
+  "pulseira-em-folhas": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-folha.pdf" }] },
   "pulseira-pronto-atendimento": { segmentos: [SEG.hosp], mercados: ["Unidades de pronto atendimento (UPAs)", "Setores de emergência hospitalar", "Clínicas de pronto-socorro"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-dia.pdf" }] },
   "etiqueta-bopp": { segmentos: [SEG.ali, SEG.farm, SEG.hosp, SEG.lab], mercados: ["Alimentos", "Bebidas", "Cosméticos", "Farmácia", "Hospitalar", "Laboratório", "Remessa"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
   "etiqueta-couche": { segmentos: [SEG.log, SEG.var], mercados: ["Código de barras", "Controle interno", "Logística", "Promocional"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },

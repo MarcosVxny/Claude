@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/pages/PageShell";
 import { PageHero } from "@/components/pages/PageHero";
+import { PulseiraGuide } from "@/components/pages/PulseiraGuide";
 import { CategoryListing } from "@/components/pages/CategoryListing";
 import { CtaBand } from "@/components/pages/CtaBand";
 import { FAMILIES, categoriesOf, categoryBy, productsOf } from "@/lib/catalog";
@@ -26,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
         products={productsOf(c.slug)}
         siblings={categoriesOf("insumos").map((s) => ({ slug: s.slug, name: s.name }))}
       />
+      {c.slug === "pulseiras" && <PulseiraGuide />}
       <CtaBand />
     </PageShell>
   );
