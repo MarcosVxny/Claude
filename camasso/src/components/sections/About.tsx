@@ -88,7 +88,7 @@ export function AboutValues() {
               <img src={`/img/valores/${f.src}.webp`} alt={f.alt} loading="lazy" className={`${f.ratio} ${f.rot} w-full rounded-[16px] object-cover shadow-[0_12px_32px_rgba(6,31,30,0.18)]`} />
             </div>
           ))}
-          <h2 data-reveal className="text-center text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white/70 sm:text-[44px] lg:text-[56px]">
+          <h2 data-reveal className="text-center text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-white/70 sm:text-[38px] lg:text-[45px]">
             <span className="text-white">Nossos valores.</span>
           </h2>
           <ul className="mx-auto mt-8 grid max-w-[1100px] xl:max-w-[calc(100%-2*(5%+135px))] 2xl:max-w-[min(1050px,calc(100%-2*(5%+185px)))] gap-3 sm:grid-cols-3 lg:mt-8 lg:gap-5">

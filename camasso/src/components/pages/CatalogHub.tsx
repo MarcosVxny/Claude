@@ -16,7 +16,7 @@ export function CatalogHub({ family }: { family: Family }) {
           return (
             <article key={c.slug} id={c.slug} data-reveal className="scroll-mt-24 overflow-hidden rounded-[28px] bg-white text-center">
               <div className="px-6 pt-10 lg:pt-12">
-                <h2 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[44px] lg:text-[56px]">
+                <h2 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[38px] lg:text-[45px]">
                   <span className="text-cm-green-dark">{c.name.split(" ")[0]}</span>
                   {c.name.includes(" ") ? ` ${c.name.slice(c.name.indexOf(" ") + 1)}` : ""}
                 </h2>
