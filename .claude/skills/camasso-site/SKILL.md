@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **Texto ao lado do banner (v107)**: caixa com largura própria `min(560px,40vw)` e margem `--cm-gx` só do lado de fora — NUNCA largura em % menos padding dos dois lados (em tela grande o texto virava uma coluna de uma palavra por linha). Botões com `whitespace-nowrap`. Conferir sempre em 1024, 1440, 1920 e 2560.
 - **Banners da página Equipamentos (v106)**: cada bloco usa o banner do Marcos (1920×738, `public/img/banners/hub-<slug>.webp`) como fundo do bloco inteiro, com título/texto/botões por cima. Lado do texto em `bannerText` no `catalog.ts`: centro em Impressoras, Totens e PDVs; à direita em Telas (produto à esquerda); à esquerda em Notebooks (produto à direita). No celular: texto em cima e o banner inteiro embaixo. Novos banners: mesma medida 1920×738, produto nas laterais, miolo livre para o texto.
 - **Galeria v105**: foto do produto (fundo branco/PNG) aparece inteira; fotos de cena/close/lacre/leitura PREENCHEM o quadro (object-cover, sem faixas brancas) — lista `COVER` em `src/lib/productImages.ts` (detecção automática de borda branca no script). Quanto mais fotos melhor (até ~10; miniaturas em 5 colunas); todo produto com rolo mostra o rolo. Soft, Cartucho e Ribbons usam fotos extraídas dos catálogos PDF (não vieram nos zips). Filtro "Premium" inclui Adulto, Infantil e Neonatal (todas com `linha: "Premium"`). Texto do guia de pulseiras ocupa a largura toda (sem max-w).
 - **Fotos nunca cortadas (v104)**: cards de produto e galeria usam `object-contain` (foto inteira visível, fundo branco). A galeria NUNCA mistura fotos de outros produtos: sem galeria própria, mostra só a foto do próprio produto (sem miniaturas).
@@ -66,7 +67,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v106.
+- Última versão entregue: v107.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

@@ -18,10 +18,10 @@ export function CatalogHub({ family }: { family: Family }) {
           );
           const actions = (align: string) => (
             <div className={`mt-6 flex flex-wrap items-center gap-3 ${align}`}>
-              <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary">
+              <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary whitespace-nowrap">
                 {n > 0 ? "Ver produtos" : "Saiba mais"}
               </a>
-              <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className="cm-btn cm-btn-outline bg-white/80">
+              <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className="cm-btn cm-btn-outline whitespace-nowrap bg-white/80">
                 Falar com especialista
               </a>
             </div>
@@ -45,7 +45,7 @@ export function CatalogHub({ family }: { family: Family }) {
                 </div>
                 <img src={c.banner} alt={c.name} loading="lazy" className="mt-6 block aspect-[1920/738] w-full object-cover md:mt-0" />
                 <div className={`absolute inset-0 hidden md:flex ${box}`}>
-                  <div className={side === "center" ? "max-w-[560px] px-6" : "w-[44%] max-w-[600px] px-[var(--cm-gx,48px)]"}>
+                  <div className={side === "center" ? "max-w-[560px] px-6" : side === "right" ? "mr-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0" : "ml-[var(--cm-gx)] w-[min(560px,40vw)] shrink-0"}>
                     {title}
                     <p className={`mt-3 text-balance text-[19px] leading-[27px] text-cm-text lg:text-[21px] lg:leading-[30px] ${side === "center" ? "mx-auto" : ""}`}>{c.headline}</p>
                     {actions(side === "center" ? "justify-center" : "justify-start")}
