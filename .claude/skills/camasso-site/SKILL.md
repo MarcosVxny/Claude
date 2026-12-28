@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **Página de produto (v99, modelo = impressora de pulseira GS-2208D, a validar)**: sem card "Resumo"; só o botão "Quero contratar outsourcing"; "Exibir mais" leva à ficha; "Seu projeto começa aqui" com cards de segmento COM imagem; "Configuração" vem do catálogo do produto (`product.config`; impressoras: tipo de impressão, insumo compatível = pulseira em rolo/etiqueta em rolo/personalizado, contratação); Ficha técnica e Especificações em largura total (sem max-w); ficha = `specs` + `groups` (tabelas extras do catálogo, "Ver mais"). Dados reais dos 17 catálogos PDF em `src/lib/productsData.ts` — não inventar valores; campos duvidosos do catálogo ficam de fora (GS-2208D: resolução/velocidade/largura; WP80C: mídia/ribbon).
 - v98 Páginas-mãe `/equipamentos/` e `/insumos/`: SEM hero/banner; começam direto no primeiro bloco (padding-top ≈ altura do menu), blocos de largura total, cantos retos, separados por 12px (como a Apple). `HubHero.tsx` ficou sem uso.
 - v98 Página de produto (modelo Printi): galeria com 4 miniaturas que avançam sozinhas em loop (cronômetro verde na miniatura ativa; pausa no hover; clique troca) → título, descrição curta, "Exibir mais", Características, card "Resumo" (CTAs + 3 garantias) → "Seu projeto começa aqui" (segmentos onde se usa) → "Configuração" (opções por categoria) → "Ficha técnica" (SpecTable) → "Recursos" (catálogo via WhatsApp) → "Especificações do produto" com abas "Descrição completa" (texto longo, SEO) e "FAQ" → Sustentabilidade → "Produtos relacionados" → rodapé. SEM preço. Textos longos, configurações e FAQ vêm de `src/lib/productCopy.ts` por categoria (rascunho, sem valores técnicos inventados); trocar por texto específico quando chegar o catálogo.
 - v97 TÍTULOS: `SectionTitle` agora é 32/38/45px (antes 34/44/56). O mesmo tamanho vale para os h2 de bloco (Quem somos/Valores, blocos das páginas-mãe). Descrição do título: largura máx. 680px (2 linhas). Ícones laterais (aside, ex. segmentos) alinhados embaixo, junto dos cards. Hero da home NÃO mexer. Título do Outsourcing: manter.
@@ -56,7 +57,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v98.
+- Última versão entregue: v99.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

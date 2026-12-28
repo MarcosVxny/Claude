@@ -127,7 +127,7 @@ export const COPY: Record<string, Copy> = {
     segments: ["hospitalar-e-saude", "logistica-armazens-distribuicao-e-transporte", "varejo-supermercados-e-conveniencia"],
     config: [
       { title: "Tipo de impressão", desc: "Com ou sem ribbon.", options: ["Térmica direta (sem ribbon)", "Transferência térmica (com ribbon)"] },
-      { title: "Insumo compatível", desc: "O que a impressora imprime.", options: ["Pulseira em cartucho", "Pulseira em rolo", "Etiqueta em rolo", "Personalizado"] },
+      { title: "Insumo compatível", desc: "O que a impressora imprime.", options: ["Pulseira em rolo", "Etiqueta em rolo", "Personalizado"] },
       { title: "Contratação", desc: "Como ter o equipamento.", options: ["Outsourcing (comodato)", "Compra"] },
     ],
     sections: (n) => equip(n, "Impressoras térmicas imprimem etiquetas, pulseiras e cupons com rapidez e baixo custo de operação, sem tinta ou toner. São a base da identificação em hospitais, laboratórios, logística e varejo.", ["O que você vai imprimir: pulseiras, etiquetas ou cupons?", "Qual o volume diário de impressão?", "O ambiente é de uso desktop ou industrial?", "Como o equipamento vai se conectar (USB, rede)?"], "Fornecemos as pulseiras, etiquetas e ribbons compatíveis, de fabricação própria, com reposição programada."),

@@ -1,4 +1,4 @@
-import { Check, FileText, Leaf, Download, ShieldCheck, Wrench, Truck } from "lucide-react";
+import { Check, Leaf, Download, Zap, Recycle, Factory, BadgeCheck } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { ProductGallery } from "./ProductGallery";
 import { ProductTabs } from "./ProductTabs";
@@ -43,31 +43,9 @@ export function ProductDetail({ family, category, product }: { family: Family; c
                 </li>
               ))}
             </ul>
-            <div className={`${CARD} mt-8 p-5`}>
-              <h2 className="text-[15px] font-semibold text-cm-dark">Resumo</h2>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                <a href={cta} className="cm-btn cm-btn-primary flex-1 text-center">
-                  {isEquip ? "Quero contratar outsourcing" : "Quero este produto"}
-                </a>
-                <a href={catalogo} className="cm-btn cm-btn-outline flex-1 gap-2">
-                  <FileText size={18} /> Ver catálogo
-                </a>
-              </div>
-              <ul className="mt-5 space-y-3 text-[14px] leading-[20px] text-cm-text">
-                <li className="flex gap-3">
-                  <Truck size={18} className="mt-0.5 shrink-0 text-cm-dark" />
-                  <span><strong className="text-cm-dark">Atendimento nacional.</strong> Entrega e suporte técnico em todo o Brasil.</span>
-                </li>
-                <li className="flex gap-3">
-                  <Wrench size={18} className="mt-0.5 shrink-0 text-cm-dark" />
-                  <span><strong className="text-cm-dark">{isEquip ? "Manutenção inclusa." : "Fabricação própria."}</strong> {isEquip ? "Preventiva e corretiva, com troca de peças." : "Medidas e cores sob demanda."}</span>
-                </li>
-                <li className="flex gap-3">
-                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-cm-dark" />
-                  <span><strong className="text-cm-dark">Operação certificada.</strong> ISO 9001, 14001 e 45001.</span>
-                </li>
-              </ul>
-            </div>
+            <a href={cta} className="cm-btn cm-btn-primary mt-8">
+              {isEquip ? "Quero contratar outsourcing" : "Quero este produto"}
+            </a>
           </div>
         </div>
       </section>
@@ -77,13 +55,16 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           <div className="cm-container">
             <h2 className={H2}>Seu projeto começa aqui</h2>
             <p className="mt-2 text-[15px] text-cm-text">Veja onde {product.name} é usado e escolha o segmento da sua operação.</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+            <ul className={`mt-5 grid gap-3 sm:grid-cols-2 ${segs.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {segs.map((s) => (
                 <li key={s.slug}>
-                  <a href={`/para-sua-empresa/${s.slug}/`} className={`${CARD} block h-full p-5 transition-shadow hover:shadow-[0_8px_24px_rgba(6,31,30,0.1)]`}>
-                    <h3 className="text-[17px] font-semibold leading-[22px] text-cm-dark">{s.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-[14px] leading-[21px] text-cm-text">{s.text}</p>
-                    <span className="mt-3 inline-block text-[14px] font-medium text-cm-dark underline underline-offset-4">Saiba mais</span>
+                  <a href={`/para-sua-empresa/${s.slug}/`} className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-cm-dark">
+                    <img src={s.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none" />
+                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#061f1e]/90 via-[#061f1e]/25 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 p-5 text-white">
+                      <span className="block text-[20px] font-semibold leading-[24px]">{s.title}</span>
+                      <span className="mt-1.5 line-clamp-2 block text-[14px] leading-[20px] text-white/80">{s.text}</span>
+                    </span>
                   </a>
                 </li>
               ))}
@@ -97,7 +78,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
         <div className="cm-container">
           <h2 className={H2}>Configuração</h2>
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            {copy.config.map((c) => (
+            {(product.config ?? copy.config).map((c) => (
               <div key={c.title} className={`${CARD} p-5`}>
                 <h3 className="text-[17px] font-semibold text-cm-dark">{c.title}</h3>
                 <p className="mt-1 text-[14px] text-cm-text">{c.desc}</p>
@@ -117,8 +98,8 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       <section className="pt-[clamp(40px,5vw,72px)]">
         <div className="cm-container">
           <h2 className={H2}>Ficha técnica</h2>
-          <div className="mt-5 max-w-[980px]">
-            <SpecTable specs={product.specs} />
+          <div className="mt-5">
+            <SpecTable specs={product.specs} groups={product.groups} />
           </div>
         </div>
       </section>
@@ -145,15 +126,15 @@ export function ProductDetail({ family, category, product }: { family: Family; c
               faq={copy.faq(product.name)}
               description={
                 <div className="space-y-5">
-                  <p className="text-[16px] leading-[26px] text-cm-text">{product.description}</p>
+                  <p className="text-[17px] leading-[28px] text-cm-text">{product.description}</p>
                   {copy.sections(product.name).map((b) => (
                     <div key={b.h}>
                       <h3 className="mt-8 text-[22px] font-semibold leading-[28px] tracking-[-0.01em] text-cm-dark">{b.h}</h3>
                       {b.p.map((t) => (
-                        <p key={t} className="mt-3 text-[16px] leading-[26px] text-cm-text">{t}</p>
+                        <p key={t} className="mt-3 text-[17px] leading-[28px] text-cm-text">{t}</p>
                       ))}
                       {b.list && (
-                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[16px] leading-[25px] text-cm-text">
+                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[17px] leading-[28px] text-cm-text">
                           {b.list.map((l) => (
                             <li key={l}>{l}</li>
                           ))}
@@ -168,23 +149,35 @@ export function ProductDetail({ family, category, product }: { family: Family; c
         </div>
       </section>
 
-      {/* Rascunho: texto de sustentabilidade a validar pela Camasso (energia renovável e diretivas citadas pelo Marcos; ISO 14001 consta em /certificacoes/). */}
       <section className="pt-[clamp(48px,6vw,88px)]">
         <div className="cm-container">
-          <div className={`${CARD} grid items-start gap-5 p-6 lg:grid-cols-[auto_1fr] lg:gap-8 lg:p-9`}>
-            <span className="flex size-14 items-center justify-center rounded-full bg-cm-green text-cm-footer">
-              <Leaf size={26} />
-            </span>
-            <div>
-              <h2 className={H2}>Sustentabilidade</h2>
-              <p className="mt-3 max-w-[900px] text-[16px] leading-[26px] text-cm-text">
-                Nossos produtos seguem as diretivas e certificações ambientais aplicáveis, com foco em reduzir o consumo de energia e o impacto no meio ambiente. A operação da Camasso é certificada ISO 14001 e funciona com 100% de energia renovável.
-                {isEquip && " No outsourcing, o equipamento retorna para a Camasso ao fim do contrato e é reaproveitado ou destinado corretamente."}
-              </p>
-              <a href="/certificacoes/" className="mt-4 inline-block text-[15px] font-semibold text-cm-green-dark hover:underline">
-                Ver certificações →
-              </a>
+          <div className="rounded-[22px] bg-[#012a27] p-6 text-white lg:p-10">
+            <div className="flex items-center gap-4">
+              <span className="flex size-12 items-center justify-center rounded-full bg-cm-green text-cm-footer">
+                <Leaf size={24} />
+              </span>
+              <h2 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[32px]">Sustentabilidade</h2>
             </div>
+            <p className="mt-5 max-w-[1000px] text-[17px] leading-[28px] text-white/85">
+              A Camasso trata sustentabilidade como parte do produto e da operação: o que fabricamos e fornecemos é pensado para durar mais, consumir menos e ter destino correto no fim da vida útil.
+            </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { i: BadgeCheck, t: "Gestão ambiental certificada", d: "Operação certificada ISO 14001, além de ISO 9001 e ISO 45001." },
+                { i: Zap, t: "Energia renovável", d: "Nossa operação funciona com 100% de energia renovável." },
+                { i: Recycle, t: isEquip ? "Logística reversa" : "Uso consciente de material", d: isEquip ? "No outsourcing, o equipamento volta para a Camasso ao fim do contrato e é reaproveitado ou destinado corretamente." : "Impressão térmica dispensa tinta e toner, e a fabricação sob demanda reduz sobras e desperdício." },
+                { i: Factory, t: isEquip && category.slug === "impressoras-termicas" ? "Diretivas ambientais" : "Menos consumo, mais vida útil", d: isEquip && category.slug === "impressoras-termicas" ? "Impressoras em conformidade com RoHS (restrição de substâncias perigosas), REACH (registro de substâncias químicas) e WEEE (descarte de eletroeletrônicos)." : isEquip ? "Manutenção preventiva e corretiva e troca de peças prolongam a vida útil do equipamento e reduzem descarte." : "Fabricação própria em Barueri (SP), com controle de qualidade e menos transporte entre elos da cadeia." },
+              ].map((x) => (
+                <li key={x.t} className="rounded-[16px] bg-white/[0.07] p-5">
+                  <x.i size={22} className="text-cm-green" />
+                  <h3 className="mt-3 text-[17px] font-semibold leading-[22px]">{x.t}</h3>
+                  <p className="mt-2 text-[14.5px] leading-[22px] text-white/75">{x.d}</p>
+                </li>
+              ))}
+            </ul>
+            <a href="/certificacoes/" className="mt-6 inline-block text-[15px] font-semibold text-cm-green hover:underline">
+              Ver certificações →
+            </a>
           </div>
         </div>
       </section>
