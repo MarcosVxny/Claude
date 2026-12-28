@@ -35,15 +35,22 @@ function Cta({ href, children }: { href: string; children: string }) {
   );
 }
 
+/** Título do Quem somos: fica dentro do card verde desde o começo (ver ExpandPanel). */
+export function AboutIntro() {
+  return (
+    <SectionTitle
+      center
+      lead="Quem somos."
+      rest="Uma história que identifica."
+      description="A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos."
+      className="!mb-0"
+    />
+  );
+}
+
 export function About() {
   return (
-    <section id="sobre" className="cm-section">
-      <SectionTitle
-        center
-        lead="Quem somos."
-        rest="Uma história que identifica."
-        description="A Camasso nasceu em 2006 para resolver um problema que não admite erro: identificar com segurança pessoas, produtos e processos."
-      />
+    <section className="cm-section">
       <div className="cm-container flex flex-col items-center">
         <div data-reveal className="relative aspect-video w-full max-w-[900px] overflow-hidden rounded-[22px] bg-cm-dark shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
           <YouTubeFacade id="dSWs_wKD3kk" title="Vídeo institucional da Camasso" />

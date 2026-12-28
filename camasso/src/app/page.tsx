@@ -4,7 +4,7 @@ import { Solutions } from "@/components/sections/Solutions";
 import { Segments } from "@/components/sections/Segments";
 import { OutsourcingCards } from "@/components/sections/Outsourcing";
 import { OutsourcingAnimation } from "@/components/sections/OutsourcingAnimation";
-import { About, AboutValues } from "@/components/sections/About";
+import { About, AboutIntro, AboutValues } from "@/components/sections/About";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Timeline } from "@/components/sections/Timeline";
 import { Blog } from "@/components/sections/Blog";
@@ -25,12 +25,14 @@ export default function Home() {
           <OutsourcingAnimation />
           <OutsourcingCards />
           <HowItWorks />
-          <ExpandPanel>
+          <ExpandPanel intro={<AboutIntro />}>
             <About />
           </ExpandPanel>
         </div>
         <div className="cm-band">
-          <Timeline />
+          <div className="cm-grid-region">
+            <Timeline />
+          </div>
           <AboutValues />
         </div>
         <Blog />

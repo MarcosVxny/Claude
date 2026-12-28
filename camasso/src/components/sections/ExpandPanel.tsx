@@ -3,9 +3,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /** Entrada do "Quem somos": um painel verde escuro sobe como card e, com a rolagem, expande até a tela inteira
- *  (cantos arredondados somem e o grid aparece). O conteúdo entra depois, elemento por elemento (data-reveal).
+ *  (cantos arredondados somem). O título já aparece dentro do card; o resto entra depois, elemento por elemento.
  *  O progresso grava --k só no painel; o listener só trabalha enquanto o bloco está perto da tela. */
-export function ExpandPanel({ children }: { children: ReactNode }) {
+export function ExpandPanel({ intro, children }: { intro: ReactNode; children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -53,11 +53,17 @@ export function ExpandPanel({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={wrap} className="cm-expand">
+    <div ref={wrap} id="sobre" className="cm-expand">
       <div className="cm-expand-pin">
         <div ref={panel} className="cm-expand-panel" />
       </div>
-      <div className="cm-expand-content">{children}</div>
+      <div className="cm-expand-content">
+        {/* O título já aparece dentro do card, antes de ele expandir, e fica fixo até a expansão terminar */}
+        <div className="cm-expand-intro">
+          <div className="cm-expand-title">{intro}</div>
+        </div>
+        {children}
+      </div>
     </div>
   );
 }

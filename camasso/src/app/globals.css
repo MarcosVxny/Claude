@@ -492,15 +492,15 @@
 /* Grid de linhas a 8%, com um halo fino que imita o leve blur sem usar filter (que pesa na rolagem) */
 :root {
   --grid-dark:
-    linear-gradient(rgb(1 42 39 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(1 42 39 / 0.08) 1px, transparent 1px),
-    linear-gradient(rgb(1 42 39 / 0.035) 3px, transparent 3px),
-    linear-gradient(90deg, rgb(1 42 39 / 0.035) 3px, transparent 3px);
+    linear-gradient(rgb(1 42 39 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(1 42 39 / 0.055) 1px, transparent 1px),
+    linear-gradient(rgb(1 42 39 / 0.022) 3px, transparent 3px),
+    linear-gradient(90deg, rgb(1 42 39 / 0.022) 3px, transparent 3px);
   --grid-white:
-    linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.08) 1px, transparent 1px),
-    linear-gradient(rgb(255 255 255 / 0.035) 3px, transparent 3px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 3px, transparent 3px);
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.02) 3px, transparent 3px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.02) 3px, transparent 3px);
 }
 .cm-zone-light,
 .cm-band {
@@ -509,7 +509,7 @@
   overflow: clip;
 }
 .cm-zone-light::before,
-.cm-band::before {
+.cm-grid-region::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -524,9 +524,16 @@
   background-image: var(--grid-dark);
 }
 .cm-band { background-color: #012a27; }
-.cm-band::before,
+/* O grid escuro começa no topo do card do Quem somos e segue pela linha do tempo; some antes da foto da empresa */
+.cm-grid-region { position: relative; isolation: isolate; }
+.cm-grid-region::before {
+  background-image: var(--grid-white);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
+}
 .cm-expand-panel::before {
   background-image: var(--grid-white);
+  background-position: 0 100%;
 }
 .cm-band h2,
 .cm-expand h2 { color: rgb(255 255 255 / 0.7); }
@@ -555,6 +562,10 @@
   height: 100%;
   overflow: hidden;
   background-color: #012a27;
+  /* Degradê bem leve nos cantos de cima, com um tom mais claro do verde da Camasso (os de baixo ficam no ::after e somem ao expandir) */
+  background-image:
+    radial-gradient(ellipse 55% 55% at 0% 0%, rgb(18 144 125 / 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 55% at 100% 0%, rgb(18 144 125 / 0.16), transparent 70%);
   transform-origin: 50% 0;
   transform: translate3d(0, calc((1 - var(--k)) * 90px), 0) scale(calc(var(--s) + (1 - var(--s)) * var(--k)));
   border-radius: calc((1 - var(--k)) * 28px / var(--s));
@@ -564,9 +575,22 @@
   position: absolute;
   inset: 0;
   background-size: 64px 64px;
-  opacity: var(--k);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 220px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 220px);
 }
-.cm-expand-content { position: relative; z-index: 1; margin-top: -100vh; padding-top: 112vh; }
+.cm-expand-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(1 - var(--k));
+  background-image:
+    radial-gradient(ellipse 55% 55% at 100% 100%, rgb(18 144 125 / 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 55% at 0% 100%, rgb(18 144 125 / 0.16), transparent 70%);
+}
+.cm-expand-content { position: relative; z-index: 1; margin-top: -100vh; }
+.cm-expand-intro { height: 180vh; }
+.cm-expand-title { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 20px; }
 @media (max-aspect-ratio: 1/1) { .cm-expand { --s: 0.92; } }
 
 /* Hero: o vídeo "encolhe" com clip-path (sem recalcular layout a cada rolagem) */
