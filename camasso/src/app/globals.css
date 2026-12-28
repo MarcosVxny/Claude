@@ -49,7 +49,7 @@
 }
 
 :root {
-  --cm-gx: max(clamp(15px, 3vw, 40px), calc((100vw - 1300px) / 2));
+  --cm-gx: max(clamp(15px, 3vw, 40px), calc((100vw - 1340px) / 2));
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
