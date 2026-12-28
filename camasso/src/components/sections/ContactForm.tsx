@@ -33,9 +33,9 @@ function Line({ name, label, type = "text", required = false, value, onChange, a
 
 const EMPTY: Lead = { nome: "", sobrenome: "", empresa: "", localizacao: "", email: "", telefone: "", tipo: "", interesses: [], mensagem: "" };
 
-export function ContactForm({ heading, intro, origem = "site-home" }: { heading?: string; intro?: string; origem?: string } = {}) {
+export function ContactForm({ heading, intro, origem = "site-home", defaultTipo = "" }: { heading?: string; intro?: string; origem?: string; defaultTipo?: string } = {}) {
   const [step, setStep] = useState<1 | 2>(1);
-  const [lead, setLead] = useState<Lead>(EMPTY);
+  const [lead, setLead] = useState<Lead>({ ...EMPTY, tipo: defaultTipo });
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const token = useRef("");
