@@ -14,6 +14,7 @@ export function productFaq(p: Product, isEquip: boolean): { q: string; a: string
     },
     { q: `O que ${n} atende?`, a: `${p.description} Destaques: ${p.highlights.join("; ")}.` },
   ];
+  if (p.mercados?.length) out.push({ q: `Quais mercados ${n} atende?`, a: `${p.mercados.join(", ")}.` });
   const cfg = p.config ?? [];
   for (const c of cfg) out.push({ q: `${c.title} de ${n}: quais as opções?`, a: `${c.desc} Opções: ${c.options.join(", ")}.` });
   const rows: [string, string][] = [...p.specs, ...(p.groups ?? []).flatMap((g) => g.rows.map(([k, v]) => [`${k} (${g.title})`, v] as [string, string]))];

@@ -22,6 +22,12 @@ export type Product = {
   specs: [string, string][];
   /** Tabelas adicionais da ficha técnica (modelos, hardware, dimensões…), vindas do catálogo em PDF */
   groups?: { title: string; rows: [string, string][] }[];
+  /** Segmentos (slugs) em que o produto opera ("Nichos") */
+  segmentos?: string[];
+  /** "Mercados atendidos" literais do catálogo */
+  mercados?: string[];
+  /** Catálogos em PDF (arquivos em /public/catalogos) */
+  catalogos?: { label: string; file: string }[];
   /** Opções de configuração específicas do produto (se ausente, usa as da categoria) */
   config?: { title: string; desc: string; options: string[] }[];
 };
@@ -96,7 +102,7 @@ export const CATEGORIES: Category[] = [
     name: "Unitarização",
     intro: "Embalagens para dispensação unitária de medicamentos, compatíveis com Opuspac, SisnacMed e Mea Modul.",
     image: `${P}/unitarizacao-embalagem.jpg`,
-    linhas: ["Opuspac", "SisnacMed", "Mea Modul"],
+    linhas: [],
     marcas: ["Camasso"],
     headline: "Dispensação unitária com segurança na farmácia hospitalar.",
     benefits: ["Compatível com Opuspac, SisnacMed e Mea Modul", "Ribbon Near Edge para unitarizadoras", "Fabricação própria", "Rastreabilidade do medicamento"],

@@ -8,26 +8,6 @@ import { PRODUCTS, productsOf, segmentBy, type Category, type Family, type Produ
 import { copyFor } from "@/lib/productCopy";
 import { productFaq } from "@/lib/productFaq";
 
-const CATALOGOS: Record<string, string> = {
-  pulseiras: "premium-hospitalar",
-  etiquetas: "etiquetas-termicas",
-  ribbons: "etiquetas-termicas",
-  unitarizacao: "unitarizacao",
-  "impressoras-termicas": "impressoras-termicas",
-  totens: "totem-pro",
-  pdvs: "pdvs-ponto-de-venda",
-  "telas-interativas": "tela-interativa",
-};
-const CAT_PRODUTO: Record<string, string> = {
-  "pulseira-soft": "pulseira-soft-hospitalar",
-  "pulseira-cartucho": "pulseira-cartucho-hospitalar",
-  "pulseira-classificacao-em-rolo": "pulseira-classificacao-risco-rolo",
-  "pulseira-em-folhas": "pulseira-em-folhas-hospitalar",
-  "pulseira-pronto-atendimento": "pulseira-pronto-atendimento",
-  "totem-smart": "totem-smart",
-};
-
-
 const H2 = "text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark sm:text-[32px]";
 const CARD = "rounded-[18px] border border-black/10 bg-white";
 
@@ -40,22 +20,53 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   const images = Array.from(new Set([product.image, ...PRODUCTS.filter((p) => p.category === category.slug).map((p) => p.image), category.image]));
   while (images.length < 4) images.push(product.image);
   const gallery = images.slice(0, 4);
-  const segs = copy.segments.map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
-  const cta = wa(`Olá! Quero contratar ${isEquip ? "outsourcing d" : ""}${isEquip ? "o equipamento" : "o produto"} ${product.name} da Camasso.`);
-  const catalogo = `/catalogos/catalogo-${CAT_PRODUTO[product.slug] ?? CATALOGOS[category.slug]}-camasso.pdf`;
+  const segs = (product.segmentos ?? copy.segments).map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
+  const cta = wa(`Olá! Quero contratar ${isEquip ? "outsourcing d" : ""}${isEquip ? "o equipamento" : "o produto"} ${product.name}.`);
+  const catalogos = product.catalogos ?? [];
+  const faq = productFaq(product, isEquip);
+  const base = "https://www.camasso.com.br";
+  const url = `${base}/${family}/${category.slug}/${product.slug}/`;
+  // Dados estruturados (AEO/SEO). Regra: equipamentos nunca levam fabricante/marca Camasso.
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      url,
+      image: `${base}${product.image}`,
+      category: category.name,
+      ...(isEquip ? {} : { brand: { "@type": "Brand", name: "Camasso" }, manufacturer: { "@type": "Organization", name: "Camasso" } }),
+    },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${base}/` },
+        { "@type": "ListItem", position: 2, name: family === "equipamentos" ? "Equipamentos" : "Insumos", item: `${base}/${family}/` },
+        { "@type": "ListItem", position: 3, name: category.name, item: `${base}/${family}/${category.slug}/` },
+        { "@type": "ListItem", position: 4, name: product.name, item: url },
+      ],
+    },
+  ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="pt-[100px] lg:pt-[112px]">
         <div className="cm-container grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
           <ProductGallery images={gallery} alt={product.name} />
-          <div className="flex flex-col">
+          <div className="flex flex-col justify-between gap-8">
+            <div>
             <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-cm-dark sm:text-[38px]">{product.name}</h1>
-            <p className="mt-4 text-pretty text-[16px] leading-[26px] text-cm-text">{product.description}</p>
+            <p className="mt-6 text-pretty text-[16px] leading-[27px] text-cm-text">{product.description}</p>
             <a href="#especificacoes" className="mt-2 inline-block text-[14px] font-medium text-cm-dark underline underline-offset-4">
               Exibir mais
             </a>
-            <h2 className="mt-9 text-[13px] font-medium text-cm-text">Características</h2>
+            </div>
+            <div>
+            <h2 className="text-[13px] font-medium text-cm-text">Características</h2>
             <ul className="mt-4 space-y-4">
               {product.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2.5 text-[15px] leading-[22px] text-cm-dark">
@@ -64,7 +75,8 @@ export function ProductDetail({ family, category, product }: { family: Family; c
                 </li>
               ))}
             </ul>
-            <a href={cta} className="cm-btn cm-btn-primary mt-10 self-start lg:mt-auto">
+            </div>
+            <a href={cta} className="cm-btn cm-btn-primary self-start">
               {isEquip ? "Quero contratar outsourcing" : "Quero este produto"}
             </a>
           </div>
@@ -75,7 +87,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
         <section className="pt-[clamp(40px,5vw,72px)]">
           <div className="cm-container">
             <h2 className={H2}>Nichos que este produto atende</h2>
-            <p className="mt-2 text-[15px] text-cm-text">Segmentos em que {product.name} opera. Escolha o da sua operação.</p>
+            <p className="mt-2 text-[15px] text-cm-text">{product.mercados?.length ? `Mercados atendidos: ${product.mercados.join(", ")}.` : `Segmentos em que ${product.name} opera.`}</p>
             <ul className={`mt-5 grid gap-3 sm:grid-cols-2 ${segs.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {segs.map((s) => (
                 <li key={s.slug}>
@@ -127,9 +139,13 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           <div className={`${CARD} mt-5 max-w-[620px] p-5`}>
             <h3 className="text-[17px] font-semibold text-cm-dark">Catálogo</h3>
             <p className="mt-1 text-[14px] text-cm-text">Catálogo em PDF com as especificações completas de {product.name}.</p>
-            <a href={catalogo} target="_blank" rel="noopener" className="cm-btn cm-btn-outline mt-4 gap-2">
-              <Download size={18} /> Baixar catálogo
-            </a>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {catalogos.map((c) => (
+                <a key={c.file} href={`/catalogos/${c.file}`} target="_blank" rel="noopener" className="cm-btn cm-btn-outline gap-2">
+                  <Download size={18} /> {c.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -139,7 +155,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           <h2 className={H2}>Especificações do produto</h2>
           <div className="mt-6">
             <ProductTabs
-              faq={productFaq(product, isEquip)}
+              faq={faq}
               description={
                 <div className="space-y-5">
                   <p className="text-[17px] leading-[28px] text-cm-text">{product.description}</p>
