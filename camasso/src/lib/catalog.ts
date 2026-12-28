@@ -261,7 +261,7 @@ export const LEGACY_HREF: Record<string, string> = {
 
 // ---------- Menu principal ----------
 export type MenuLink = { label: string; href: string; text?: string; external?: boolean; image?: string };
-export type MenuGroup = { label: string; href: string; cols: { title?: string; links: MenuLink[] }[]; footer?: MenuLink };
+export type MenuGroup = { label: string; href?: string; cols: { title?: string; links: MenuLink[] }[]; footer?: MenuLink };
 
 export const MENU: MenuGroup[] = [
   {
@@ -283,10 +283,10 @@ export const MENU: MenuGroup[] = [
   },
   {
     label: "Para sua empresa",
-    href: "/para-sua-empresa/",
+    // sem página própria: o clique só abre a lista de segmentos (cada segmento fica em camasso.com.br/<segmento>/)
     cols: [
-      { links: SEGMENT_LIST.slice(0, 6).map((s) => ({ label: s.title, href: `/para-sua-empresa/${s.slug}/` })) },
-      { links: SEGMENT_LIST.slice(6).map((s) => ({ label: s.title, href: `/para-sua-empresa/${s.slug}/` })) },
+      { links: SEGMENT_LIST.slice(0, 6).map((s) => ({ label: s.title, href: `/${s.slug}/` })) },
+      { links: SEGMENT_LIST.slice(6).map((s) => ({ label: s.title, href: `/${s.slug}/` })) },
     ],
   },
   {

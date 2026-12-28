@@ -50,10 +50,17 @@ export function Header() {
             <ul className="flex gap-[22px]">
               {MENU.map((g) => (
                 <li key={g.label} className="group relative">
-                  <a href={g.href} className={itemCls}>
-                    {g.label}
-                    <ChevronDown size={13} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
-                  </a>
+                  {g.href ? (
+                    <a href={g.href} className={itemCls}>
+                      {g.label}
+                      <ChevronDown size={13} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                    </a>
+                  ) : (
+                    <button type="button" aria-haspopup="true" className={itemCls}>
+                      {g.label}
+                      <ChevronDown size={13} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                    </button>
+                  )}
                   <div className={`${panelCls} ${g.cols.length > 1 ? "w-[520px]" : "w-[300px]"}`}>
                     <div className={`grid gap-x-2 ${g.cols.length > 1 ? "grid-cols-2" : ""}`}>
                       {g.cols.map((c, i) => (

@@ -397,7 +397,6 @@ export const FOOTER_COLS = [
     title: "Soluções",
     links: [
       { label: "Outsourcing", href: "/solucoes/outsourcing/" },
-      { label: "Para sua empresa", href: "/para-sua-empresa/" },
       { label: "Suporte", href: LINKS.suporte },
       { label: "Área do cliente", href: LINKS.areaCliente },
     ],

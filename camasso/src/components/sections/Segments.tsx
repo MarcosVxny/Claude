@@ -6,6 +6,8 @@ import { SectionTitle } from "./SectionTitle";
 import { SEGMENTS } from "./data";
 
 const AUTOPLAY_MS = 6500;
+/** Mesmo slug de `slugify` (catalog.ts): o "Saiba mais" leva para a página do segmento, camasso.com.br/<segmento>/. */
+const segSlug = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Versão horizontal da imagem (telas largas); a vertical 4:5 é usada no celular.
 const wide = (src: string) => src.replace("/img/segmentos/", "/img/segmentos-wide/");
@@ -84,7 +86,7 @@ export function Segments() {
               <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#061f1e]/85 via-[#061f1e]/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-white sm:flex-row sm:items-center sm:gap-5 sm:p-8">
                 <a
-                  href={s.href}
+                  href={`/${segSlug(s.title)}/`}
                   tabIndex={active ? 0 : -1}
                   className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[15px] font-medium text-cm-dark transition-transform hover:scale-[1.03]"
                 >

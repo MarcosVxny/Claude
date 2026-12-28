@@ -90,7 +90,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
             <ul className={`mt-5 grid gap-3 sm:grid-cols-2 ${segs.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {segs.map((s) => (
                 <li key={s.slug}>
-                  <a href={`/para-sua-empresa/${s.slug}/`} className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-cm-dark">
+                  <a href={`/${s.slug}/`} className="group relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-cm-dark">
                     <img src={s.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#061f1e]/90 via-[#061f1e]/25 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 p-5 text-white">
