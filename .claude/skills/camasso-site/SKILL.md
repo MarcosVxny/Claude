@@ -17,6 +17,8 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- v98 Páginas-mãe `/equipamentos/` e `/insumos/`: SEM hero/banner; começam direto no primeiro bloco (padding-top ≈ altura do menu), blocos de largura total, cantos retos, separados por 12px (como a Apple). `HubHero.tsx` ficou sem uso.
+- v98 Página de produto (modelo Printi): galeria com 4 miniaturas que avançam sozinhas em loop (cronômetro verde na miniatura ativa; pausa no hover; clique troca) → título, descrição curta, "Exibir mais", Características, card "Resumo" (CTAs + 3 garantias) → "Seu projeto começa aqui" (segmentos onde se usa) → "Configuração" (opções por categoria) → "Ficha técnica" (SpecTable) → "Recursos" (catálogo via WhatsApp) → "Especificações do produto" com abas "Descrição completa" (texto longo, SEO) e "FAQ" → Sustentabilidade → "Produtos relacionados" → rodapé. SEM preço. Textos longos, configurações e FAQ vêm de `src/lib/productCopy.ts` por categoria (rascunho, sem valores técnicos inventados); trocar por texto específico quando chegar o catálogo.
 - v97 TÍTULOS: `SectionTitle` agora é 32/38/45px (antes 34/44/56). O mesmo tamanho vale para os h2 de bloco (Quem somos/Valores, blocos das páginas-mãe). Descrição do título: largura máx. 680px (2 linhas). Ícones laterais (aside, ex. segmentos) alinhados embaixo, junto dos cards. Hero da home NÃO mexer. Título do Outsourcing: manter.
 - v95 REGRA DE MARGEM (site todo, home e internas): o conteúdo NÃO fica colado na borda. `--cm-gx` (globals.css) = max(clamp(15px,3vw,40px), (100vw − 1340px)/2): conteúdo com ~1340px centralizado (alvo do Marcos: a 1920px as laterais ficam ~293px, ~15% de cada lado), alinhado perto da margem do menu (pílula de 1180px). `.cm-container` usa `padding-inline: var(--cm-gx)`; carrosséis/botões que precisam da margem usam `var(--cm-gx)` (não repetir clamp com 4.1vw). Só imagens/fundos/carrosséis sangram até a borda. Header compacto ainda usa 4.1vw (pílula).
 - v94 REGRA PARA O SITE TODO: NÃO usar breadcrumb ("Home / Equipamentos / …") em nenhuma página, nem no topo dos banners. Listagem de produtos: 4 cards por linha (xl), compactos.
@@ -54,7 +56,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v97.
+- Última versão entregue: v98.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

@@ -1,20 +1,17 @@
 import { CtaBand } from "./CtaBand";
-import { HubHero } from "./HubHero";
 import { wa } from "@/components/sections/data";
-import { FAMILIES, categoriesOf, productsOf, type Family } from "@/lib/catalog";
+import { categoriesOf, productsOf, type Family } from "@/lib/catalog";
 
 /** Página-mãe de Equipamentos ou Insumos: abertura com texto que troca e um bloco grande por categoria (estilo Apple). */
 export function CatalogHub({ family }: { family: Family }) {
-  const f = FAMILIES[family];
   const cats = categoriesOf(family);
   return (
     <>
-      <HubHero title={f.name} description={f.description} items={cats.map((c) => ({ label: c.name, image: c.image }))} />
-      <section id="categorias" className="scroll-mt-4 space-y-3 bg-cm-muted p-3 lg:space-y-4 lg:p-4">
+      <section id="categorias" className="space-y-3 bg-cm-muted px-0 pb-3 pt-[84px] lg:space-y-3 lg:pt-[92px]">
         {cats.map((c) => {
           const n = productsOf(c.slug).length;
           return (
-            <article key={c.slug} id={c.slug} data-reveal className="scroll-mt-24 overflow-hidden rounded-[28px] bg-white text-center">
+            <article key={c.slug} id={c.slug} data-reveal className="scroll-mt-24 overflow-hidden bg-white text-center">
               <div className="px-6 pt-10 lg:pt-12">
                 <h2 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[38px] lg:text-[45px]">
                   <span className="text-cm-green-dark">{c.name.split(" ")[0]}</span>

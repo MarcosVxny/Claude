@@ -616,3 +616,5 @@
 
 /* Páginas internas: margens laterais menores que as da home */
 
+
+@keyframes cm-gal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
