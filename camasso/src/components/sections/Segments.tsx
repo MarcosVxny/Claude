@@ -117,7 +117,7 @@ export function Segments() {
         <button
           aria-label={paused ? "Retomar rotação" : "Pausar rotação"}
           onClick={() => setPaused((p) => !p)}
-          className="absolute right-[clamp(15px,4.1vw,78px)] flex size-9 items-center justify-center rounded-full bg-cm-dark/10 text-cm-dark transition-colors hover:bg-cm-dark/20"
+          className="absolute right-[var(--cm-gx)] flex size-9 items-center justify-center rounded-full bg-cm-dark/10 text-cm-dark transition-colors hover:bg-cm-dark/20"
         >
           {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
         </button>

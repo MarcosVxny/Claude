@@ -137,7 +137,7 @@ export function Hero() {
         type="button"
         aria-label={paused ? "Retomar vídeo" : "Pausar vídeo"}
         onClick={toggle}
-        className="absolute right-[clamp(15px,4.1vw,78px)] top-24 flex size-9 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition-colors hover:bg-white/10"
+        className="absolute right-[var(--cm-gx)] top-24 flex size-9 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition-colors hover:bg-white/10"
       >
         {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
       </button>
