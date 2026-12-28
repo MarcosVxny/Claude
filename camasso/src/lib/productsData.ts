@@ -6,6 +6,7 @@
  * da GI-2408T, também omitidos.
  */
 import type { Product } from "./catalog";
+import { GALLERY } from "./productImages";
 
 const P = "/img/produtos";
 const C = "Camasso";
@@ -564,7 +565,7 @@ const EXTRA: Record<string, { segmentos: string[]; mercados: string[]; catalogos
   "tela-interativa-43": { segmentos: [SEG.hosp, SEG.edu, SEG.var], mercados: ["Clínicas e consultórios", "Escolas e salas de aula", "Recepção e atendimento", "Varejo e comunicação digital"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-tela-43.pdf" }] },
   "tela-interativa-4k-65-75-86": { segmentos: [SEG.edu, SEG.hosp, SEG.var], mercados: ["Empresas e salas de reunião corporativas", "Instituições de ensino e universidades", "Centros de treinamento", "Hospitais e centros médicos", "Varejo e comunicação digital"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-tela-grande.pdf" }] },
 };
-export const PRODUCTS: Product[] = RAW.map((raw) => ({ ...raw, ...EXTRA[raw.slug] })).map((p) =>
+export const PRODUCTS: Product[] = RAW.map((raw) => ({ ...raw, ...EXTRA[raw.slug], ...(GALLERY[raw.slug] ? { gallery: GALLERY[raw.slug], image: GALLERY[raw.slug][0] } : {}) })).map((p) =>
   INSUMOS.has(p.category)
     ? p
     : {

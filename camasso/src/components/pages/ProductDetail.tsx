@@ -19,7 +19,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   // Rascunho: até chegarem as fotos reais (4 por produto), completa a galeria com imagens da mesma categoria.
   const images = Array.from(new Set([product.image, ...PRODUCTS.filter((p) => p.category === category.slug).map((p) => p.image), category.image]));
   while (images.length < 4) images.push(product.image);
-  const gallery = images.slice(0, 4);
+  const gallery = product.gallery ?? images.slice(0, 4);
   const segs = (product.segmentos ?? copy.segments).map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
   const cta = wa(`Olá! Quero contratar ${isEquip ? "outsourcing d" : ""}${isEquip ? "o equipamento" : "o produto"} ${product.name}.`);
   const catalogos = product.catalogos ?? [];

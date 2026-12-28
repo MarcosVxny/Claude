@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **Imagens de produto (v103)**: galeria de 4 fotos por produto em `public/img/p/<slug>-N.webp` (mapa em `src/lib/productImages.ts`, gerado das pastas que o Marcos enviou: equipamentos = fundo branco 1-capa/2-frontal/3-funcao/4-extra); banners das abas em `public/img/banners/` (impressoras, totens, pdvs, telas). Sem fotos ainda: Soft, Cartucho, Ribbons, banner Notebooks (aguardando modelo). Novos zips de imagem: converter p/ webp ≤1200px e atualizar o mapa.
 - **Pulseiras (v102)**: cards separados Premium Adulto / Infantil / Neonatal (tipos "Infantil" e "Neonatal" no filtro). Premium, Cartucho e DIA = só hospitalar; Soft e as de classificação (rolo/folha) atendem vários segmentos (hospitalar, eventos/festivais/shows, parques/piscinas/controle de acesso, indústria-visitantes). Durabilidade x custo: folha dura menos e custa bem menos; rolo dura mais e custa mais. A categoria tem o guia "Qual pulseira escolher?" (`PulseiraGuide.tsx`).
 - **Catálogos PDF são a fonte central (v101)**: dados de produto em `src/lib/productsData.ts` vêm dos 22 catálogos validados (PDFs em `public/catalogos/`, botão "Baixar catálogo" abre em nova aba). Cada produto tem `mercados` (literal do catálogo), `segmentos` (nichos com foto) e `catalogos`. Campos claramente errados no catálogo ficam de fora e são avisados ao Marcos (GS-2208D: resolução/velocidade/largura/vida útil da tela). Produto de unitarização é UM (embalagem), com compatibilidade Opuspac/SisnacMed/Mea Modul.
 - **SEO/AEO (v101, ideias das skills marketing-engineering)**: página de produto leva JSON-LD (Product sem marca/fabricante em equipamentos, FAQPage, BreadcrumbList); `robots.txt` e `sitemap.xml` gerados; FAQ gerado do catálogo; fase 2 = auditoria de URLs/redirecionamentos contra o site oficial antigo (comparar informação com o catálogo).
@@ -62,7 +63,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v102.
+- Última versão entregue: v103.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

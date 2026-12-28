@@ -22,6 +22,8 @@ export type Product = {
   specs: [string, string][];
   /** Tabelas adicionais da ficha técnica (modelos, hardware, dimensões…), vindas do catálogo em PDF */
   groups?: { title: string; rows: [string, string][] }[];
+  /** Galeria de fotos (4) */
+  gallery?: string[];
   /** Segmentos (slugs) em que o produto opera ("Nichos") */
   segmentos?: string[];
   /** "Mercados atendidos" literais do catálogo */
@@ -113,7 +115,7 @@ export const CATEGORIES: Category[] = [
     slug: "impressoras-termicas",
     name: "Impressoras térmicas",
     intro: "Impressoras térmicas para etiquetas, pulseiras e cupons, em comodato, com manutenção e suporte técnico nacional.",
-    image: `${P}/impressora-de-etiqueta.jpg`,
+    image: "/img/banners/impressoras.webp",
     linhas: ["Desktop", "Industrial", "Pulseira", "Cupom"],
     marcas: ["Camasso"],
     headline: "Impressoras térmicas em comodato, sem custo de aquisição.",
@@ -124,7 +126,7 @@ export const CATEGORIES: Category[] = [
     slug: "totens",
     name: "Totens de autoatendimento",
     intro: "Totens interativos para varejo, saúde e serviços públicos, com tela touch e conectividade completa.",
-    image: `${P}/totem-pro.jpg`,
+    image: "/img/banners/totens.webp",
     linhas: ["Pro", "Smart"],
     marcas: ["Camasso"],
     headline: "Autoatendimento que acelera a fila.",
@@ -135,7 +137,7 @@ export const CATEGORIES: Category[] = [
     slug: "pdvs",
     name: "PDVs",
     intro: "Terminais de ponto de venda com tela touch e Android, em comodato, para varejo, supermercados e farmácias.",
-    image: `${P}/pdv-hd780pro.jpg`,
+    image: "/img/banners/pdvs.webp",
     linhas: ["HD-780Pro", "HD-280F"],
     marcas: ["Camasso"],
     headline: "Ponto de venda rápido e confiável.",
@@ -146,7 +148,7 @@ export const CATEGORIES: Category[] = [
     slug: "telas-interativas",
     name: "Telas interativas",
     intro: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
-    image: `${P}/tela-interativa-43.jpg`,
+    image: "/img/banners/telas.webp",
     linhas: ['43"', '65" a 86"'],
     marcas: ["Camasso"],
     headline: "Telas 4K para reunir, treinar e ensinar.",
