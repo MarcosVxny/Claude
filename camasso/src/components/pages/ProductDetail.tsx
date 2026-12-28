@@ -6,6 +6,27 @@ import { SpecTable } from "./SpecTable";
 import { wa } from "@/components/sections/data";
 import { PRODUCTS, productsOf, segmentBy, type Category, type Family, type Product } from "@/lib/catalog";
 import { copyFor } from "@/lib/productCopy";
+import { productFaq } from "@/lib/productFaq";
+
+const CATALOGOS: Record<string, string> = {
+  pulseiras: "premium-hospitalar",
+  etiquetas: "etiquetas-termicas",
+  ribbons: "etiquetas-termicas",
+  unitarizacao: "unitarizacao",
+  "impressoras-termicas": "impressoras-termicas",
+  totens: "totem-pro",
+  pdvs: "pdvs-ponto-de-venda",
+  "telas-interativas": "tela-interativa",
+};
+const CAT_PRODUTO: Record<string, string> = {
+  "pulseira-soft": "pulseira-soft-hospitalar",
+  "pulseira-cartucho": "pulseira-cartucho-hospitalar",
+  "pulseira-classificacao-em-rolo": "pulseira-classificacao-risco-rolo",
+  "pulseira-em-folhas": "pulseira-em-folhas-hospitalar",
+  "pulseira-pronto-atendimento": "pulseira-pronto-atendimento",
+  "totem-smart": "totem-smart",
+};
+
 
 const H2 = "text-[26px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark sm:text-[32px]";
 const CARD = "rounded-[18px] border border-black/10 bg-white";
@@ -21,21 +42,21 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   const gallery = images.slice(0, 4);
   const segs = copy.segments.map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
   const cta = wa(`Olá! Quero contratar ${isEquip ? "outsourcing d" : ""}${isEquip ? "o equipamento" : "o produto"} ${product.name} da Camasso.`);
-  const catalogo = wa(`Olá! Gostaria de receber o catálogo da Camasso (${product.name}).`);
+  const catalogo = `/catalogos/catalogo-${CAT_PRODUTO[product.slug] ?? CATALOGOS[category.slug]}-camasso.pdf`;
 
   return (
     <>
       <section className="pt-[100px] lg:pt-[112px]">
-        <div className="cm-container grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+        <div className="cm-container grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
           <ProductGallery images={gallery} alt={product.name} />
-          <div>
+          <div className="flex flex-col">
             <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-cm-dark sm:text-[38px]">{product.name}</h1>
             <p className="mt-4 text-pretty text-[16px] leading-[26px] text-cm-text">{product.description}</p>
             <a href="#especificacoes" className="mt-2 inline-block text-[14px] font-medium text-cm-dark underline underline-offset-4">
               Exibir mais
             </a>
-            <h2 className="mt-7 text-[13px] font-medium text-cm-text">Características</h2>
-            <ul className="mt-3 space-y-2.5">
+            <h2 className="mt-9 text-[13px] font-medium text-cm-text">Características</h2>
+            <ul className="mt-4 space-y-4">
               {product.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2.5 text-[15px] leading-[22px] text-cm-dark">
                   <Check size={16} className="mt-[3px] shrink-0 text-cm-dark" />
@@ -43,7 +64,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
                 </li>
               ))}
             </ul>
-            <a href={cta} className="cm-btn cm-btn-primary mt-8">
+            <a href={cta} className="cm-btn cm-btn-primary mt-10 self-start lg:mt-auto">
               {isEquip ? "Quero contratar outsourcing" : "Quero este produto"}
             </a>
           </div>
@@ -53,8 +74,8 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       {segs.length > 0 && (
         <section className="pt-[clamp(40px,5vw,72px)]">
           <div className="cm-container">
-            <h2 className={H2}>Seu projeto começa aqui</h2>
-            <p className="mt-2 text-[15px] text-cm-text">Veja onde {product.name} é usado e escolha o segmento da sua operação.</p>
+            <h2 className={H2}>Nichos que este produto atende</h2>
+            <p className="mt-2 text-[15px] text-cm-text">Segmentos em que {product.name} opera. Escolha o da sua operação.</p>
             <ul className={`mt-5 grid gap-3 sm:grid-cols-2 ${segs.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {segs.map((s) => (
                 <li key={s.slug}>
@@ -77,21 +98,17 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       <section className="pt-[clamp(40px,5vw,72px)]">
         <div className="cm-container">
           <h2 className={H2}>Configuração</h2>
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
+          <dl className={`${CARD} mt-5 divide-y divide-black/5 px-6`}>
             {(product.config ?? copy.config).map((c) => (
-              <div key={c.title} className={`${CARD} p-5`}>
-                <h3 className="text-[17px] font-semibold text-cm-dark">{c.title}</h3>
-                <p className="mt-1 text-[14px] text-cm-text">{c.desc}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {c.options.map((o) => (
-                    <li key={o} className="rounded-[10px] border border-black/10 px-3.5 py-2 text-[14.5px] font-medium text-cm-dark">
-                      {o}
-                    </li>
-                  ))}
-                </ul>
+              <div key={c.title} className="grid gap-1 py-5 sm:grid-cols-[minmax(220px,0.45fr)_1fr] sm:gap-8">
+                <dt>
+                  <span className="block text-[17px] font-semibold text-cm-dark">{c.title}</span>
+                  <span className="mt-0.5 block text-[14px] text-cm-text">{c.desc}</span>
+                </dt>
+                <dd className="self-center text-[16px] font-medium leading-[26px] text-cm-dark">{c.options.join("  ·  ")}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -109,11 +126,10 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           <h2 className={H2}>Recursos</h2>
           <div className={`${CARD} mt-5 max-w-[620px] p-5`}>
             <h3 className="text-[17px] font-semibold text-cm-dark">Catálogo</h3>
-            <p className="mt-1 text-[14px] text-cm-text">Peça o catálogo atualizado com as especificações completas de {product.name}.</p>
-            <a href={catalogo} className="cm-btn cm-btn-outline mt-4 gap-2">
+            <p className="mt-1 text-[14px] text-cm-text">Catálogo em PDF com as especificações completas de {product.name}.</p>
+            <a href={catalogo} target="_blank" rel="noopener" className="cm-btn cm-btn-outline mt-4 gap-2">
               <Download size={18} /> Baixar catálogo
             </a>
-            <p className="mt-4 rounded-[10px] bg-[#fff3d6] px-4 py-3 text-[13.5px] leading-[20px] text-cm-dark">O catálogo é enviado pelo WhatsApp pela nossa equipe.</p>
           </div>
         </div>
       </section>
@@ -123,7 +139,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           <h2 className={H2}>Especificações do produto</h2>
           <div className="mt-6">
             <ProductTabs
-              faq={copy.faq(product.name)}
+              faq={productFaq(product, isEquip)}
               description={
                 <div className="space-y-5">
                   <p className="text-[17px] leading-[28px] text-cm-text">{product.description}</p>

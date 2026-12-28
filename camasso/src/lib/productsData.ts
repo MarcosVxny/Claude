@@ -28,7 +28,7 @@ const bracelet = (name: string, p: Partial<Product> & Pick<Product, "slug" | "sh
   ...p,
 });
 
-export const PRODUCTS: Product[] = [
+const RAW: Product[] = [
   // ================= PULSEIRAS =================
   bracelet(
     "Pulseira Premium",
@@ -476,3 +476,16 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+
+const INSUMOS = new Set(["pulseiras", "etiquetas", "ribbons", "unitarizacao"]);
+/** Regra: a Camasso NÃO é fabricante de equipamentos — nada de fabricante/fornecedor/marca Camasso neles. Só insumos mostram "Camasso". */
+export const PRODUCTS: Product[] = RAW.map((p) =>
+  INSUMOS.has(p.category)
+    ? p
+    : {
+        ...p,
+        marca: undefined,
+        description: p.description.replace(/ da Camasso/g, ""),
+        specs: p.specs.filter(([k]) => k !== "Fabricante" && k !== "Fornecedor"),
+      },
+);
