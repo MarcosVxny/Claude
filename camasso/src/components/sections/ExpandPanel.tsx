@@ -8,11 +8,13 @@ import { useEffect, useRef, type ReactNode } from "react";
 export function ExpandPanel({ intro, children }: { intro: ReactNode; children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = wrap.current;
     const pn = panel.current;
-    if (!el || !pn) return;
+    const ti = title.current;
+    if (!el || !pn || !ti) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let last = -1;
@@ -23,6 +25,8 @@ export function ExpandPanel({ intro, children }: { intro: ReactNode; children: R
       if (k !== last) {
         last = k;
         pn.style.setProperty("--k", String(k));
+        ti.style.setProperty("--k", String(k));
+        el.toggleAttribute("data-open", k > 0.9);
       }
     };
     const onScroll = () => {
@@ -60,7 +64,7 @@ export function ExpandPanel({ intro, children }: { intro: ReactNode; children: R
       <div className="cm-expand-content">
         {/* O título já aparece dentro do card, antes de ele expandir, e fica fixo até a expansão terminar */}
         <div className="cm-expand-intro">
-          <div className="cm-expand-title">{intro}</div>
+          <div ref={title} className="cm-expand-title">{intro}</div>
         </div>
         {children}
       </div>

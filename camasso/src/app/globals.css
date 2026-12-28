@@ -586,6 +586,13 @@
 }
 .cm-expand-content { position: relative; z-index: 1; margin-top: -100vh; }
 .cm-expand-intro { height: 180vh; }
+/* O resto do Quem somos sobe para perto do título e só aparece quando o card terminou de expandir */
+.cm-expand-intro + .cm-section {
+  margin-top: calc(-70vh + 175px - clamp(64px, 7vw, 112px));
+  transition: opacity 0.5s ease;
+}
+.cm-expand:not([data-open]) .cm-expand-intro + .cm-section { opacity: 0; pointer-events: none; }
+.cm-expand-title { --k: 0; transform: translate3d(0, calc(var(--k) * -20vh), 0); }
 .cm-expand-title { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 20px; }
 @media (max-aspect-ratio: 1/1) { .cm-expand { --s: 0.92; } }
 
