@@ -18,7 +18,8 @@ export function PageHero({
 }) {
   return (
     <section className="cm-page-hero relative isolate overflow-hidden bg-[#012a27] pb-14 pt-[140px] text-white lg:pb-20 lg:pt-[170px]">
-      {image && <img src={image} alt="" className="absolute inset-0 -z-20 size-full object-cover opacity-35" />}
+      {image && <img src={image} alt="" className="absolute inset-0 -z-20 size-full scale-105 object-cover blur-[4px]" />}
+      {image && <div aria-hidden className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(1,42,39,.92)_0%,rgba(1,42,39,.78)_45%,rgba(1,42,39,.45)_100%)]" />}
       <div aria-hidden className="cm-page-hero-bg absolute inset-0 -z-10" />
       <div className="cm-container">
                 <h1 className="max-w-[900px] text-[38px] font-semibold leading-[1.05] tracking-[-0.025em] sm:text-[50px] lg:text-[64px]">{title}</h1>

@@ -14,7 +14,7 @@ const POSTS = [
 
 export function Blog() {
   return (
-    <section id="blog" className="cm-section bg-cm-muted">
+    <section id="blog" className="cm-section">
       <SectionTitle
         lead="Blog."
         rest="Conteúdo para a sua operação."

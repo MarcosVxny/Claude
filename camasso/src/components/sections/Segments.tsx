@@ -55,7 +55,7 @@ export function Segments() {
   }, [i, paused, max]);
 
   return (
-    <section id="segmentos" className="cm-section overflow-hidden bg-cm-muted">
+    <section id="segmentos" className="cm-section overflow-hidden">
       <SectionTitle
         aside={<SegmentIcons />}
         lead="Segmentos."

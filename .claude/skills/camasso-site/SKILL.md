@@ -17,6 +17,12 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- **v119**:
+  - **Contato = SEMPRE o formulário.** Nada de botão direto para WhatsApp nas páginas (WhatsApp só no rodapé). Botão do menu: "Entrar em contato" → `#contato`; se a página não tiver formulário, o Header manda para `/#contato`. `CtaBand` agora renderiza o `ContactForm` (fim de categorias, hubs, Quem somos, Certificações); página de produto termina com `ContactForm` e o botão "Quero contratar outsourcing" leva a `#contato`.
+  - **Grid no site todo**: o grid fica no `<body>`; seções não devem ter fundo próprio inteiro (tirados `bg-cm-muted`/`bg-white` de Segmentos, Blog, formulário, CatalogHub, SegmentPage).
+  - **Categorias (Equipamentos/Insumos)**: o hero verde mostra o banner da categoria (`photo`) com blur 4px e degradê verde da esquerda.
+  - **Home**: os cards de outsourcing usam o `ExpandCards` com as fotos dos banners; o "Como funciona" é o mesmo `StepsTimeline` da página de Outsourcing ("Do primeiro contato à operação assistida.").
+  - **Bug evitado**: nunca colocar `data-reveal` num elemento cuja `className` muda com estado do React (o React apaga o `is-in` e o card some). Pôr o reveal num filho com classe fixa.
 - **v118 (pedidos do Marcos, valem para o site TODO)**:
   - **Proibido "tag" com ponto acima de títulos** (pílula tipo "• OUTSOURCING CAMASSO", "• SETORES QUE ATENDEMOS"): "parece site feito por IA". Removidas da página de Outsourcing, das páginas de segmento e dos blocos de foto de Equipamentos/Insumos. Não criar mais.
   - **Outsourcing só no estado de São Paulo** (o suporte técnico é local). Insumos e venda de equipamentos: entrega em todo o Brasil. Nunca escrever "suporte em todo o Brasil/nacional" para outsourcing/comodato (textos corrigidos em data.ts, catalog.ts, productCopy, productFaq, segmentPages, HowItWorks, About, OutsourcingAnimation, Outsourcing).
@@ -84,7 +90,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/`, `/blog/` (Conteúdos hoje aponta para `#blog` da home), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v118.
+- Última versão entregue: v119.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

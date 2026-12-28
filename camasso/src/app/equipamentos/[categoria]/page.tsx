@@ -19,14 +19,14 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
   if (!c) notFound();
   return (
     <PageShell>
-      <PageHero title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.equipamentos.name, href: "/equipamentos/" }, { label: c.name }]} />
+      <PageHero image={c.photo ?? c.image} title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.equipamentos.name, href: "/equipamentos/" }, { label: c.name }]} />
       <CategoryListing
         family="equipamentos"
         category={c}
         products={productsOf(c.slug)}
         siblings={categoriesOf("equipamentos").map((s) => ({ slug: s.slug, name: s.name }))}
       />
-      <CtaBand />
+      <CtaBand origem={`categoria-${c.slug}`} tipo="outsourcing" />
     </PageShell>
   );
 }

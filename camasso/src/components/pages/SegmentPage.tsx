@@ -6,7 +6,6 @@ import { PageHero } from "./PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { DIFERENCIAIS, SEGMENT_CONTENT, SUSTENTABILIDADE, type IconKey } from "@/lib/segmentPages";
 import { SectionTitle } from "@/components/sections/SectionTitle";
-import { wa } from "@/components/sections/data";
 import { SEGMENT_LIST } from "@/lib/catalog";
 
 type Seg = (typeof SEGMENT_LIST)[number];
@@ -37,7 +36,6 @@ function Heading({ title, text, light = false }: { title: string; text?: string;
 export function SegmentPage({ seg }: { seg: Seg }) {
   const c = SEGMENT_CONTENT[seg.slug];
   const others = SEGMENT_LIST.filter((s) => s.slug !== seg.slug);
-  const msg = `Olá! Quero saber o que a Camasso oferece para o segmento ${seg.title}.`;
   return (
     <>
       {/* Hero: foto do segmento à direita, texto sobre o verde escuro */}
@@ -51,9 +49,6 @@ export function SegmentPage({ seg }: { seg: Seg }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contato" className="cm-btn !bg-cm-green !text-cm-footer">
                 Fale com nossos especialistas <ArrowRight size={18} />
-              </a>
-              <a href={wa(msg)} className="cm-btn border border-white/40 !bg-transparent !text-white hover:!bg-white/10">
-                Falar no WhatsApp
               </a>
             </div>
           </div>
@@ -136,7 +131,7 @@ export function SegmentPage({ seg }: { seg: Seg }) {
       </section>
 
       {/* Diferenciais */}
-      <section className="bg-white py-[clamp(56px,7vw,110px)]">
+      <section className="py-[clamp(56px,7vw,110px)]">
         <Heading title="Diferenciais Camasso" text="Cuidamos dos equipamentos e dos insumos para você investir no crescimento do seu negócio." />
         <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4" data-reveal>
           {DIFERENCIAIS.map((d) => {

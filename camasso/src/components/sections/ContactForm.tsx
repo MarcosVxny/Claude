@@ -88,7 +88,7 @@ export function ContactForm({ heading, intro, origem = "site-home", defaultTipo 
   const link = "font-medium text-cm-green-dark underline decoration-cm-green/50 underline-offset-4 hover:decoration-cm-green";
 
   return (
-    <section id="contato" className="bg-cm-muted py-[clamp(56px,7vw,110px)]">
+    <section id="contato" className="scroll-mt-20 py-[clamp(56px,7vw,110px)]">
       <div className="cm-container">
         <div data-reveal className="rounded-[26px] border border-black/10 bg-white/50 p-2.5 sm:p-3.5">
           <div className="rounded-[18px] bg-white px-5 py-12 shadow-[0_2px_14px_rgba(6,31,30,0.05)] sm:px-10 lg:py-16">

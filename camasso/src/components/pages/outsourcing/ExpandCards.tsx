@@ -19,11 +19,10 @@ export function ExpandCards({ items }: { items: ExpandItem[] }) {
         return (
           <li
             key={it.name}
-            data-reveal="card"
-            style={{ ["--d" as string]: `${k * 90}ms` }}
             onMouseEnter={() => setA(k)}
             className={`group relative h-[240px] overflow-hidden rounded-[24px] bg-[#0b3a35] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] lg:h-auto ${on ? "lg:flex-[5]" : "lg:flex-1"}`}
           >
+            <div data-reveal="card" style={{ ["--d" as string]: `${k * 90}ms` }} className="absolute inset-0">
             <a href={it.href} onFocus={() => setA(k)} className="absolute inset-0 block outline-none">
               <img src={it.image} alt="" loading="lazy" className={`absolute inset-0 size-full object-cover object-[70%_center] transition-[opacity,filter] duration-700 ${on ? "opacity-100" : "lg:opacity-45 lg:grayscale-[40%]"}`} />
               <span aria-hidden className={`absolute inset-0 bg-gradient-to-t from-[#061f1e]/90 via-[#061f1e]/25 to-transparent transition-opacity duration-500 ${on ? "" : "lg:bg-[#061f1e]/55"}`} />
@@ -46,6 +45,7 @@ export function ExpandCards({ items }: { items: ExpandItem[] }) {
                 </span>
               </span>
             </a>
+            </div>
           </li>
         );
       })}

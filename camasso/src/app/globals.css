@@ -621,7 +621,9 @@
 
 /* ---------- v118: grid da home no site todo + animações das páginas internas ---------- */
 /* O mesmo grid de linhas da home vale para todas as páginas internas (fundo claro) e para as faixas escuras (.cm-grid-w). */
-.cm-interior { background-color: #f4f8f6; background-image: var(--grid-dark); background-size: 64px 64px; }
+/* v119: o grid fica no <body>, então aparece em toda seção sem fundo próprio (home e páginas internas). */
+body { background-image: var(--grid-dark); background-size: 64px 64px; background-position: center top; }
+.cm-interior { background-color: transparent; }
 .cm-grid-w { background-image: var(--grid-white); background-size: 64px 64px; }
 
 /* Ícones vivos da plataforma NDD */

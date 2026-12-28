@@ -351,7 +351,7 @@ export const FAQ = [
   },
   {
     q: "Onde comprar?",
-    a: "As compras são feitas a partir da personalização de necessidades feita pelos nossos analistas. Você pode solicitar via WhatsApp.",
+    a: "As compras são feitas a partir da personalização de necessidades feita pelos nossos analistas. Você pode solicitar pelo formulário de contato.",
   },
   {
     q: "Como funciona a locação de impressoras?",

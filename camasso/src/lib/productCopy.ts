@@ -44,7 +44,7 @@ const equip = (name: string, uso: string, escolha: string[], insumo: string): Bl
   },
   {
     h: "Pronto para contratar",
-    p: ["Fale com a nossa equipe pelo WhatsApp ou pelo formulário do site. Conte o volume e o tipo de operação e a Camasso monta a proposta de outsourcing com o equipamento e os insumos ideais."],
+    p: ["Preencha o formulário no fim desta página. Conte o volume e o tipo de operação e a Camasso monta a proposta de outsourcing com o equipamento e os insumos ideais."],
   },
 ];
 
@@ -67,8 +67,8 @@ const faqBase = (name: string, tipo: "equip" | "insumo") => [
   {
     q: `Como contratar ${name}?`,
     a: tipo === "equip"
-      ? "Pelo botão “Quero contratar outsourcing” desta página, pelo WhatsApp ou pelo formulário do site. A nossa equipe entende a operação e envia a proposta."
-      : "Pelo botão desta página, pelo WhatsApp ou pelo formulário do site. A nossa equipe confirma medidas e quantidades e envia a proposta.",
+      ? "Pelo botão “Quero contratar outsourcing” desta página ou pelo formulário no fim da página. A nossa equipe entende a operação e envia a proposta."
+      : "Pelo botão desta página ou pelo formulário no fim da página. A nossa equipe confirma medidas e quantidades e envia a proposta.",
   },
   {
     q: "A Camasso atende todo o Brasil?",
@@ -76,7 +76,7 @@ const faqBase = (name: string, tipo: "equip" | "insumo") => [
   },
   {
     q: "Posso receber o catálogo?",
-    a: "Pode. Use o botão “Ver catálogo” para pedir o catálogo atualizado pelo WhatsApp.",
+    a: "Pode. Use o botão “Ver catálogo” para abrir o catálogo em PDF ou peça o atualizado pelo formulário no fim da página.",
   },
   tipo === "equip"
     ? { q: "O que está incluído no outsourcing?", a: "Equipamento em comodato, manutenção preventiva e corretiva, substituição de peças e equipamentos e suporte técnico, no estado de São Paulo." }

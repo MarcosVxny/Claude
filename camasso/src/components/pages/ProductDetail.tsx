@@ -4,7 +4,7 @@ import { ProductGallery } from "./ProductGallery";
 import { COVER } from "@/lib/productImages";
 import { ProductTabs } from "./ProductTabs";
 import { SpecTable } from "./SpecTable";
-import { wa } from "@/components/sections/data";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { PRODUCTS, productsOf, segmentBy, type Category, type Family, type Product } from "@/lib/catalog";
 import { copyFor } from "@/lib/productCopy";
 import { productFaq } from "@/lib/productFaq";
@@ -20,7 +20,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   // Nunca misturar fotos de outros produtos: sem galeria própria, mostra só a foto do próprio produto.
   const gallery = product.gallery ?? [product.image];
   const segs = (product.segmentos ?? copy.segments).map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
-  const cta = wa(`Olá! Quero contratar ${isEquip ? "outsourcing d" : ""}${isEquip ? "o equipamento" : "o produto"} ${product.name}.`);
+  const cta = "#contato";
   const catalogos = product.catalogos ?? [];
   const faq = productFaq(product, isEquip);
   const base = "https://www.camasso.com.br";
@@ -227,6 +227,12 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           </div>
         </section>
       )}
+      <ContactForm
+        heading={isEquip ? `Quer ${product.name} na sua operação?` : `Quer receber ${product.name}?`}
+        intro={isEquip ? "Conte como é a sua operação e um especialista monta uma proposta de outsourcing. Outsourcing atendido no estado de São Paulo." : "Conte o que você precisa e um especialista envia a proposta. Entregamos em todo o Brasil."}
+        origem={`produto-${product.slug}`}
+        defaultTipo={isEquip ? "outsourcing" : "insumos"}
+      />
     </>
   );
 }

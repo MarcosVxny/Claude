@@ -1,5 +1,4 @@
 import { CtaBand } from "./CtaBand";
-import { wa } from "@/components/sections/data";
 import { categoriesOf, productsOf, type Family } from "@/lib/catalog";
 
 /** Página-mãe de Equipamentos ou Insumos: abertura com texto que troca e um bloco grande por categoria (estilo Apple). */
@@ -7,7 +6,7 @@ export function CatalogHub({ family }: { family: Family }) {
   const cats = categoriesOf(family);
   return (
     <>
-      <section id="categorias" className={`space-y-3 bg-cm-muted px-0 pb-3 lg:space-y-3 ${cats[0]?.banner || cats[0]?.photo ? "" : "pt-[84px] lg:pt-[92px]"}`}>
+      <section id="categorias" className={`space-y-3 px-0 pb-3 lg:space-y-3 ${cats[0]?.banner || cats[0]?.photo ? "" : "pt-[84px] lg:pt-[92px]"}`}>
         {cats.map((c, idx) => {
           const n = productsOf(c.slug).length;
           const title = (
@@ -21,7 +20,7 @@ export function CatalogHub({ family }: { family: Family }) {
               <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary whitespace-nowrap">
                 {n > 0 ? "Ver produtos" : "Saiba mais"}
               </a>
-              <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className="cm-btn cm-btn-outline whitespace-nowrap bg-white/80">
+              <a href="#contato" className="cm-btn cm-btn-outline whitespace-nowrap bg-white/80">
                 Falar com especialista
               </a>
             </div>
@@ -49,7 +48,7 @@ export function CatalogHub({ family }: { family: Family }) {
                     )}
                     <div className="mt-6 flex flex-nowrap items-center gap-2 md:gap-3">
                       <a href={`/${family}/${c.slug}/`} className="cm-btn cm-btn-primary whitespace-nowrap max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">{n > 0 ? "Ver produtos" : "Saiba mais"}</a>
-                      <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className="cm-btn cm-btn-outline whitespace-nowrap bg-white/80 max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">Falar com especialista</a>
+                      <a href="#contato" className="cm-btn cm-btn-outline whitespace-nowrap bg-white/80 max-md:min-h-[44px] max-md:px-5 max-md:py-3 max-md:text-[14px]">Falar com especialista</a>
                     </div>
                   </div>
                 </div>
@@ -85,7 +84,7 @@ export function CatalogHub({ family }: { family: Family }) {
                   <p className="mx-auto mt-2 max-w-[340px] text-balance text-[17px] leading-[24px] text-cm-text">{c.headline}</p>
                   <div className="mt-5 flex flex-nowrap items-center justify-center gap-2">
                     <a href={`/${family}/${c.slug}/`} className={`cm-btn cm-btn-primary whitespace-nowrap ${btn}`}>{n > 0 ? "Ver produtos" : "Saiba mais"}</a>
-                    <a href={wa(`Olá! Quero saber mais sobre ${c.name} da Camasso.`)} className={`cm-btn cm-btn-outline whitespace-nowrap bg-white/80 ${btn}`}>Falar com especialista</a>
+                    <a href="#contato" className={`cm-btn cm-btn-outline whitespace-nowrap bg-white/80 ${btn}`}>Falar com especialista</a>
                   </div>
                 </div>
                 <div className={`absolute inset-0 hidden md:flex ${box} ${first ? "pt-[92px]" : ""}`}>

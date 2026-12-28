@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { LINKS, WA_DEFAULT } from "./data";
+import { LINKS } from "./data";
 import { MENU, type MenuLink } from "@/lib/catalog";
 
 const CONTACT_SUB: MenuLink[] = [
   { label: "Suporte", href: LINKS.suporte },
   { label: "Área do cliente", href: LINKS.areaCliente, external: true },
-  { label: "Falar no WhatsApp", href: WA_DEFAULT, external: true },
+  { label: "Entrar em contato", href: "#contato" },
 ];
 
 const ext = (l: MenuLink) => (l.external ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -24,6 +24,18 @@ export function Header() {
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
+  }, []);
+  // Links "#contato" levam ao formulário da página; se a página não tiver formulário, abrem o da home.
+  useEffect(() => {
+    const go = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href="#contato"]');
+      if (a && !document.getElementById("contato")) {
+        e.preventDefault();
+        location.href = "/#contato";
+      }
+    };
+    document.addEventListener("click", go);
+    return () => document.removeEventListener("click", go);
   }, []);
   // Na home, no topo: transparente sobre o vídeo (texto claro). Ao rolar, e nas outras páginas: pílula de vidro branco.
   const compact = scrolled || !home;
@@ -104,8 +116,8 @@ export function Header() {
                 </div>
               </li>
             </ul>
-            <a href={WA_DEFAULT} className="cm-btn cm-btn-primary !min-h-[44px] !px-[20px] !py-[13px] !text-[14.5px]">
-              Falar no WhatsApp
+            <a href="#contato" className="cm-btn cm-btn-primary !min-h-[44px] !px-[20px] !py-[13px] !text-[14.5px]">
+              Entrar em contato
             </a>
           </nav>
           <button
@@ -148,8 +160,8 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <a href={WA_DEFAULT} className="cm-btn cm-btn-primary mt-4 w-full">
-              Falar no WhatsApp
+            <a href="#contato" onClick={() => setOpen(false)} className="cm-btn cm-btn-primary mt-4 w-full">
+              Entrar em contato
             </a>
           </div>
         )}

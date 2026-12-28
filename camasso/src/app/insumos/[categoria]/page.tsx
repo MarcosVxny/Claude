@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
   if (!c) notFound();
   return (
     <PageShell>
-      <PageHero title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.insumos.name, href: "/insumos/" }, { label: c.name }]} />
+      <PageHero image={c.photo ?? c.image} title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.insumos.name, href: "/insumos/" }, { label: c.name }]} />
       <CategoryListing
         family="insumos"
         category={c}
@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
         siblings={categoriesOf("insumos").map((s) => ({ slug: s.slug, name: s.name }))}
       />
       {c.slug === "pulseiras" && <PulseiraGuide />}
-      <CtaBand />
+      <CtaBand origem={`categoria-${c.slug}`} tipo="insumos" />
     </PageShell>
   );
 }

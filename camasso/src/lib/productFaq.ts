@@ -9,8 +9,8 @@ export function productFaq(p: Product, isEquip: boolean): { q: string; a: string
     {
       q: `Como contratar ${n}?`,
       a: isEquip
-        ? "Pelo botão “Quero contratar outsourcing” desta página, pelo WhatsApp ou pelo formulário do site. No outsourcing, o equipamento vai em comodato, com manutenção, troca de peças e suporte técnico incluídos; também é possível comprar. A nossa equipe entende a operação e envia a proposta."
-        : "Pelo botão desta página, pelo WhatsApp ou pelo formulário do site. A nossa equipe confirma modelo, medidas, cores e quantidades e envia a proposta.",
+        ? "Pelo botão “Quero contratar outsourcing” desta página ou pelo formulário no fim da página. No outsourcing, o equipamento vai em comodato, com manutenção, troca de peças e suporte técnico incluídos; também é possível comprar. A nossa equipe entende a operação e envia a proposta."
+        : "Pelo botão desta página ou pelo formulário no fim da página. A nossa equipe confirma modelo, medidas, cores e quantidades e envia a proposta.",
     },
     { q: `O que ${n} atende?`, a: `${p.description} Destaques: ${p.highlights.join("; ")}.` },
   ];

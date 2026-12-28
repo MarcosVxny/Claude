@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { ProductCard } from "./ProductCard";
-import { COMPANY, wa } from "@/components/sections/data";
+import { COMPANY } from "@/components/sections/data";
 import type { Category, Product } from "@/lib/catalog";
 
 type Sibling = { slug: string; name: string };
@@ -77,8 +77,8 @@ export function CategoryListing({ family, category, products, siblings }: { fami
               <p className="mx-auto max-w-[520px] text-[17px] leading-[26px] text-cm-text">
                 Estamos atualizando o catálogo de {category.name.toLowerCase()}. Fale com a nossa equipe e receba as opções disponíveis para a sua operação.
               </p>
-              <a href={wa(`Olá! Quero saber mais sobre ${category.name} da Camasso.`)} className="cm-btn cm-btn-primary mt-6">
-                Falar no WhatsApp
+              <a href="#contato" className="cm-btn cm-btn-primary mt-6">
+                Entrar em contato
               </a>
               <p className="mt-4 text-[14px] text-cm-text">ou ligue para {COMPANY.phone}</p>
             </div>
