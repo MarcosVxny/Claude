@@ -97,25 +97,25 @@ export function Hero() {
         aria-hidden
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061f1e]/80 via-[#061f1e]/10 to-[#061f1e]/35" />
-      <div className="cm-container flex w-full flex-col gap-8 pb-24 lg:flex-row lg:items-end lg:justify-between lg:pb-[88px]">
+      <div className="hero-row cm-container flex w-full flex-col gap-6 pb-20 sm:gap-8 sm:pb-24 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:pb-[88px]">
         {/* Canto inferior esquerdo: título e linha de apoio */}
-        <div className="hero-cta hero-left max-w-[820px]">
-          <h1 className="text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[56px] lg:text-[72px] 2xl:text-[88px]">
+        <div className="hero-cta hero-left min-w-0 max-w-[820px]">
+          <h1 className="text-balance text-[34px] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-[52px] lg:text-[clamp(46px,4.7vw,84px)]">
             Identificação sem margem para erro.
           </h1>
-          <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.14em] text-white/80 sm:text-[13px]">
+          <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white/80 sm:mt-4 sm:text-[13px] sm:tracking-[0.14em]">
             Pulseiras, etiquetas, impressoras, PDVs e totens
           </p>
         </div>
 
         {/* Canto inferior direito: atalhos e botão */}
-        <div className="hero-cta hero-right flex flex-col items-start gap-4 lg:items-end">
-          <ul className="flex flex-wrap gap-2 lg:justify-end">
+        <div className="hero-cta hero-right flex flex-col items-start gap-3 sm:gap-4 lg:items-end lg:justify-self-end">
+          <ul className="flex flex-wrap gap-1.5 sm:gap-2 lg:justify-end">
             {TAGS.map((t) => (
               <li key={t.label}>
                 <a
                   href={t.href}
-                  className="block rounded-md border border-cm-green/70 bg-black/35 px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.1em] text-white transition-colors hover:bg-cm-green hover:text-cm-footer"
+                  className="block rounded-md border border-cm-green/70 bg-black/35 px-2.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white sm:px-3.5 sm:py-2 sm:text-[12px] sm:tracking-[0.1em] transition-colors hover:bg-cm-green hover:text-cm-footer"
                 >
                   {t.label}
                 </a>
@@ -124,10 +124,10 @@ export function Hero() {
           </ul>
           <a
             href={HERO.cta.href}
-            className="flex w-full items-center justify-between gap-10 rounded-[6px] bg-white py-2 pl-5 pr-2 text-[17px] font-medium text-cm-dark transition-shadow hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] sm:w-[340px]"
+            className="flex w-full items-center justify-between gap-10 rounded-[6px] bg-white py-1.5 pl-4 pr-1.5 text-[15px] font-medium sm:py-2 sm:pl-5 sm:pr-2 sm:text-[17px] text-cm-dark transition-shadow hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)] sm:w-[340px]"
           >
             {HERO.cta.label}
-            <span className="flex size-10 items-center justify-center rounded-[4px] bg-cm-green text-cm-footer">
+            <span className="flex size-9 items-center justify-center rounded-[4px] bg-cm-green text-cm-footer sm:size-10">
               <ArrowUpRight size={20} />
             </span>
           </a>

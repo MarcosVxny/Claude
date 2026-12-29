@@ -38,7 +38,7 @@ export function CategoryListing({ family, category, products, siblings }: { fami
   if (products.length === 0) return null;
 
   return (
-    <section className="cm-section !min-h-0 !justify-start pb-[clamp(56px,7vw,110px)] pt-10">
+    <section className="cm-section !min-h-0 !justify-start pb-0 pt-10">
       <div className="cm-container grid gap-6 lg:grid-cols-[280px_1fr] lg:gap-8">
         <aside className="h-fit rounded-[22px] bg-white p-6 shadow-[0_2px_14px_rgba(6,31,30,0.06)] lg:sticky lg:top-[92px]">
           <label className="relative block">

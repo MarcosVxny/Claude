@@ -4,7 +4,7 @@ import { PageShell } from "@/components/pages/PageShell";
 import { PageHero } from "@/components/pages/PageHero";
 import { CategoryListing } from "@/components/pages/CategoryListing";
 import { CtaBand } from "@/components/pages/CtaBand";
-import { CategoryInfoBottom, CategoryInfoTop } from "@/components/pages/category/CategoryInfo";
+import { CategoryInfoBottom, CategoryInfoTop, ModelsHeading } from "@/components/pages/category/CategoryInfo";
 import { FAMILIES, categoriesOf, categoryBy, productsOf } from "@/lib/catalog";
 
 export const dynamicParams = false;
@@ -21,13 +21,14 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
   return (
     <PageShell>
       <PageHero image={c.photo ?? c.image} title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.insumos.name, href: "/insumos/" }, { label: c.name }]} />
-      <CategoryInfoTop category={c} />
+      <ModelsHeading category={c} />
       <CategoryListing
         family="insumos"
         category={c}
         products={productsOf(c.slug)}
         siblings={categoriesOf("insumos").map((s) => ({ slug: s.slug, name: s.name }))}
       />
+      <CategoryInfoTop category={c} />
       <CategoryInfoBottom category={c} />
       <CtaBand origem={`categoria-${c.slug}`} tipo="insumos" />
     </PageShell>

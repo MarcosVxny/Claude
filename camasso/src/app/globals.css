@@ -606,6 +606,13 @@
 }
 .hero-left { translate: calc(var(--p) * clamp(15px, 4.1vw, 78px)) calc(var(--p) * -20px); }
 .hero-right { translate: calc(var(--p) * clamp(15px, 4.1vw, 78px) * -1) calc(var(--p) * -20px); }
+/* Título e atalhos nunca se encostam ao recolher: o vão entre as colunas já desconta o deslocamento dos dois lados */
+@media (min-width: 1024px) { .hero-row { column-gap: calc(40px + 2 * clamp(15px, 4.1vw, 78px)); } }
+/* Celular/tablet (tudo empilhado): em vez de empurrar cada bloco para um lado, a faixa inteira ganha margem e acompanha o recorte */
+@media (max-width: 1023px) {
+  .hero-left, .hero-right { translate: 0 calc(var(--p) * -20px); }
+  .hero-row { padding-inline: calc(var(--cm-gx) + var(--p) * clamp(15px, 4.1vw, 78px)); }
+}
 
 /* Faixa de abertura das páginas internas e fechamento em verde escuro: degradê leve nos cantos + grid */
 .cm-page-hero-bg {
@@ -661,3 +668,14 @@ body:has(.cm-nogrid) { background-image: none; }
 @keyframes cm-progress { from { width: 0; } to { width: 100%; } }
 .cm-progress { animation: cm-progress 4.5s linear forwards; }
 @media (prefers-reduced-motion: reduce) { .cm-progress { animation: none; } }
+/* Papel do desenho técnico: grid fino + grid maior, em verde bem claro */
+.cm-blueprint {
+  background-color: #fbfdfc;
+  background-image:
+    linear-gradient(rgba(0, 133, 66, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 133, 66, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(0, 133, 66, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 133, 66, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: center;
+}

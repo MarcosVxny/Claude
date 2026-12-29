@@ -39,6 +39,9 @@ export function Segments() {
   useEffect(() => {
     prevI.current = i;
   }, [i]);
+  // Arrastar com o dedo (celular): o slide acompanha o dedo e troca ao soltar.
+  const [dx, setDx] = useState(0);
+  const touch = useRef<{ x: number; y: number; h?: boolean } | null>(null);
   const N = SEGMENTS.length;
   const half = Math.floor(N / 2);
   // posição circular de cada slide em relação ao ativo: -5..5 (o carrossel nunca "acaba")
@@ -63,7 +66,32 @@ export function Segments() {
         description="Do hospital ao varejo, da indústria à educação: levamos identificação, impressão e atendimento para onde a sua operação acontece."
       />
 
-      <ul data-reveal className="relative mx-auto aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
+      <ul
+        data-reveal
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          touch.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchMove={(e) => {
+          const s0 = touch.current;
+          if (!s0) return;
+          const t = e.touches[0];
+          const mx = t.clientX - s0.x;
+          const my = t.clientY - s0.y;
+          if (s0.h === undefined && Math.abs(mx) + Math.abs(my) > 8) s0.h = Math.abs(mx) > Math.abs(my);
+          if (s0.h) setDx(mx);
+        }}
+        onTouchEnd={() => {
+          if (dx < -40) setI((v) => (v >= max ? 0 : v + 1));
+          else if (dx > 40) setI((v) => (v <= 0 ? max : v - 1));
+          touch.current = null;
+          setDx(0);
+        }}
+        onTouchCancel={() => {
+          touch.current = null;
+          setDx(0);
+        }}
+        className="relative mx-auto touch-pan-y select-none aspect-[4/5] w-[var(--w)] [--w:84vw] sm:aspect-[1.85] sm:[--w:68vw] 2xl:[--w:64vw]">
         {SEGMENTS.map((s, n) => {
           const o = rel(n, i);
           const active = o === 0;
@@ -74,9 +102,9 @@ export function Segments() {
               key={s.title}
               aria-hidden={!active}
               onClick={() => !active && setI(n)}
-              style={{ transform: `translateX(calc(${o} * (100% + 12px)))` }}
+              style={{ transform: `translateX(calc(${o} * (100% + 12px) + ${dx}px))` }}
               className={`absolute inset-0 overflow-hidden rounded-[22px] bg-[#c9cfcd] motion-reduce:transition-none ${
-                animate ? "transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,0.8,0.28,1)]" : ""
+                animate && dx === 0 ? "transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,0.8,0.28,1)]" : ""
               } ${active ? "opacity-100" : Math.abs(o) === 1 ? "cursor-pointer opacity-45 hover:opacity-70" : "pointer-events-none opacity-0"}`}
             >
               <picture>

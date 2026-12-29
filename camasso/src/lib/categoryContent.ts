@@ -22,6 +22,8 @@ export type ChooserOption = {
 };
 
 export type CategoryContent = {
+  /** Desenho técnico 3D (category/blueprints.ts): título e nomes das partes, na ordem dos balões */
+  anatomy: { title: string; green: string; text: string; parts: string[] };
   intro: { title: string; green: string; text: string };
   uses: { icon: InfoIcon; title: string; text: string }[];
   chooser?: { title: string; green: string; text: string; options: ChooserOption[] };
@@ -43,16 +45,17 @@ const FAQ_SP = { q: "O outsourcing atende fora de São Paulo?", a: "O outsourcin
 export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   // ================= EQUIPAMENTOS =================
   "impressoras-termicas": {
+    anatomy: { title: "Por dentro de uma", green: "impressora térmica", text: "Cada parte pensada para imprimir rápido, sem toner e sem parar a operação. Gire o desenho para ver de todos os lados.", parts: ["Tampa de acesso à mídia", "Rolo de etiqueta ou pulseira", "Saída da impressão", "Botão e indicador de status", "Conexões traseiras"] },
     intro: {
-      title: "Etiquetas, pulseiras e cupons",
-      green: "na hora em que a operação precisa",
+      title: "Uma impressora para cada etiqueta,",
+      green: "pulseira e cupom da sua operação",
       text: "A impressora térmica imprime por calor: é rápida, silenciosa e não usa toner. Com ela você identifica pacientes, etiqueta produtos e caixas e emite cupons e senhas. Na Camasso ela vem em comodato, com manutenção e com os insumos certos no mesmo contrato.",
     },
     uses: [
-      { icon: "pulseira", title: "Pulseiras de identificação", text: "Pacientes, visitantes e público de eventos." },
-      { icon: "caixa", title: "Etiquetas de produto e caixa", text: "Remessa, estoque, expedição e rastreabilidade." },
-      { icon: "cupom", title: "Cupons, recibos e senhas", text: "No caixa, no balcão e no atendimento." },
-      { icon: "patrimonio", title: "Patrimônio e ativos", text: "Etiquetas resistentes para identificação técnica." },
+      { icon: "pulseira", title: "Imprime pulseiras", text: "Impressora de pulseira para identificar pacientes, visitantes e público de eventos." },
+      { icon: "caixa", title: "Imprime etiquetas", text: "Impressoras desktop e industrial para produto, caixa, remessa e estoque." },
+      { icon: "cupom", title: "Emite cupons e senhas", text: "Impressora de cupom para o caixa, o balcão e o atendimento." },
+      { icon: "patrimonio", title: "Identifica patrimônio", text: "Imprime etiquetas resistentes, com ribbon, para ativos e identificação técnica." },
     ],
     chooser: {
       title: "Qual impressora é a certa",
@@ -86,6 +89,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: true,
   },
   totens: {
+    anatomy: { title: "Anatomia do", green: "totem de autoatendimento", text: "Desenho do Totem Pro: tudo o que o cliente precisa para se atender sozinho, em um único equipamento.", parts: ["Webcam", "Tela touch", "Leitor de QR Code", "Impressora térmica integrada", "Base"] },
     intro: {
       title: "Atendimento sem fila:",
       green: "o cliente resolve sozinho",
@@ -127,6 +131,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: true,
   },
   pdvs: {
+    anatomy: { title: "Anatomia do", green: "PDV", text: "Tela, impressora e conexões no mesmo equipamento: menos cabos e mais espaço no balcão.", parts: ["Tela touch", "Impressora de cupom integrada", "Saída do cupom", "Conexões"] },
     intro: {
       title: "Frente de caixa rápida",
       green: "e que não para",
@@ -168,6 +173,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: true,
   },
   "telas-interativas": {
+    anatomy: { title: "Anatomia da", green: "tela interativa", text: "Toque direto na tela e conexão com o que você já usa na sala.", parts: ["Área de toque", "Moldura", "Conexões HDMI e USB"] },
     intro: {
       title: "Reuniões, aulas e treinamentos",
       green: "mais interativos",
@@ -209,6 +215,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: false,
   },
   notebooks: {
+    anatomy: { title: "Anatomia do", green: "notebook", text: "Equipamento pronto para o dia a dia da sua equipe.", parts: ["Tela", "Teclado", "Touchpad", "Conexões"] },
     intro: {
       title: "Computadores para a sua equipe,",
       green: "prontos para trabalhar",
@@ -241,6 +248,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   // ================= INSUMOS =================
   pulseiras: {
+    anatomy: { title: "Anatomia da", green: "pulseira", text: "Cada parte da pulseira tem uma função na segurança da identificação.", parts: ["Área de impressão: nome e prontuário", "Código de barras ou QR Code", "Fechamento adesivo inviolável", "Ajuste ao pulso"] },
     intro: {
       title: "Identificação que dura",
       green: "o tempo que precisa",
@@ -286,6 +294,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: true,
   },
   etiquetas: {
+    anatomy: { title: "Anatomia do", green: "rolo de etiquetas", text: "Do tubete ao formato da etiqueta, tudo é definido para a sua impressora e a sua aplicação.", parts: ["Tubete", "Rolo de etiquetas", "Liner (papel de suporte)", "Etiquetas em formatos sob medida"] },
     intro: {
       title: "A etiqueta certa",
       green: "para o que você precisa identificar",
@@ -331,6 +340,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: true,
   },
   ribbons: {
+    anatomy: { title: "Como o ribbon", green: "funciona", text: "Na transferência térmica, a cabeça da impressora aquece o filme e a tinta passa para a etiqueta ou pulseira. O filme usado é recolhido no outro rolo.", parts: ["Rolo de ribbon", "Tubete", "Filme com a tinta", "Rolo recolhedor"] },
     intro: {
       title: "Impressão nítida",
       green: "que não apaga antes da hora",
@@ -372,6 +382,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sustain: true,
   },
   unitarizacao: {
+    anatomy: { title: "Anatomia da", green: "embalagem unitária", text: "Cada dose separada, identificada e fácil de abrir, da farmácia ao leito.", parts: ["Tarja colorida", "Abre-fácil", "Dados variáveis impressos", "Selagem", "Dose unitária do medicamento"] },
     intro: {
       title: "Cada dose embalada,",
       green: "identificada até o leito",

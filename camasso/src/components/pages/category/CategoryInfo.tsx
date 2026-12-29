@@ -52,6 +52,7 @@ import { CATEGORY_CONTENT, type InfoIcon } from "@/lib/categoryContent";
 import { FaqList } from "../FaqList";
 import { SustainSection } from "../outsourcing/SustainSection";
 import { Chooser } from "./Chooser";
+import { Blueprint } from "./Blueprint";
 
 const ICONS: Record<InfoIcon, LucideIcon> = {
   tag: Tag,
@@ -129,7 +130,19 @@ function Head({
   );
 }
 
-/** Parte de cima da página de categoria: o que é e o que faz pelo negócio, qual escolher, por que a Camasso e setores. */
+/** "Conheça os modelos": abre a página de categoria, logo abaixo da faixa de abertura (regra: modelos sempre primeiro). */
+export function ModelsHeading({ category }: { category: Category }) {
+  if (!productsOf(category.slug).length) return null;
+  return (
+    <div id="modelos" className="cm-container scroll-mt-24 pt-[clamp(48px,6vw,96px)] text-center" data-reveal>
+      <h2 className={`mx-auto max-w-[900px] ${H2}`}>
+        Conheça os <span className="text-cm-green-dark">modelos</span>
+      </h2>
+    </div>
+  );
+}
+
+/** Parte de baixo dos modelos: o que é e o que faz pelo negócio, qual escolher, por que a Camasso e setores (vem DEPOIS da listagem). */
 export function CategoryInfoTop({ category }: { category: Category }) {
   const c = CATEGORY_CONTENT[category.slug];
   if (!c) return null;
@@ -143,9 +156,11 @@ export function CategoryInfoTop({ category }: { category: Category }) {
     0,
     8,
   );
-  const hasModels = productsOf(category.slug).length > 0;
   return (
     <>
+      {/* 0. Desenho técnico 3D */}
+      <Blueprint kind={category.slug} {...c.anatomy} />
+
       {/* 1. O que é e o que faz pelo seu negócio */}
       <section className={PAD}>
         <div className="cm-container grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
@@ -158,35 +173,27 @@ export function CategoryInfoTop({ category }: { category: Category }) {
               {c.intro.text}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {hasModels && (
-                <a href="#modelos" className="cm-btn cm-btn-primary">
-                  Ver modelos <ArrowRight size={18} />
-                </a>
-              )}
-              <a
-                href="#contato"
-                className={`cm-btn ${hasModels ? "cm-btn-outline" : "cm-btn-primary"}`}
-              >
+              <a href="#contato" className="cm-btn cm-btn-primary">
                 Falar com especialista
               </a>
             </div>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
             {c.uses.map((u, i) => {
               const Icon = ICONS[u.icon];
               return (
                 <li key={u.title} data-reveal="card" style={d(i * 90)}>
-                  <div className="group h-full rounded-[24px] bg-white p-6 shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-[background-color,box-shadow] duration-500 hover:bg-cm-green-dark hover:shadow-[0_20px_50px_rgba(0,133,66,0.25)]">
+                  <div className="group h-full rounded-[20px] bg-white p-4 shadow sm:rounded-[24px] sm:p-6-[0_2px_14px_rgba(6,31,30,0.06)] transition-[background-color,box-shadow] duration-500 hover:bg-cm-green-dark hover:shadow-[0_20px_50px_rgba(0,133,66,0.25)]">
                     <span
-                      className="cm-float flex size-12 items-center justify-center rounded-[14px] bg-cm-green/10 text-cm-green-dark transition-colors duration-500 group-hover:bg-white/15 group-hover:text-white"
+                      className="cm-float flex size-10 items-center justify-center rounded-[12px] bg-cm-green/10 sm:size-12 sm:rounded-[14px] text-cm-green-dark transition-colors duration-500 group-hover:bg-white/15 group-hover:text-white"
                       style={{ animationDelay: `${i * 0.4}s` }}
                     >
                       <Icon size={24} />
                     </span>
-                    <h3 className="mt-5 text-[18px] font-semibold text-cm-dark transition-colors duration-500 group-hover:text-white">
+                    <h3 className="mt-3.5 text-[15.5px] font-semibold leading-[20px] text-cm-dark sm:mt-5 sm:text-[18px] sm:leading-normal transition-colors duration-500 group-hover:text-white">
                       {u.title}
                     </h3>
-                    <p className="mt-1.5 text-[15px] leading-[23px] text-cm-text transition-colors duration-500 group-hover:text-white/85">
+                    <p className="mt-1.5 text-[13.5px] leading-[19px] text-cm-text sm:text-[15px] sm:leading-[23px] transition-colors duration-500 group-hover:text-white/85">
                       {u.text}
                     </p>
                   </div>
@@ -225,7 +232,7 @@ export function CategoryInfoTop({ category }: { category: Category }) {
             const Icon = ICONS[w.icon];
             return (
               <li key={w.title} data-reveal="card" style={d((i % 3) * 100)}>
-                <div className="cm-glass-dark group relative h-full overflow-hidden rounded-[24px] border border-white/10 p-7 text-white transition-[border-color,background-color] duration-500 hover:border-cm-green/60 hover:bg-cm-green-dark">
+                <div className="cm-glass-dark group relative h-full overflow-hidden rounded-[24px] border border-white/10 p-5 text-white max-sm:grid max-sm:grid-cols-[48px_1fr] max-sm:gap-x-4 sm:p-7 transition-[border-color,background-color] duration-500 hover:border-cm-green/60 hover:bg-cm-green-dark">
                   <span
                     aria-hidden
                     className="absolute -right-3 -top-7 text-[120px] font-bold leading-none text-white/[0.05]"
@@ -238,10 +245,10 @@ export function CategoryInfoTop({ category }: { category: Category }) {
                   >
                     <Icon size={22} />
                   </span>
-                  <h3 className="relative mt-5 text-[19px] font-semibold">
+                  <h3 className="relative self-center text-[17px] font-semibold sm:mt-5 sm:text-[19px]">
                     {w.title}
                   </h3>
-                  <p className="relative mt-2 text-[15.5px] leading-[24px] text-white/75 transition-colors duration-500 group-hover:text-white/90">
+                  <p className="relative col-start-2 mt-1 text-[14.5px] leading-[22px] text-white/75 sm:mt-2 sm:text-[15.5px] sm:leading-[24px] transition-colors duration-500 group-hover:text-white/90">
                     {w.text}
                   </p>
                 </div>
@@ -293,18 +300,6 @@ export function CategoryInfoTop({ category }: { category: Category }) {
         </section>
       )}
 
-      {/* título da listagem */}
-      {hasModels && (
-        <div
-          id="modelos"
-          className="cm-container scroll-mt-24 pt-[clamp(48px,6vw,96px)] text-center"
-          data-reveal
-        >
-          <h2 className={`mx-auto max-w-[900px] ${H2}`}>
-            Conheça os <span className="text-cm-green-dark">modelos</span>
-          </h2>
-        </div>
-      )}
     </>
   );
 }
