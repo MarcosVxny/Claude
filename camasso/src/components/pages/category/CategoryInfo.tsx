@@ -52,7 +52,8 @@ import { CATEGORY_CONTENT, type InfoIcon } from "@/lib/categoryContent";
 import { FaqList } from "../FaqList";
 import { SustainSection } from "../outsourcing/SustainSection";
 import { Chooser } from "./Chooser";
-import { Blueprint } from "./Blueprint";
+import { PulseiraDrawing } from "./PulseiraDrawing";
+import { UnitDrawing } from "./UnitDrawing";
 
 const ICONS: Record<InfoIcon, LucideIcon> = {
   tag: Tag,
@@ -158,8 +159,9 @@ export function CategoryInfoTop({ category }: { category: Category }) {
   );
   return (
     <>
-      {/* 0. Desenho técnico 3D */}
-      <Blueprint kind={category.slug} {...c.anatomy} />
+      {/* 0. Desenho técnico (só insumos de fabricação própria, fiel ao catálogo) */}
+      {category.slug === "pulseiras" && <PulseiraDrawing />}
+      {category.slug === "unitarizacao" && <UnitDrawing />}
 
       {/* 1. O que é e o que faz pelo seu negócio */}
       <section className={PAD}>
