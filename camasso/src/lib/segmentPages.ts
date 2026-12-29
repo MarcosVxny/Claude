@@ -1,7 +1,8 @@
 /**
  * Conteúdo das páginas "Para sua empresa" (segmentos), no modelo Simpress:
  * a página fala que a Camasso atende o setor de ponta a ponta (jornada, vantagens, o que fornecemos em ícones,
- * diferenciais, sustentabilidade e formulário). NÃO lista produtos específicos nem leva para a página de produtos.
+ * diferenciais, sustentabilidade e formulário). NÃO lista produtos; cada item de "O que fornecemos" tem só um botão
+ * que leva para a página da categoria (regra do Marcos, v136).
  */
 export type IconKey =
   | "totem" | "pulseira" | "etiqueta" | "impressora" | "pdv" | "tela" | "notebook" | "ribbon" | "unitarizacao"
@@ -9,7 +10,8 @@ export type IconKey =
   | "hotel" | "evento" | "escola" | "biblioteca" | "cidadao" | "patrimonio" | "inventario" | "seguranca";
 
 export type SegStep = { icon: IconKey; title: string; lead: string; bullets: string[]; image: string };
-export type SegSolution = { icon: IconKey; title: string; text: string };
+export type SegLink = { label: string; href: string };
+export type SegSolution = { icon: IconKey; title: string; text: string; links: SegLink[] };
 export type SegContent = {
   tag: string;
   heroTitle: string;
@@ -68,7 +70,27 @@ export const SUSTENTABILIDADE = [
   { title: "Mais vida útil", text: "Manutenção preventiva e troca de peças prolongam a vida dos equipamentos e reduzem o descarte." },
 ];
 
-const S = (icon: IconKey, title: string, text: string): SegSolution => ({ icon, title, text });
+const CAT: Record<string, SegLink> = {
+  pulseiras: { label: "Ver pulseiras", href: "/insumos/pulseiras/" },
+  etiquetas: { label: "Ver etiquetas", href: "/insumos/etiquetas/" },
+  ribbons: { label: "Ver ribbons", href: "/insumos/ribbons/" },
+  unitarizacao: { label: "Ver unitarização", href: "/insumos/unitarizacao/" },
+  impressoras: { label: "Ver impressoras", href: "/equipamentos/impressoras-termicas/" },
+  totens: { label: "Ver totens", href: "/equipamentos/totens/" },
+  pdvs: { label: "Ver PDVs", href: "/equipamentos/pdvs/" },
+  telas: { label: "Ver telas", href: "/equipamentos/telas-interativas/" },
+  notebooks: { label: "Ver notebooks", href: "/equipamentos/notebooks/" },
+};
+const BY_ICON: Partial<Record<IconKey, string>> = { pulseira: "pulseiras", etiqueta: "etiquetas", ribbon: "ribbons", unitarizacao: "unitarizacao", impressora: "impressoras", totem: "totens", pdv: "pdvs", tela: "telas", notebook: "notebooks" };
+/** Botões do item: a categoria do ícone e, se o título junta outra (ex.: "Telas e notebooks"), a segunda também. */
+const linksFor = (icon: IconKey, title: string): SegLink[] => {
+  const keys = [BY_ICON[icon]];
+  const t = title.toLowerCase();
+  const also: [RegExp, string][] = [[/notebook/, "notebooks"], [/telas/, "telas"], [/etiquetas/, "etiquetas"], [/impressoras de cupom/, "impressoras"]];
+  for (const [re, k] of also) if (re.test(t) && !keys.includes(k)) keys.push(k);
+  return keys.filter(Boolean).map((k) => CAT[k!]);
+};
+const S = (icon: IconKey, title: string, text: string): SegSolution => ({ icon, title, text, links: linksFor(icon, title) });
 
 export const SEGMENT_CONTENT: Record<string, SegContent> = {
   "hospitalar-e-saude": {

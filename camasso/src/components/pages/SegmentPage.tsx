@@ -114,19 +114,28 @@ export function SegmentPage({ seg }: { seg: Seg }) {
         </div>
       </section>
 
-      {/* O que fornecemos: só ícones, sem fotos de produto */}
+      {/* O que fornecemos: ícones, sem fotos de produto; cada item tem só o botão para a página da categoria */}
       <section className="py-[clamp(56px,7vw,110px)]">
         <Heading title={c.solutionsTitle} text="Equipamentos em outsourcing, com suporte técnico no estado de São Paulo, e insumos de fabricação própria entregues em todo o Brasil." />
         <ul className="cm-container mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {c.solutions.map((x, i) => {
             const Icon = ICONS[x.icon];
             return (
-              <li key={x.title} data-reveal="card" style={{ ["--d" as string]: `${(i % 3) * 100}ms` }} className="group rounded-[22px] bg-white p-7 shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-[background-color,box-shadow] duration-500 hover:bg-cm-green-dark hover:shadow-[0_20px_50px_rgba(0,133,66,0.25)]">
+              <li key={x.title} data-reveal="card" style={{ ["--d" as string]: `${(i % 3) * 100}ms` }} className="group flex flex-col rounded-[22px] bg-white p-7 shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-[background-color,box-shadow] duration-500 hover:bg-cm-green-dark hover:shadow-[0_20px_50px_rgba(0,133,66,0.25)]">
                 <span className="cm-float block w-fit" style={{ animationDelay: `${i * 0.35}s` }}>
                   <Icon className="size-10 text-cm-green-dark transition-colors duration-500 group-hover:text-white" strokeWidth={1.5} />
                 </span>
                 <h3 className="mt-5 text-[19px] font-semibold leading-[24px] text-cm-dark transition-colors duration-500 group-hover:text-white">{x.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-[24px] text-cm-text transition-colors duration-500 group-hover:text-white/85">{x.text}</p>
+                {x.links.length > 0 && (
+                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                    {x.links.map((l) => (
+                      <a key={l.href} href={l.href} className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-cm-green-dark/30 px-4 text-[14px] font-semibold text-cm-green-dark transition-colors duration-500 hover:!bg-white hover:!text-cm-green-dark group-hover:border-white/60 group-hover:text-white">
+                        {l.label} <ArrowRight size={16} />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </li>
             );
           })}
