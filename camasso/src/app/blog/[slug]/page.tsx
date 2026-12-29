@@ -11,7 +11,7 @@ export const generateStaticParams = () => POSTS.map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = postBy((await params).slug);
-  return p ? { title: `${p.title} | Blog Camasso`, description: p.excerpt, openGraph: { images: [p.image] } } : {};
+  return p ? { title: `${p.title} | Blog Camasso`, description: p.excerpt, openGraph: { images: [p.image] }, alternates: { canonical: `/blog/${p.slug}/` } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

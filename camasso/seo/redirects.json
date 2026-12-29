@@ -1,0 +1,491 @@
+{
+ "_sobre": "De-para das URLs do site oficial (sitemaps de 29/12/2026) para o site novo. Gera o public/.htaccess com: node scripts/redirects.mjs",
+ "redirects": [
+  {
+   "de": "/catalogos",
+   "para": "/catalogos/"
+  },
+  {
+   "de": "/suporte",
+   "para": "/suporte/"
+  },
+  {
+   "de": "/certificacoes",
+   "para": "/quem-somos/"
+  },
+  {
+   "de": "/faq",
+   "para": "/"
+  },
+  {
+   "de": "/solucoes",
+   "para": "/"
+  },
+  {
+   "de": "/produtos",
+   "para": "/"
+  },
+  {
+   "de": "/servicos-camasso",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos-informacoes",
+   "para": "/blog/"
+  },
+  {
+   "de": "/embalagem-de-unitarizacao",
+   "para": "/insumos/unitarizacao/embalagem-unitarizacao/"
+  },
+  {
+   "de": "/embalagem-mea-modul",
+   "para": "/insumos/unitarizacao/compatibilidade-mea-modul/"
+  },
+  {
+   "de": "/embalagem-sisnacmed",
+   "para": "/insumos/unitarizacao/compatibilidade-sisnacmed/"
+  },
+  {
+   "de": "/unitarizacao",
+   "para": "/insumos/unitarizacao/"
+  },
+  {
+   "de": "/etiquetas",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/ribbons",
+   "para": "/insumos/ribbons/"
+  },
+  {
+   "de": "/ribbon-cera",
+   "para": "/insumos/ribbons/ribbon-cera/"
+  },
+  {
+   "de": "/ribbon-misto",
+   "para": "/insumos/ribbons/ribbon-misto/"
+  },
+  {
+   "de": "/ribbon-resina",
+   "para": "/insumos/ribbons/ribbon-resina/"
+  },
+  {
+   "de": "/pulseiras",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/pulseira-premium",
+   "para": "/insumos/pulseiras/pulseira-premium-adulto/"
+  },
+  {
+   "de": "/pulseira-neonatal",
+   "para": "/insumos/pulseiras/pulseira-premium-neonatal/"
+  },
+  {
+   "de": "/pulseira-soft",
+   "para": "/insumos/pulseiras/pulseira-soft/"
+  },
+  {
+   "de": "/pulseira-cartucho",
+   "para": "/insumos/pulseiras/pulseira-cartucho/"
+  },
+  {
+   "de": "/pulseira-dia",
+   "para": "/insumos/pulseiras/pulseira-pronto-atendimento/"
+  },
+  {
+   "de": "/pulseira-em-folha",
+   "para": "/insumos/pulseiras/pulseira-em-folhas/"
+  },
+  {
+   "de": "/pulseira-em-rolo",
+   "para": "/insumos/pulseiras/pulseira-classificacao-em-rolo/"
+  },
+  {
+   "de": "/pulseira-classificacao-de-risco",
+   "para": "/insumos/pulseiras/pulseira-classificacao-em-rolo/"
+  },
+  {
+   "de": "/impressoras",
+   "para": "/equipamentos/impressoras-termicas/"
+  },
+  {
+   "de": "/impressora-de-pulseira",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/impressora-de-etiqueta",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/"
+  },
+  {
+   "de": "/impressora-industrial",
+   "para": "/equipamentos/impressoras-termicas/impressora-industrial-gi2408t/"
+  },
+  {
+   "de": "/impressora-de-cupom",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-cupom-wp80c/"
+  },
+  {
+   "de": "/pdvs",
+   "para": "/equipamentos/pdvs/"
+  },
+  {
+   "de": "/pdv-hd280f",
+   "para": "/equipamentos/pdvs/pdv-hd280f/"
+  },
+  {
+   "de": "/pdv-hd780pro",
+   "para": "/equipamentos/pdvs/pdv-hd780pro/"
+  },
+  {
+   "de": "/totens",
+   "para": "/equipamentos/totens/"
+  },
+  {
+   "de": "/totem-pro",
+   "para": "/equipamentos/totens/totem-pro/"
+  },
+  {
+   "de": "/totem-smart",
+   "para": "/equipamentos/totens/totem-smart/"
+  },
+  {
+   "de": "/telas-interativas",
+   "para": "/equipamentos/telas-interativas/"
+  },
+  {
+   "de": "/tela-interativa-43",
+   "para": "/equipamentos/telas-interativas/tela-interativa-43/"
+  },
+  {
+   "de": "/tela-interativa-grande",
+   "para": "/equipamentos/telas-interativas/tela-interativa-4k-65-75-86/"
+  },
+  {
+   "de": "/servicos/aluguel-de-impressora-termica",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/aluguel-de-impressoras-para-empresas",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/aluguel-de-impressoras-preco-seo",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/aluguel-impressoras-preco",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/aluguel-impressoras-sp",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/empresa-aluguel-impressoras-outsourcing",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/empresa-impressora-termica-locacao",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/empresa-impressora-termica-sp",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/impressora-termica-locacao-servico",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/locacao-de-impressora-preco",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/locacao-de-impressora-termica",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/outsourcing-de-impressora-termica",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/tecnologia-impressora-termica-camasso",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/venda-e-locacao-de-impressoras-global",
+   "para": "/solucoes/outsourcing/"
+  },
+  {
+   "de": "/servicos/distribuidor-etiquetas-termicas",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/empresa-etiquetas-termicas-servicos",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiqueta-de-identificacao",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiqueta-de-identificacao-hospitalar",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiqueta-hospitalar",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiqueta-para-impressora-termica",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiqueta-termica-onde-comprar-seo",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiquetas-termicas-autoadesivas",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiquetas-termicas-insumo",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiquetas-termicas-preco",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/fabrica-de-etiqueta-hospitalar",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/fabricante-etiquetas-termicas",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/fornecedores-de-etiquetas-termicas",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/impressao-de-etiquetas-termicas",
+   "para": "/insumos/etiquetas/"
+  },
+  {
+   "de": "/servicos/etiquetas-couche",
+   "para": "/insumos/etiquetas/etiqueta-couche/"
+  },
+  {
+   "de": "/servicos/etiquetas-transferencia-termica",
+   "para": "/blog/termica-direta-ou-transferencia-termica/"
+  },
+  {
+   "de": "/servicos/etiquetas-unitarizacao",
+   "para": "/insumos/unitarizacao/"
+  },
+  {
+   "de": "/servicos/comprar-pulseira-de-identificacao-hospitalar",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/distribuidor-pulseiras-identificacao",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/empresa-pulseiras-identificacao-pacientes",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/fabricante-de-pulseira-de-identificacao",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/fabricante-de-pulseira-de-identificacao-hospitalar",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/fornecedor-de-pulseiras-de-identificacao",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/identificacao-preco",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-hospital",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-a-prova-dagua",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-atacado",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-hospitalar-principal",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-medica",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-para-hospital",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-personalizada",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-personalizada-sao-paulo",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-preco",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-hospitalar",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-hospitalar-colorida",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-hospitalar-em-rolo",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-identificacao-biomedical",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-identificacao-paciente",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-identificacao-paciente-venda",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseiras-de-identificacao-onde-comprar-em-sp",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseiras-de-identificacao-sp-capital",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/venda-de-pulseiras-de-identificacao",
+   "para": "/insumos/pulseiras/"
+  },
+  {
+   "de": "/servicos/pulseira-hospitalar-branca",
+   "para": "/insumos/pulseiras/pulseira-premium-adulto/"
+  },
+  {
+   "de": "/servicos/identificacao-hospitalar-protocolo",
+   "para": "/blog/como-escolher-a-pulseira-de-identificacao-do-paciente/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-neonatal",
+   "para": "/insumos/pulseiras/pulseira-premium-neonatal/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-para-bebe",
+   "para": "/insumos/pulseiras/pulseira-premium-neonatal/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-para-recem-nascido",
+   "para": "/insumos/pulseiras/pulseira-premium-neonatal/"
+  },
+  {
+   "de": "/servicos/pulseira-de-identificacao-para-recem-nascido-preco",
+   "para": "/insumos/pulseiras/pulseira-premium-neonatal/"
+  },
+  {
+   "de": "/servicos/pulseira-classificacao-de-risco",
+   "para": "/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/"
+  },
+  {
+   "de": "/servicos/pulseira-de-classificacao",
+   "para": "/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/"
+  },
+  {
+   "de": "/servicos/pulseira-protocolo-de-manchester-cores",
+   "para": "/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/"
+  },
+  {
+   "de": "/servicos/impressao-de-pulseiras",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-de-pulseira-hospitalar",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-para-imprimir-pulseiras",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-para-imprimir-pulseiras-de-identificacao",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-para-pulseira-de-identificacao",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-para-pulseira-de-identificacao-hospitalar",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-para-pulseiras-geral",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-termica-para-pulseiras",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/"
+  },
+  {
+   "de": "/servicos/impressora-de-etiqueta-termica",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/"
+  },
+  {
+   "de": "/servicos/impressora-termica-codigo-de-barras",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/"
+  },
+  {
+   "de": "/servicos/impressora-termica-etiqueta",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/"
+  },
+  {
+   "de": "/servicos/impressora-termica-etiqueta-adesiva",
+   "para": "/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/"
+  }
+ ],
+ "pastas": [
+  {
+   "de": "/catalogos/*.pdf (que não existir mais)",
+   "para": "/catalogos/"
+  },
+  {
+   "de": "/help-desk/*",
+   "para": "/suporte/drivers/"
+  },
+  {
+   "de": "/certificacoes/*",
+   "para": "/quem-somos/"
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ScrollReveal } from "@/components/sections/ScrollReveal";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.camasso.com.br"),
   title: "Camasso | Soluções em Identificação, Etiquetas e Impressão Térmica",
   description:
     "Pulseiras de identificação hospitalar, etiquetas térmicas, impressoras em comodato, ribbons, PDVs, totens e telas interativas. Fabricação própria e entrega para todo o Brasil.",

@@ -1,0 +1,158 @@
+# Site Camasso (Next.js estático). Gerado por scripts/redirects.mjs a partir de seo/redirects.json: não editar à mão.
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. URLs do site antigo -> páginas novas (301 direto para https://www, um salto só)
+RewriteRule ^catalogos$ https://www.camasso.com.br/catalogos/ [R=301,L,NE]
+RewriteRule ^suporte$ https://www.camasso.com.br/suporte/ [R=301,L,NE]
+RewriteRule ^certificacoes/?$ https://www.camasso.com.br/quem-somos/ [R=301,L,NE]
+RewriteRule ^faq/?$ https://www.camasso.com.br/ [R=301,L,NE]
+RewriteRule ^solucoes/?$ https://www.camasso.com.br/ [R=301,L,NE]
+RewriteRule ^produtos/?$ https://www.camasso.com.br/ [R=301,L,NE]
+RewriteRule ^servicos-camasso/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos-informacoes/?$ https://www.camasso.com.br/blog/ [R=301,L,NE]
+RewriteRule ^embalagem-de-unitarizacao/?$ https://www.camasso.com.br/insumos/unitarizacao/embalagem-unitarizacao/ [R=301,L,NE]
+RewriteRule ^embalagem-mea-modul/?$ https://www.camasso.com.br/insumos/unitarizacao/compatibilidade-mea-modul/ [R=301,L,NE]
+RewriteRule ^embalagem-sisnacmed/?$ https://www.camasso.com.br/insumos/unitarizacao/compatibilidade-sisnacmed/ [R=301,L,NE]
+RewriteRule ^unitarizacao/?$ https://www.camasso.com.br/insumos/unitarizacao/ [R=301,L,NE]
+RewriteRule ^etiquetas/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^ribbons/?$ https://www.camasso.com.br/insumos/ribbons/ [R=301,L,NE]
+RewriteRule ^ribbon-cera/?$ https://www.camasso.com.br/insumos/ribbons/ribbon-cera/ [R=301,L,NE]
+RewriteRule ^ribbon-misto/?$ https://www.camasso.com.br/insumos/ribbons/ribbon-misto/ [R=301,L,NE]
+RewriteRule ^ribbon-resina/?$ https://www.camasso.com.br/insumos/ribbons/ribbon-resina/ [R=301,L,NE]
+RewriteRule ^pulseiras/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^pulseira-premium/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-adulto/ [R=301,L,NE]
+RewriteRule ^pulseira-neonatal/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-neonatal/ [R=301,L,NE]
+RewriteRule ^pulseira-soft/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-soft/ [R=301,L,NE]
+RewriteRule ^pulseira-cartucho/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-cartucho/ [R=301,L,NE]
+RewriteRule ^pulseira-dia/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-pronto-atendimento/ [R=301,L,NE]
+RewriteRule ^pulseira-em-folha/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-em-folhas/ [R=301,L,NE]
+RewriteRule ^pulseira-em-rolo/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-classificacao-em-rolo/ [R=301,L,NE]
+RewriteRule ^pulseira-classificacao-de-risco/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-classificacao-em-rolo/ [R=301,L,NE]
+RewriteRule ^impressoras/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/ [R=301,L,NE]
+RewriteRule ^impressora-de-pulseira/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^impressora-de-etiqueta/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/ [R=301,L,NE]
+RewriteRule ^impressora-industrial/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-industrial-gi2408t/ [R=301,L,NE]
+RewriteRule ^impressora-de-cupom/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-cupom-wp80c/ [R=301,L,NE]
+RewriteRule ^pdvs/?$ https://www.camasso.com.br/equipamentos/pdvs/ [R=301,L,NE]
+RewriteRule ^pdv-hd280f/?$ https://www.camasso.com.br/equipamentos/pdvs/pdv-hd280f/ [R=301,L,NE]
+RewriteRule ^pdv-hd780pro/?$ https://www.camasso.com.br/equipamentos/pdvs/pdv-hd780pro/ [R=301,L,NE]
+RewriteRule ^totens/?$ https://www.camasso.com.br/equipamentos/totens/ [R=301,L,NE]
+RewriteRule ^totem-pro/?$ https://www.camasso.com.br/equipamentos/totens/totem-pro/ [R=301,L,NE]
+RewriteRule ^totem-smart/?$ https://www.camasso.com.br/equipamentos/totens/totem-smart/ [R=301,L,NE]
+RewriteRule ^telas-interativas/?$ https://www.camasso.com.br/equipamentos/telas-interativas/ [R=301,L,NE]
+RewriteRule ^tela-interativa-43/?$ https://www.camasso.com.br/equipamentos/telas-interativas/tela-interativa-43/ [R=301,L,NE]
+RewriteRule ^tela-interativa-grande/?$ https://www.camasso.com.br/equipamentos/telas-interativas/tela-interativa-4k-65-75-86/ [R=301,L,NE]
+RewriteRule ^servicos/aluguel-de-impressora-termica/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/aluguel-de-impressoras-para-empresas/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/aluguel-de-impressoras-preco-seo/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/aluguel-impressoras-preco/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/aluguel-impressoras-sp/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/empresa-aluguel-impressoras-outsourcing/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/empresa-impressora-termica-locacao/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/empresa-impressora-termica-sp/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-termica-locacao-servico/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/locacao-de-impressora-preco/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/locacao-de-impressora-termica/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/outsourcing-de-impressora-termica/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/tecnologia-impressora-termica-camasso/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/venda-e-locacao-de-impressoras-global/?$ https://www.camasso.com.br/solucoes/outsourcing/ [R=301,L,NE]
+RewriteRule ^servicos/distribuidor-etiquetas-termicas/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/empresa-etiquetas-termicas-servicos/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiqueta-de-identificacao/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiqueta-de-identificacao-hospitalar/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiqueta-hospitalar/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiqueta-para-impressora-termica/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiqueta-termica-onde-comprar-seo/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiquetas-termicas-autoadesivas/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiquetas-termicas-insumo/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiquetas-termicas-preco/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/fabrica-de-etiqueta-hospitalar/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/fabricante-etiquetas-termicas/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/fornecedores-de-etiquetas-termicas/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/impressao-de-etiquetas-termicas/?$ https://www.camasso.com.br/insumos/etiquetas/ [R=301,L,NE]
+RewriteRule ^servicos/etiquetas-couche/?$ https://www.camasso.com.br/insumos/etiquetas/etiqueta-couche/ [R=301,L,NE]
+RewriteRule ^servicos/etiquetas-transferencia-termica/?$ https://www.camasso.com.br/blog/termica-direta-ou-transferencia-termica/ [R=301,L,NE]
+RewriteRule ^servicos/etiquetas-unitarizacao/?$ https://www.camasso.com.br/insumos/unitarizacao/ [R=301,L,NE]
+RewriteRule ^servicos/comprar-pulseira-de-identificacao-hospitalar/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/distribuidor-pulseiras-identificacao/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/empresa-pulseiras-identificacao-pacientes/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/fabricante-de-pulseira-de-identificacao/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/fabricante-de-pulseira-de-identificacao-hospitalar/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/fornecedor-de-pulseiras-de-identificacao/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/identificacao-preco/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-hospital/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-a-prova-dagua/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-atacado/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-hospitalar-principal/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-medica/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-para-hospital/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-personalizada/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-personalizada-sao-paulo/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-preco/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-hospitalar/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-hospitalar-colorida/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-hospitalar-em-rolo/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-identificacao-biomedical/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-identificacao-paciente/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-identificacao-paciente-venda/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseiras-de-identificacao-onde-comprar-em-sp/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseiras-de-identificacao-sp-capital/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/venda-de-pulseiras-de-identificacao/?$ https://www.camasso.com.br/insumos/pulseiras/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-hospitalar-branca/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-adulto/ [R=301,L,NE]
+RewriteRule ^servicos/identificacao-hospitalar-protocolo/?$ https://www.camasso.com.br/blog/como-escolher-a-pulseira-de-identificacao-do-paciente/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-neonatal/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-neonatal/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-para-bebe/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-neonatal/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-para-recem-nascido/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-neonatal/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-identificacao-para-recem-nascido-preco/?$ https://www.camasso.com.br/insumos/pulseiras/pulseira-premium-neonatal/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-classificacao-de-risco/?$ https://www.camasso.com.br/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-de-classificacao/?$ https://www.camasso.com.br/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/ [R=301,L,NE]
+RewriteRule ^servicos/pulseira-protocolo-de-manchester-cores/?$ https://www.camasso.com.br/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/ [R=301,L,NE]
+RewriteRule ^servicos/impressao-de-pulseiras/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-de-pulseira-hospitalar/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-para-imprimir-pulseiras/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-para-imprimir-pulseiras-de-identificacao/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-para-pulseira-de-identificacao/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-para-pulseira-de-identificacao-hospitalar/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-para-pulseiras-geral/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-termica-para-pulseiras/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-de-etiqueta-termica/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-termica-codigo-de-barras/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-termica-etiqueta/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/ [R=301,L,NE]
+RewriteRule ^servicos/impressora-termica-etiqueta-adesiva/?$ https://www.camasso.com.br/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/ [R=301,L,NE]
+
+# 2. Arquivos antigos: catálogo em PDF que não existe mais, drivers e certificados
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^catalogos/.+\.pdf$ https://www.camasso.com.br/catalogos/ [R=301,L]
+RewriteRule ^help-desk/ https://www.camasso.com.br/suporte/drivers/ [R=301,L]
+RewriteRule ^certificacoes/ https://www.camasso.com.br/quem-somos/ [R=301,L]
+
+# 3. Pasta sem barra no fim (/insumos/pulseiras) -> com barra, já em https://www (o DirectorySlash do
+#    Apache faria isso passando por http, por trás do nginx da Locaweb)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://www.camasso.com.br/$1/ [R=301,L,NE]
+
+# 4. Domínio único: www e https. A Locaweb tem um nginx na frente do Apache: o https chega como
+#    X-Forwarded-Proto, por isso as duas condições (sem isso a regra entraria em loop).
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.camasso.com.br/$1 [R=301,L,NE]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://www.camasso.com.br/$1 [R=301,L,NE]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+</IfModule>

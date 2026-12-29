@@ -13,7 +13,7 @@ export const generateStaticParams = () => categoriesOf("equipamentos").map((c) =
 
 export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
   const c = categoryBy("equipamentos", (await params).categoria);
-  return c ? { title: `${c.name} | Camasso`, description: c.intro } : {};
+  return c ? { title: `${c.name} | Camasso`, description: c.intro, alternates: { canonical: `/equipamentos/${c.slug}/` } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ categoria: string }> }) {

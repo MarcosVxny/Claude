@@ -13,7 +13,7 @@ export const generateStaticParams = () => categoriesOf("insumos").map((c) => ({ 
 
 export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
   const c = categoryBy("insumos", (await params).categoria);
-  return c ? { title: `${c.name} | Camasso`, description: c.intro } : {};
+  return c ? { title: `${c.name} | Camasso`, description: c.intro, alternates: { canonical: `/insumos/${c.slug}/` } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ categoria: string }> }) {

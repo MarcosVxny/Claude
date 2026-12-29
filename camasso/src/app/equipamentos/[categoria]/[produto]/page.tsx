@@ -11,7 +11,7 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }: { params: Promise<{ categoria: string; produto: string }> }): Promise<Metadata> {
   const { categoria, produto } = await params;
   const p = productBy(categoria, produto);
-  return p ? { title: `${p.name} | Camasso`, description: p.short } : {};
+  return p ? { title: `${p.name} | Camasso`, description: p.short, alternates: { canonical: `/equipamentos/${categoria}/${p.slug}/` } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ categoria: string; produto: string }> }) {

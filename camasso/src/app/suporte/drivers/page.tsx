@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/pages/CtaBand";
 import { DriversPage } from "@/components/pages/suporte/DriversPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/suporte/drivers/" },
   title: "Drivers e utilitários | Suporte Camasso",
   description: "Drivers, firmware e utilitários das impressoras Camasso (GS-2208D, GA-2408T, GI-2408T e cupom 58 mm dos totens), com filtro por impressora.",
 };

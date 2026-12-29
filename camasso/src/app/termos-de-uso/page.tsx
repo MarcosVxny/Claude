@@ -3,6 +3,7 @@ import { LegalPage } from "@/components/pages/LegalPage";
 import { COMPANY } from "@/components/sections/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/termos-de-uso/" },
   title: "Termos de Uso | Camasso",
   description: "Condições de uso do site da Camasso.",
 };

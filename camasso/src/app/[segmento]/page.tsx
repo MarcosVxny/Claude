@@ -9,7 +9,7 @@ export const generateStaticParams = () => SEGMENT_LIST.map((s) => ({ segmento: s
 
 export async function generateMetadata({ params }: { params: Promise<{ segmento: string }> }): Promise<Metadata> {
   const s = segmentBy((await params).segmento);
-  return s ? { title: `${s.title} | Camasso`, description: s.text } : {};
+  return s ? { title: `${s.title} | Camasso`, description: s.text, alternates: { canonical: `/${s.slug}/` } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ segmento: string }> }) {

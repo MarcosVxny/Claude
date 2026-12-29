@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Solutions } from "@/components/sections/Solutions";
@@ -11,6 +12,8 @@ import { Blog } from "@/components/sections/Blog";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ExpandPanel } from "@/components/sections/ExpandPanel";
 import { Footer } from "@/components/sections/Footer";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Estrutura da home: Hero → Cards de soluções → Segmentos → Outsourcing → Como funciona → Empresa → Linha do tempo → Blog → Formulário → Rodapé.
 export default function Home() {

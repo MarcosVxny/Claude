@@ -5,6 +5,7 @@ import { BlogIndex } from "@/components/pages/blog/BlogIndex";
 import { POSTS } from "@/lib/blog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog/" },
   title: "Blog | Camasso",
   description: "Guias práticos sobre pulseiras de identificação, etiquetas, ribbons, unitarização, impressoras térmicas, autoatendimento e outsourcing.",
 };
