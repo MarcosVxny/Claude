@@ -28,11 +28,11 @@ type Model = {
   colors: Cor[];
   /** onde vai a cor, como no catálogo: ends = lacre + metade final (área de impressão fica branca); body = corpo todo; full = pulseira toda */
   paint: "ends" | "body" | "full" | "bears" | "estampa";
-  /** modelos de conscientização da folha: estampa do catálogo depois do lacre e do bloco branco do QR */
+  /** modelos de conscientização da folha: estampa do catálogo logo depois do lacre (lacre sem pintura, sem QR) */
   estampa?: "autismo" | "girassol";
   /** onde vão os dados: std = depois do lacre até a metade; compact = bloco curto perto do lacre; neo = só na cabeça quadrada;
    *  class = pulseira de classificação: o nome da classificação repetido ao longo da pulseira, como nas fotos do catálogo */
-  print: "std" | "compact" | "neo" | "class" | "qr";
+  print: "std" | "compact" | "neo" | "class" | "none";
 };
 type Cor = { n: string; c: string };
 
@@ -80,11 +80,11 @@ const MODELS: Model[] = [
   { key: "rolo", label: "Classificação em rolo", slug: "pulseira-classificacao-em-rolo", L: 270, W: 15, lac: 26, lw: 0.92, shoulder: "step", pattern: "chev", rows: 4, r1: 1.2, r2: 2,
     specs: [["Dimensões", "15 x 270 mm"], ["Área de impressão", "12 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", `${ROLO.length} opções`]], colors: ROLO, paint: "full", print: "class" },
   { key: "folha", label: "Classificação em folha", slug: "pulseira-em-folhas", L: 240, W: 18, lac: 18, lw: 1, shoulder: "none", pattern: "sq", r1: 2.5, r2: 2.5,
-    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${FOLHA.length} opções`]], colors: FOLHA, paint: "full", print: "class" },
+    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${FOLHA.length} opções`]], colors: FOLHA, paint: "body", print: "class" },
   { key: "autismo", label: "Folha Autismo", slug: "pulseira-folha-autismo", L: 240, W: 18, lac: 18, lw: 1, shoulder: "none", pattern: "sq", r1: 2.5, r2: 2.5,
-    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Estampa", "Quebra-cabeça colorido"]], colors: [{ n: "Estampa autismo", c: "#ffffff" }], paint: "estampa", estampa: "autismo", print: "qr" },
+    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Estampa", "Quebra-cabeça colorido"]], colors: [{ n: "Estampa autismo", c: "#ffffff" }], paint: "estampa", estampa: "autismo", print: "none" },
   { key: "ocultas", label: "Folha Doenças ocultas", slug: "pulseira-folha-doencas-ocultas", L: 240, W: 18, lac: 18, lw: 1, shoulder: "none", pattern: "sq", r1: 2.5, r2: 2.5,
-    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Estampa", "Girassóis sobre fundo verde"]], colors: [{ n: "Estampa girassol", c: "#ffffff" }], paint: "estampa", estampa: "girassol", print: "qr" },
+    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Estampa", "Girassóis sobre fundo verde"]], colors: [{ n: "Estampa girassol", c: "#ffffff" }], paint: "estampa", estampa: "girassol", print: "none" },
   { key: "dia", label: "DIA (pronto atendimento)", slug: "pulseira-pronto-atendimento", L: 270, W: 24, lac: 28, lw: 0.95, shoulder: "step", pattern: "zig", rows: 4, r1: 1.5, r2: 2.5,
     specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "Papel"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${BASE7.length} opções`]], colors: BASE7, paint: "body", print: "std" },
 ];
@@ -381,9 +381,9 @@ export function PulseiraDrawing() {
             const q1 = Math.min(r1, q + 3.2), w = Math.min(wf(q + 0.01), wf(Math.min(q1, model.L - 0.01)));
             quad(q, q1, -w, w, cor.c);
           }
-      // folha Autismo / Doenças ocultas: estampa do catálogo depois do lacre e do bloco branco do QR (20 mm)
+      // folha Autismo / Doenças ocultas: estampa do catálogo logo depois do lacre (o lacre fica sem pintura, sem QR)
       if (model.paint === "estampa") {
-        const s0 = model.lac + 20, hw = model.W / 2;
+        const s0 = model.lac, hw = model.W / 2;
         if (model.estampa === "autismo") {
           const PZ = ["#f5e11a", "#e8262c", "#1aa6e0", "#2b3a8f"], cw = 4.5, rows = 3, rh = model.W / rows;
           for (let q = s0, c = 0; q < model.L - 0.01; q += cw, c++)
@@ -395,7 +395,7 @@ export function PulseiraDrawing() {
               polys.push({ pts: Array.from({ length: 11 }, (_, k) => F(cs + Math.cos((k / 10) * Math.PI * 2) * 1.05, ct + Math.sin((k / 10) * Math.PI * 2) * 1.05)), fill: col, under: true, alpha: 1 });
             }
         } else {
-          for (let q = s0; q < model.L - 0.01; q += 3) quad(q, Math.min(model.L, q + 3.2), -hw, hw, "#5f9f57", 1);
+          for (let q = s0; q < model.L - 0.01; q += 3) quad(q, Math.min(model.L, q + 3.2), -hw, hw, "#3a9418", 1);
           const circ = (cs: number, cc: number, r: number): V3[] => Array.from({ length: 14 }, (_, k) => F(cs + Math.cos((k / 13) * Math.PI * 2) * r, cc + Math.sin((k / 13) * Math.PI * 2) * r));
           for (let q = s0 + 4, i = 0; q < model.L - 3; q += 6.2, i++) {
             const ct = [3.6, -3.2, 0.4, -4.6, 4.4][i % 5], rr = [2.6, 2, 2.9, 1.8, 2.3][i % 5];
@@ -413,10 +413,8 @@ export function PulseiraDrawing() {
           polys.push({ pts: circ(q + 1.6, ct + 1.8, 0.85), fill: cor.c, under: true, alpha: 0.9 });
         }
       // dados impressos (exemplo): texto, código de barras e QR, só na área de impressão
-      if (st.printOn && model.print === "qr") {
-        // QR Code no bloco branco logo depois do lacre, como na faixa do catálogo
-        const q0 = model.lac + 4, qs = 12, qm = qs / 9;
-        QR.forEach((row, i) => row.forEach((b, j) => b && quad(q0 + j * qm, q0 + (j + 1) * qm, qs / 2 - (i + 1) * qm, qs / 2 - i * qm, "#141414", 1)));
+      if (model.print === "none") {
+        // estampa pronta de fábrica: nada impresso por cima
       } else if (st.printOn && model.print === "class") {
         // nome da classificação repetido ao longo da pulseira (depois do lacre), como nas fotos do catálogo
         const pxmm = sFlatNow(W, H, mob, model) / U;
@@ -582,12 +580,14 @@ export function PulseiraDrawing() {
             </div>
           </div>
           )}
+          {m.print !== "none" && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-cm-muted px-3.5 py-2.5">
-            <span className="text-[14px] font-medium text-cm-dark">{m.print === "class" ? "Com impressão (classificação)" : m.print === "qr" ? "Com impressão (QR Code)" : "Com impressão (dados do paciente)"}</span>
+            <span className="text-[14px] font-medium text-cm-dark">{m.print === "class" ? "Com impressão (classificação)" : "Com impressão (dados do paciente)"}</span>
             <button type="button" role="switch" aria-checked={printOn} aria-label="Com impressão" onClick={() => setPrintOn((v) => !v)} className={`relative h-6 w-11 min-w-11 max-w-11 shrink-0 rounded-full p-0 transition-colors ${printOn ? "bg-cm-green-dark" : "bg-cm-dark/20"}`}>
               <span className={`absolute left-0 top-0.5 size-5 rounded-full bg-white shadow transition-transform ${printOn ? "translate-x-[22px]" : "translate-x-0.5"}`} />
             </button>
           </div>
+          )}
           {m.print === "class" && printOn && (
             <div className="mt-3">
               <span className="text-[13px] font-medium text-cm-text">Classificação</span>
@@ -611,7 +611,7 @@ export function PulseiraDrawing() {
               </div>
             </div>
           )}
-          <p className="mt-2 text-[12.5px] leading-[18px] text-cm-text">{m.print === "qr" ? "A estampa é a do catálogo; o QR Code vai no bloco branco, logo depois do lacre." : m.print === "class" ? "A classificação vai impressa ao longo da pulseira, depois do lacre; cada cor tem a sua, como no catálogo." : m.print === "neo" ? "Na Neonatal os dados vão só na parte quadrada." : m.print === "compact" ? "Na Infantil os dados ficam num bloco curto, logo depois do lacre." : "Os dados vão depois do lacre e nunca passam da metade da pulseira."} Dados de exemplo.</p>
+          <p className="mt-2 text-[12.5px] leading-[18px] text-cm-text">{m.print === "none" ? "A estampa é a do catálogo e vai do lacre até a ponta; o lacre fica sem pintura." : m.print === "class" ? "A classificação vai impressa ao longo da pulseira, depois do lacre; cada cor tem a sua, como no catálogo." : m.print === "neo" ? "Na Neonatal os dados vão só na parte quadrada." : m.print === "compact" ? "Na Infantil os dados ficam num bloco curto, logo depois do lacre." : "Os dados vão depois do lacre e nunca passam da metade da pulseira."}{m.print !== "none" && " Dados de exemplo."}</p>
           <dl className="mt-3 divide-y divide-cm-dark/10">
             {m.specs.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-2.5 text-[14.5px]">

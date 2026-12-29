@@ -175,7 +175,7 @@ const RAW: Product[] = [
       slug: "pulseira-folha-autismo",
       short: "Pulseira em folha com a estampa do quebra-cabeça colorido, para identificar pessoas com autismo (TEA).",
       description:
-        "A Pulseira em Folha Autismo é a pulseira de classificação em folha da Camasso com a estampa do quebra-cabeça colorido, símbolo mundial da conscientização sobre o transtorno do espectro autista (TEA). Ajuda a equipe a reconhecer de longe quem precisa de um atendimento com mais atenção e prioridade. Tem a mesma base da pulseira em folha: material similar a Tyvek, fechamento com adesivo inviolável, área para QR Code e dados, impressão em lote diretamente da folha e uso de 1 dia.",
+        "A Pulseira em Folha Autismo é a pulseira de classificação em folha da Camasso com a estampa do quebra-cabeça colorido, símbolo mundial da conscientização sobre o transtorno do espectro autista (TEA). Ajuda a equipe a reconhecer de longe quem precisa de um atendimento com mais atenção e prioridade. Tem a mesma base da pulseira em folha: material similar a Tyvek, fechamento com adesivo inviolável e uso de 1 dia. A estampa vai do lacre até a ponta da pulseira.",
       highlights: ["Estampa do quebra-cabeça colorido, símbolo da conscientização sobre o autismo", "Mesma base da pulseira em folha: leve, flexível e ajustável", "Fechamento com adesivo inviolável", "Impressão em lote diretamente da folha"],
       image: `${P}/pulseira-classificacao-rolo.jpg`,
       linha: "Autismo",
@@ -193,7 +193,7 @@ const RAW: Product[] = [
       slug: "pulseira-folha-doencas-ocultas",
       short: "Pulseira em folha com a estampa de girassóis, para identificar pessoas com deficiências ocultas.",
       description:
-        "A Pulseira em Folha Doenças Ocultas é a pulseira de classificação em folha da Camasso com a estampa de girassóis sobre fundo verde, o mesmo desenho do cordão de girassol, símbolo nacional de identificação das pessoas com deficiências ocultas (Lei 14.624/2023). Sinaliza para a equipe que a pessoa pode precisar de mais tempo, paciência ou ajuda, mesmo sem uma deficiência aparente. Tem a mesma base da pulseira em folha: material similar a Tyvek, fechamento com adesivo inviolável, área para QR Code e dados, impressão em lote diretamente da folha e uso de 1 dia.",
+        "A Pulseira em Folha Doenças Ocultas é a pulseira de classificação em folha da Camasso com a estampa de girassóis sobre fundo verde, o mesmo desenho do cordão de girassol, símbolo nacional de identificação das pessoas com deficiências ocultas (Lei 14.624/2023). Sinaliza para a equipe que a pessoa pode precisar de mais tempo, paciência ou ajuda, mesmo sem uma deficiência aparente. Tem a mesma base da pulseira em folha: material similar a Tyvek, fechamento com adesivo inviolável e uso de 1 dia. A estampa vai do lacre até a ponta da pulseira.",
       highlights: ["Estampa de girassóis, o símbolo das deficiências ocultas", "Mesma base da pulseira em folha: leve, flexível e ajustável", "Fechamento com adesivo inviolável", "Impressão em lote diretamente da folha"],
       image: `${P}/pulseira-classificacao-rolo.jpg`,
       linha: "Doenças ocultas",

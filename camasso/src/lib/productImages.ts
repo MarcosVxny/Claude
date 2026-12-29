@@ -112,9 +112,9 @@ export const GALLERY: Record<string, string[]> = {
     "/img/p/pulseira-classificacao-em-rolo-9.webp",
     "/img/p/pulseira-classificacao-em-rolo-10.webp"
   ],
-  // montadas a partir da estampa do catálogo (v133); trocar por fotos reais quando chegarem
-  "pulseira-folha-autismo": ["/img/p/pulseira-folha-autismo-1.webp", "/img/p/pulseira-folha-autismo-2.webp", "/img/p/pulseira-folha-autismo-3.webp"],
-  "pulseira-folha-doencas-ocultas": ["/img/p/pulseira-folha-doencas-ocultas-1.webp", "/img/p/pulseira-folha-doencas-ocultas-2.webp", "/img/p/pulseira-folha-doencas-ocultas-3.webp"],
+  // 1ª = foto real da folha (v134); as outras foram montadas a partir da estampa do catálogo
+  "pulseira-folha-autismo": ["/img/p/pulseira-folha-autismo-folha.webp", "/img/p/pulseira-folha-autismo-1.webp", "/img/p/pulseira-folha-autismo-2.webp", "/img/p/pulseira-folha-autismo-3.webp"],
+  "pulseira-folha-doencas-ocultas": ["/img/p/pulseira-folha-doencas-ocultas-folha.webp", "/img/p/pulseira-folha-doencas-ocultas-1.webp", "/img/p/pulseira-folha-doencas-ocultas-2.webp", "/img/p/pulseira-folha-doencas-ocultas-3.webp"],
   "pulseira-em-folhas": [
     "/img/p/pulseira-em-folhas-1.webp",
     "/img/p/pulseira-em-folhas-2.webp",
@@ -156,6 +156,7 @@ export const GALLERY: Record<string, string[]> = {
   "etiqueta-tag-de-mala": ["/img/p/etiqueta-tag-de-mala-1.webp"],
   "etiqueta-vestuario": ["/img/p/etiqueta-vestuario-1.webp"],
   "etiqueta-bopp": [
+    "/img/p/etiqueta-bopp-rolo.webp",
     "/img/p/etiqueta-bopp-1.webp",
     "/img/p/etiqueta-bopp-2.webp",
     "/img/p/etiqueta-bopp-3.webp",
@@ -167,6 +168,7 @@ export const GALLERY: Record<string, string[]> = {
     "/img/p/etiqueta-bopp-9.webp"
   ],
   "etiqueta-couche": [
+    "/img/p/etiqueta-couche-rolo.webp",
     "/img/p/etiqueta-couche-1.webp",
     "/img/p/etiqueta-couche-2.webp",
     "/img/p/etiqueta-couche-3.webp",
@@ -178,6 +180,7 @@ export const GALLERY: Record<string, string[]> = {
     "/img/p/etiqueta-couche-9.webp"
   ],
   "etiqueta-poliester": [
+    "/img/p/etiqueta-poliester-rolo.webp",
     "/img/p/etiqueta-poliester-1.webp",
     "/img/p/etiqueta-poliester-2.webp",
     "/img/p/etiqueta-poliester-3.webp",
