@@ -22,6 +22,10 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   const copy = copyFor(category.slug);
   // Nunca misturar fotos de outros produtos: sem galeria própria, mostra só a foto do próprio produto.
   const gallery = product.gallery ?? [product.image];
+  // fotos por versão (ex.: com/sem cutter): entram na galeria marcadas e só aparecem na versão escolhida
+  const vImgs = Object.entries(product.variantImages ?? {}).flatMap(([label, list]) => list.map((src) => ({ src, label })));
+  const galleryAll = [...gallery, ...vImgs.map((v) => v.src)];
+  const galleryTag = [...gallery.map(() => undefined), ...vImgs.map((v) => v.label)];
   const segs = (product.segmentos ?? copy.segments).map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
   const cta = "#contato";
   const catalogos = product.catalogos ?? [];
@@ -58,7 +62,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="pt-[100px] lg:pt-[112px]">
         <div className="cm-container grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
-          <ProductGallery images={gallery} alt={product.name} cover={gallery.map((g) => COVER.has(g))} videos={videosOf(product.slug)} />
+          <ProductGallery images={galleryAll} alt={product.name} cover={galleryAll.map((g) => COVER.has(g))} videos={videosOf(product.slug)} imageVariant={galleryTag} defaultVariant={product.variants?.options[0]?.label} />
           <div className="flex flex-col justify-between gap-8">
             <div>
             <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-cm-dark sm:text-[38px]">{product.name}</h1>

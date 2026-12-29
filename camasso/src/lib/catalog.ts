@@ -36,6 +36,8 @@ export type Product = {
   variants?: { title: string; options: { label: string; note: string }[] };
   /** Preenchido na página (servidor) quando existe vídeo do produto em public/video/produtos */
   hasVideo?: boolean;
+  /** Fotos de uma versão só (chave = rótulo da versão, ex.: "Com cutter"); as de `gallery` valem para todas */
+  variantImages?: Record<string, string[]>;
 };
 
 export type Category = {

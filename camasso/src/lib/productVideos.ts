@@ -24,7 +24,7 @@ const PLAN: Record<string, { file: string; vertical?: boolean; label?: string }[
   "etiqueta-bopp": [V("etiquetas.mp4")],
   "etiqueta-couche": [V("etiquetas.mp4")],
   "etiqueta-poliester": [V("etiquetas.mp4")],
-  // telas interativas: aguardando o vídeo (tela-interativa-43.mp4 / tela-interativa-4k-65-75-86.mp4)
+  // telas interativas: o vídeo recebido (escrito "Horion") é da 4K 65/75/86"; a de 43" ainda sem vídeo
   "tela-interativa-43": [{ file: "tela-interativa-43.mp4" }],
   "tela-interativa-4k-65-75-86": [{ file: "tela-interativa-4k-65-75-86.mp4" }],
 };
