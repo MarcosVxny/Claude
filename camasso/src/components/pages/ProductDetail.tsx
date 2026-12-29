@@ -24,8 +24,9 @@ export function ProductDetail({ family, category, product }: { family: Family; c
   const gallery = product.gallery ?? [product.image];
   // fotos por versão (ex.: com/sem cutter): entram na galeria marcadas e só aparecem na versão escolhida
   const vImgs = Object.entries(product.variantImages ?? {}).flatMap(([label, list]) => list.map((src) => ({ src, label })));
-  const galleryAll = [...gallery, ...vImgs.map((v) => v.src)];
-  const galleryTag = [...gallery.map(() => undefined), ...vImgs.map((v) => v.label)];
+  const common = gallery.filter((g) => !vImgs.some((v) => v.src === g));
+  const galleryAll = [...common, ...vImgs.map((v) => v.src)];
+  const galleryTag = [...common.map(() => undefined), ...vImgs.map((v) => v.label)];
   const segs = (product.segmentos ?? copy.segments).map((s) => segmentBy(s)).filter((s): s is NonNullable<ReturnType<typeof segmentBy>> => !!s);
   const cta = "#contato";
   const catalogos = product.catalogos ?? [];

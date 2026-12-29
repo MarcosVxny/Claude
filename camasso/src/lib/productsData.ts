@@ -373,6 +373,11 @@ const RAW: Product[] = [
     linha: "Desktop",
     marca: C,
     highlights: ["Impressão térmica direta e transferência térmica", "Disponível com ou sem cutter (corte automático da etiqueta)", "Alta velocidade e precisão de impressão", "Excelente desempenho em aplicações logísticas"],
+    // fotos por versão: com cutter = impressora com o módulo cortador na frente + o cortador; sem cutter = frente lisa (fotos 1–4)
+    variantImages: {
+      "Com cutter": ["/img/p/impressora-de-etiqueta-ga2408t-cutter-1.webp", "/img/p/impressora-de-etiqueta-ga2408t-cutter-2.webp"],
+      "Sem cutter": [1, 2, 3, 4].map((n) => `/img/p/impressora-de-etiqueta-ga2408t-${n}.webp`),
+    },
     variants: {
       title: "Versão",
       options: [
