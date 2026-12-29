@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- v137 Suporte: navbar própria com duas páginas separadas, `/suporte/` (O que fazemos por você) e `/suporte/drivers/` (Drivers e utilitários), componente `SupportNav`. /suporte/: promessa "Suporte técnico em todo o estado de São Paulo. Nós vamos até você.", mapa de SP no centro (`CoverageMap`, contorno em `src/lib/spMap.ts`) com a Camasso em Barueri e linhas animadas para o estado todo, depois a animação 3D da home (`OutsourcingAnimation` aceita id/lead/description), serviços e formulário. Drivers: arquivos NÃO ficam no site; cada card abre o arquivo no Google Drive da Camasso (`src/lib/drivers.ts`, ids de cada arquivo da pasta pública). Filtro por impressora em cards com foto (GS-2208D, GA-2408T, GI-2408T, cupom 58 mm dos totens).
 - v136 Para sua empresa (segmentos): em "O que a Camasso fornece", cada card tem SÓ um botão ("Ver impressoras", "Ver etiquetas"...) para a página da categoria; sem listar produtos. Card que junta dois tipos ("Telas e notebooks", "PDVs e impressoras de cupom", "Pulseiras e etiquetas") tem dois botões. Links montados por `linksFor` em segmentPages.ts; botões alinhados na base do card.
 - v135 Folha Autismo e Doenças Ocultas: "Onde você vai usar?" só Hospital e clínica, Pronto atendimento e triagem e Controle de acesso e visitantes (sem eventos, parques, indústria); nicho só hospitalar.
 - v134 Pulseira em folha: o lacre NUNCA é pintado (cor só depois do lacre; folha comum usa `paint: "body"`). Folha Autismo e Doenças Ocultas não têm QR Code nem impressão: estampa do lacre até a ponta, lacre branco, sem chave "Com impressão" (`print: "none"`). 1ª foto delas = foto real da folha enviada pelo Marcos.
@@ -125,7 +126,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/` (link do rodapé ainda quebrado), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v136.
+- Última versão entregue: v137.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.

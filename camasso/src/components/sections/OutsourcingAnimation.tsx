@@ -7,7 +7,13 @@ import "./manutencao.css";
 /** Animação 3D do Outsourcing, controlada pelo scroll: o carro da Camasso chega à empresa e o técnico faz a
  *  manutenção de impressora, totem, PDV e tela. A cena (three.js) fica em /outsourcing/manutencao.js e só é
  *  carregada quando a seção está perto da tela. O progresso (0 a 15s da cena) segue a rolagem dentro de #track. */
-export function OutsourcingAnimation() {
+type Props = { id?: string; lead?: string; description?: string };
+
+export function OutsourcingAnimation({
+  id = "outsourcing",
+  lead = "Outsourcing",
+  description = "Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico no estado de São Paulo.",
+}: Props = {}) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -36,12 +42,8 @@ export function OutsourcingAnimation() {
   }, []);
 
   return (
-    <section id="outsourcing" ref={root} className="cm-section">
-      <SectionTitle
-        center
-        lead="Outsourcing"
-        description="Você usa, a Camasso cuida do resto. Impressoras, PDVs, totens e telas em comodato, com manutenção e suporte técnico no estado de São Paulo."
-      />
+    <section id={id} ref={root} className="cm-section">
+      <SectionTitle center lead={lead} description={description} />
       <div id="manut-wrap">
         <div id="track">
           <div id="pin">

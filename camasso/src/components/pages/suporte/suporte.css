@@ -1,0 +1,27 @@
+/* Mapa de cobertura do Suporte (v137): linhas saindo de Barueri para todo o estado. Só anima com .go (entrou na tela). */
+.cm-spmap .wave{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.cm-spmap .ring{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.cm-spmap .route{stroke-dasharray:1;stroke-dashoffset:1}
+.cm-spmap .city,.cm-spmap .clabel{opacity:0}
+.cm-spmap .hq-pulse{transform-box:fill-box;transform-origin:center}
+.cm-spmap.go .wave{animation:sp-wave 3.4s cubic-bezier(.2,.7,.2,1) .2s forwards}
+.cm-spmap.go .ring{animation:sp-ring 4.2s ease-out infinite}
+.cm-spmap.go .route{animation:sp-draw 1.1s cubic-bezier(.4,0,.2,1) var(--d) forwards}
+.cm-spmap.go .city{animation:sp-in .4s ease-out calc(var(--d) + 1s) forwards}
+.cm-spmap.go .clabel{animation:sp-in .5s ease-out calc(var(--d) + 1.1s) forwards}
+.cm-spmap.go .city-ping{animation:sp-ping 2.6s ease-out calc(var(--d) + 1.1s) infinite}
+.cm-spmap .city-ping{transform-box:fill-box;transform-origin:center;opacity:0}
+.cm-spmap .hq-pulse{animation:sp-hq 2.2s ease-out infinite}
+@keyframes sp-wave{to{transform:scale(1)}}
+@keyframes sp-ring{0%{transform:scale(0);opacity:.7}100%{transform:scale(1);opacity:0}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-in{to{opacity:1}}
+@keyframes sp-ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.2);opacity:0}}
+@keyframes sp-hq{0%{transform:scale(1);opacity:.5}100%{transform:scale(3.4);opacity:0}}
+@media (max-width:639px){.cm-spmap .clabel{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .cm-spmap .wave,.cm-spmap.go .wave{animation:none;transform:scale(1)}
+  .cm-spmap .route,.cm-spmap.go .route{animation:none;stroke-dashoffset:0}
+  .cm-spmap .city,.cm-spmap .clabel{animation:none!important;opacity:1}
+  .cm-spmap .ring,.cm-spmap .city-ping,.cm-spmap .hq-pulse{animation:none!important;opacity:0}
+}
