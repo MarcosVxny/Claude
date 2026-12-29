@@ -330,6 +330,7 @@ export const MENU: MenuGroup[] = [
       {
         links: [
           { label: "Blog", href: "/blog/" },
+          { label: "Catálogos", href: "/catalogos/" },
           { label: "YouTube", href: "https://www.youtube.com/@camassosolucoes7538", external: true },
           { label: "Instagram", href: "https://www.instagram.com/camasso_do_brasil/", external: true },
         ],

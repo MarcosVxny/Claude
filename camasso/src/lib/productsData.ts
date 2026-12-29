@@ -445,13 +445,13 @@ const RAW: Product[] = [
     slug: "embalagem-unitarizacao",
     category: "unitarizacao",
     name: "Embalagem de Unitarização",
-    short: "Embalagem em BOPP para unitarização de medicamentos, compatível com Opuspac, com abre-fácil e tarjas coloridas.",
+    short: "Embalagem em BOPP para dose unitária de medicamentos, compatível com Opuspac, com abre-fácil, com ou sem tarja.",
     description:
-      "A Embalagem de Unitarização é ideal para hospitais, farmácias hospitalares e centros de distribuição. Produzida em filme BOPP de 30 micras, permite identificação unitária com dados variáveis impressos por transferência térmica (ribbon) e é compatível com os equipamentos Opuspac (Opus 30G, Opus 30X, Opus 30E e AIVAK Pro). Tem sistema abre-fácil, tarjas coloridas para identificação visual imediata e selagem lateral segura, que preserva a integridade do medicamento até o uso. Disponível de 60 x 60 mm a 90 x 200 mm.",
+      "A Embalagem de Unitarização é a embalagem para dose unitária de medicamentos, ideal para hospitais, farmácias hospitalares e centros de distribuição. Produzida em filme BOPP de 30 micras, permite identificação unitária com dados variáveis impressos por transferência térmica (ribbon) e é compatível com os equipamentos Opuspac (Opus 30G, Opus 30X, Opus 30E e AIVAK Pro). Tem sistema abre-fácil e selagem lateral segura, que preserva a integridade do medicamento até o uso. Está disponível com tarja, colorida e no meio da embalagem, para identificação visual imediata (a tarja preta, por exemplo), ou sem tarja. Disponível de 60 x 60 mm a 90 x 200 mm.",
     image: `${P}/unitarizacao-embalagem.jpg`,
     linha: "Embalagem",
     marca: C,
-    highlights: ["Impressão durável e resistente", "Sistema abre-fácil", "Tarjas coloridas para identificação visual imediata", "Selagem lateral segura"],
+    highlights: ["Impressão durável e resistente", "Sistema abre-fácil", "Com ou sem tarja colorida", "Selagem lateral segura"],
     specs: [["Fabricante", C], ["Produto", "Embalagem para unitarização de medicamentos"], ["Equipamentos compatíveis", "Opuspac: Opus 30G, Opus 30X, Opus 30E e AIVAK Pro"], ["Material", "BOPP"], ["Espessura", "30 micras"], ["Dimensões", "60 x 60 mm até 90 x 200 mm"], ["Tipo de impressão", "Transferência térmica (ribbon)"], ["Formato", "Rolo"], ["Identificação", "Tarjas coloridas e dados variáveis"], ["Diferencial", "Selagem lateral segura + abre-fácil"]],
     groups: [
       { title: "Material BOPP", rows: [["Material", "Filme BOPP (branco perolado + transparente ou branco frente/verso)"], ["Gramatura", "26,0 g/m² (± 1,5 g/m²) por parede"], ["Espessura por parede", "30 micras"], ["Espessura total", "≤ 65 micras"], ["Transparência", "Frente cristal com 95% de transparência"], ["Impressão", "Transferência térmica (ribbon)"], ["Temperatura de selagem", "138 °C a 145 °C"]] },
@@ -461,6 +461,7 @@ const RAW: Product[] = [
     config: [
       { title: "Equipamento", desc: "Compatível com a linha Opuspac.", options: ["Opus 30G", "Opus 30X", "Opus 30E", "AIVAK Pro"] },
       { title: "Medida", desc: "Conforme o medicamento.", options: ["60 x 60 mm", "60 x 100 mm", "70 x 130 mm", "90 x 150 mm", "90 x 180 mm"] },
+      { title: "Tarja", desc: "Tarja colorida no meio da embalagem, como a tarja preta, ou embalagem sem tarja.", options: ["Com tarja", "Sem tarja"] },
       { title: "Impressão", desc: "Transferência térmica.", options: ["Com ribbon"] },
     ],
   },

@@ -429,7 +429,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       green: "na sua máquina?",
       text: "Escolha pela unitarizadora da sua farmácia.",
       options: [
-        { label: "Opuspac", tagline: "Embalagem em BOPP", text: "Embalagem em BOPP para unitarização de medicamentos, com sistema abre-fácil e tarjas coloridas.", facts: [["Material", "BOPP"], ["Abertura", "Abre-fácil"]], fit: ["Hospitais", "Farmácias hospitalares", "Centros de distribuição"], product: "embalagem-unitarizacao" },
+        { label: "Opuspac", tagline: "Embalagem em BOPP", text: "Embalagem em BOPP para dose unitária de medicamentos, com sistema abre-fácil, com ou sem tarja.", facts: [["Material", "BOPP"], ["Tarja", "Com ou sem"]], fit: ["Hospitais", "Farmácias hospitalares", "Centros de distribuição"], product: "embalagem-unitarizacao" },
         { label: "SisnacMed", tagline: "Alta resistência", text: "Embalagem em PEBD com serrilhas laterais para abertura prática, alta resistência e selagem segura.", facts: [["Material", "PEBD"], ["Abertura", "Serrilhas laterais"]], fit: ["Hospitais", "Farmácias hospitalares", "Centros de distribuição"], product: "compatibilidade-sisnacmed" },
         { label: "Mea Modul", tagline: "Selagem direta no equipamento", text: "Embalagem em PET/PE fotossensível para as máquinas Mea Modul MU2000 e MU3000, com abre-fácil e tarjas coloridas.", facts: [["Material", "PET/PE"], ["Abertura", "Abre-fácil"]], fit: ["Hospitais", "Farmácias hospitalares", "Centros de distribuição"], product: "compatibilidade-mea-modul" },
       ],

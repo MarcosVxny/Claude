@@ -191,6 +191,7 @@ export const GALLERY: Record<string, string[]> = {
   ],
   "embalagem-unitarizacao": [
     "/img/p/embalagem-unitarizacao-1.webp",
+    "/img/p/embalagem-unitarizacao-sem-tarja.webp",
     "/img/p/embalagem-unitarizacao-2.webp",
     "/img/p/embalagem-unitarizacao-3.webp",
     "/img/p/embalagem-unitarizacao-4.webp",

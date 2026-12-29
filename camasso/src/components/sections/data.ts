@@ -400,6 +400,7 @@ export const FOOTER_COLS = [
     links: [
       { label: "Quem somos", href: "/quem-somos/" },
       { label: "Blog", href: "/blog/" },
+      { label: "Catálogos", href: "/catalogos/" },
       { label: "Política de privacidade", href: LINKS.privacidade },
       { label: "Termos de uso", href: LINKS.termos },
       { label: "Trabalhe conosco", href: LINKS.trabalheConosco },

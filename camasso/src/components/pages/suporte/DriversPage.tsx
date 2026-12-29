@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Download, ExternalLink, FileCog, FileDown, Folder } from "lucide-react";
-import { DRIVE_FOLDER, DRIVERS, GROUPS, PRINTERS, driveUrl, fmtSize, type PrinterKey } from "@/lib/drivers";
+import { Check, Download, ExternalLink, FileCog, FileDown } from "lucide-react";
+import { DRIVERS, GROUPS, PRINTERS, driveUrl, fmtSize, type PrinterKey } from "@/lib/drivers";
 import { SupportNav } from "./SupportNav";
 
 /* Drivers e utilitários (v137): filtro por impressora (cards com foto) e a lista de arquivos por grupo.
@@ -131,10 +131,7 @@ export function DriversPage() {
             );
           })}
           <div className="text-center">
-            <a href={DRIVE_FOLDER} target="_blank" rel="noopener noreferrer" className="cm-btn cm-btn-primary inline-flex items-center gap-2">
-              <Folder size={18} /> Abrir a pasta completa no Google Drive
-            </a>
-            <p className="mx-auto mt-4 max-w-[560px] text-[14.5px] text-cm-text">Não achou o arquivo ou precisa de ajuda para instalar? Fale com o suporte pelo formulário abaixo.</p>
+            <p className="mx-auto max-w-[560px] text-[14.5px] text-cm-text">Não achou o arquivo ou precisa de ajuda para instalar? Fale com o suporte pelo formulário abaixo.</p>
           </div>
         </div>
       </section>
