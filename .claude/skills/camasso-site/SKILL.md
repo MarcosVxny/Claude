@@ -17,6 +17,7 @@ Projeto: `camasso/` neste repositório (Next 16 App Router, `output: "export"`, 
 Na resposta: dizer o que mudou, o que foi verificado (e em que largura) e o que não foi. Não afirmar que o celular ou animações foram vistos se não foram.
 
 ## Regras aprovadas (não quebrar)
+- v135 Folha Autismo e Doenças Ocultas: "Onde você vai usar?" só Hospital e clínica, Pronto atendimento e triagem e Controle de acesso e visitantes (sem eventos, parques, indústria); nicho só hospitalar.
 - v134 Pulseira em folha: o lacre NUNCA é pintado (cor só depois do lacre; folha comum usa `paint: "body"`). Folha Autismo e Doenças Ocultas não têm QR Code nem impressão: estampa do lacre até a ponta, lacre branco, sem chave "Com impressão" (`print: "none"`). 1ª foto delas = foto real da folha enviada pelo Marcos.
 - v134 Etiquetas BOPP, Couché e Poliéster: a 1ª imagem (a do card) é a foto do rolo liso enviada pelo Marcos (`etiqueta-<material>-rolo.webp`).
 - v133 Pulseiras em folha Autismo (quebra-cabeça) e Doenças Ocultas (girassol): produtos próprios em Insumos > Pulseiras, mesma base da folha (18x240, similar a Tyvek, 1 dia), estampa da faixa do catálogo + bloco branco do QR depois do lacre; no desenho técnico entram como modelos com `paint: "estampa"` e `print: "qr"` (sem seletor de cor). Fotos montadas da estampa do catálogo até chegarem fotos reais. Artigo no blog (Lei 13.977/2020 e Lei 14.624/2023, uso opcional).
@@ -123,7 +124,7 @@ Header → Hero (vídeo) → Soluções (carrossel Apple, 9 cards 4:5) → Segme
 - Ainda não criadas: `/suporte/` (link do rodapé ainda quebrado), materiais ricos, na mídia, trabalhe conosco (link externo LinkedIn), `/catalogos/`, `/faq/`, `/servicos/<slug>/` (74 URLs do site antigo, manter por SEO).
 - FAQ e selos ISO saíram da home (componentes `FaqAndSeals.tsx`, `FeaturedSlider.tsx` mantidos, sem uso). Missão/Visão/Valores saíram do “Quem somos”.
 - Formulário só abre WhatsApp (sem backend). Fonte é Inter (a do Hypper não foi usada).
-- Última versão entregue: v134.
+- Última versão entregue: v135.
 
 ## Ferramentas
 - `scripts/shot.js <pasta-out> <url> <png> <largura> <1=página inteira>`: captura estática com Playwright (mapeia `local.test` para a pasta `out/`; sem servidor). O vídeo do Hero aparece só como pôster no Chromium headless.
