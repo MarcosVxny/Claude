@@ -372,7 +372,14 @@ const RAW: Product[] = [
     image: `${P}/impressora-de-etiqueta.jpg`,
     linha: "Desktop",
     marca: C,
-    highlights: ["Impressão térmica direta e transferência térmica", "Alta velocidade e precisão de impressão", "Suporte a múltiplos tipos de mídia", "Excelente desempenho em aplicações logísticas"],
+    highlights: ["Impressão térmica direta e transferência térmica", "Disponível com ou sem cutter (corte automático da etiqueta)", "Alta velocidade e precisão de impressão", "Excelente desempenho em aplicações logísticas"],
+    variants: {
+      title: "Versão",
+      options: [
+        { label: "Com cutter", note: "Com cortador guilhotina: a impressora corta a etiqueta automaticamente." },
+        { label: "Sem cutter", note: "Versão sem o cortador." },
+      ],
+    },
     specs: [["Fabricante", C], ["Produto", "Impressora de Etiquetas Térmica Desktop GA-2408T"], ["Tipo de impressão", "Transferência térmica e térmica direta"], ["Resolução", "203 dpi (8 dots/mm)"], ["Velocidade de impressão", "Até 203 mm/s (~8”/s)"], ["Largura máxima de impressão", "104 mm (4,09”)"], ["Largura máxima de etiquetas", "118 mm (máx. mídia)"], ["Comprimento máximo de impressão", "Até 25.400 mm (1.000”)"], ["Tipos de mídia", mediaPrint], ["Largura de mídia", "18–65 mm (0,7”–2,5”)"], ["Espessura da mídia", "0,06–0,19 mm (2,36–7,48 mil)"], ["Diâmetro de rolo", "Até 127 mm (5”) OD"], ["Ribbon", "Espessura 0,06–0,19 mm"], ["Emulações", emul], ["Códigos de barras 1D", code1d], ["Códigos de barras 2D", codes2d], ["Rotação", "0°, 90°, 180°, 270°"]],
     groups: [
       { title: "Interface e hardware", rows: [["Processador", "ARM9 de 400 MHz, 32 bits"], ["Memória RAM", "128 MB SDRAM"], ["Memória flash (ROM)", "128 MB"], ["Interfaces", "USB 2.0 High-Speed, USB Host, Ethernet 10/100 Mbps, RS-232"], ["Opções sem fio", "Bluetooth 4.0 (opcional), Wi-Fi 802.11 b/g/n (opcional)"], ["Construção", "Design clamshell com plástico de parede dupla"], ["Controles", "1 botão Feed, 1 interruptor de energia, 5 LEDs (Online, Erro, Ribbon, Wi-Fi/Bluetooth, Comunicação)"], ["Sensores", "Cabeça aberta, fim de ribbon, reflexivo e transmissivo (ambos ajustáveis)"]] },
@@ -381,6 +388,7 @@ const RAW: Product[] = [
     ],
     config: [
       { title: "Tipo de impressão", desc: "Com ou sem ribbon.", options: ["Térmica direta (sem ribbon)", "Transferência térmica (com ribbon)"] },
+      { title: "Cutter", desc: "Corte automático da etiqueta (cortador guilhotina).", options: ["Com cutter", "Sem cutter"] },
       { title: "Insumo compatível", desc: "O que a impressora imprime.", options: ["Etiqueta em rolo", "Ribbon (cera, misto ou resina)", "Personalizado"] },
       { title: "Contratação", desc: "Como ter o equipamento.", options: ["Outsourcing (comodato)", "Compra"] },
     ],

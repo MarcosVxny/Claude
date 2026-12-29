@@ -32,6 +32,10 @@ export type Product = {
   catalogos?: { label: string; file: string }[];
   /** Opções de configuração específicas do produto (se ausente, usa as da categoria) */
   config?: { title: string; desc: string; options: string[] }[];
+  /** Variações escolhíveis na página (ex.: com/sem cutter); trocam o vídeo da galeria quando há vídeo com o mesmo rótulo */
+  variants?: { title: string; options: { label: string; note: string }[] };
+  /** Preenchido na página (servidor) quando existe vídeo do produto em public/video/produtos */
+  hasVideo?: boolean;
 };
 
 export type Category = {

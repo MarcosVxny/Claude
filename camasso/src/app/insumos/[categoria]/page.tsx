@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/pages/PageShell";
 import { PageHero } from "@/components/pages/PageHero";
 import { CategoryListing } from "@/components/pages/CategoryListing";
+import { videosOf } from "@/lib/productVideos";
 import { CtaBand } from "@/components/pages/CtaBand";
 import { CategoryInfoBottom, CategoryInfoTop, ModelsHeading } from "@/components/pages/category/CategoryInfo";
 import { FAMILIES, categoriesOf, categoryBy, productsOf } from "@/lib/catalog";
@@ -25,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
       <CategoryListing
         family="insumos"
         category={c}
-        products={productsOf(c.slug)}
+        products={productsOf(c.slug).map((p) => ({ ...p, hasVideo: videosOf(p.slug).length > 0 }))}
         siblings={categoriesOf("insumos").map((s) => ({ slug: s.slug, name: s.name }))}
       />
       <CategoryInfoTop category={c} />

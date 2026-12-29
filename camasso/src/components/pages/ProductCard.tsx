@@ -1,10 +1,15 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import type { Product } from "@/lib/catalog";
 
 export function ProductCard({ p, href }: { p: Product; href: string }) {
   return (
     <a href={href} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
-      <div className="aspect-[4/3] overflow-hidden bg-white p-2">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white p-2">
+        {p.hasVideo && (
+          <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-cm-dark/85 px-2.5 py-1 text-[12px] font-medium text-white">
+            <Play size={11} fill="currentColor" /> Vídeo
+          </span>
+        )}
         <img src={p.image} alt={p.name} loading="lazy" className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
       </div>
       <div className="flex flex-1 flex-col p-4">
