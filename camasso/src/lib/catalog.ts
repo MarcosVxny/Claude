@@ -73,7 +73,7 @@ export const FAMILIES: Record<Family, { name: string; title: string; description
   equipamentos: {
     name: "Equipamentos",
     title: "Equipamentos para a sua operação.",
-    description: "Impressoras térmicas, totens, PDVs, notebooks e telas interativas, em compra ou comodato. Outsourcing com suporte técnico no estado de São Paulo.",
+    description: "Impressoras térmicas, impressoras Epson, totens, PDVs, notebooks e telas interativas, em compra ou comodato. Outsourcing com suporte técnico no estado de São Paulo.",
   },
   insumos: {
     name: "Insumos",
@@ -111,7 +111,7 @@ export const CATEGORIES: Category[] = [
     tag: "Fabricação própria",
     banner: "/img/banners/hub-etiquetas.webp",
     bannerText: "center",
-    linhas: ["Couché", "BOPP", "Poliéster"],
+    linhas: ["Couché", "BOPP", "Poliéster", "Aviso", "Inflamável", "Medicamentos", "Tag", "Vestuário"],
     marcas: ["Camasso"],
     headline: "Etiquetas de fabricação própria, na medida da sua operação.",
     benefits: ["Couché, BOPP e Poliéster", "Medidas sob demanda", "Rastreabilidade por código de barras", "Entrega em todo o Brasil"],
@@ -164,6 +164,20 @@ export const CATEGORIES: Category[] = [
     marcas: ["Camasso"],
     headline: "Impressoras térmicas em comodato, sem custo de aquisição.",
     benefits: ["Etiquetas, pulseiras e cupons", "Manutenção preventiva e corretiva", "Substituição de peças e equipamentos", "Suporte técnico no estado de São Paulo"],
+  },
+  {
+    family: "equipamentos",
+    slug: "impressoras-epson",
+    name: "Impressoras Epson",
+    intro: "Impressoras e multifuncionais Epson WorkForce Pro para escritórios e grupos de trabalho, com revenda Camasso e outsourcing com manutenção e suporte técnico no estado de São Paulo.",
+    image: "/img/p/epson-workforce-pro-wf-c5890-1.webp",
+    photo: "/img/banners/foto-impressoras-epson.webp",
+    photoPos: "object-[70%_center]",
+    tag: "Revenda e outsourcing",
+    linhas: ["Monocromática", "Colorida"],
+    marcas: ["Epson"],
+    headline: "Impressoras Epson WorkForce Pro, na compra ou no outsourcing.",
+    benefits: ["Multifuncionais e impressoras jato de tinta", "Monocromáticas e coloridas", "Revenda Camasso", "Outsourcing com suporte no estado de São Paulo"],
   },
   {
     family: "equipamentos",

@@ -129,6 +129,12 @@ export const COPY: Record<string, Copy> = {
     sections: (n) => equip(n, "Impressoras térmicas imprimem etiquetas, pulseiras e cupons com rapidez e baixo custo de operação, sem tinta ou toner. São a base da identificação em hospitais, laboratórios, logística e varejo.", ["O que você vai imprimir: pulseiras, etiquetas ou cupons?", "Qual o volume diário de impressão?", "O ambiente é de uso desktop ou industrial?", "Como o equipamento vai se conectar (USB, rede)?"], "Fornecemos as pulseiras, etiquetas e ribbons compatíveis, de fabricação própria, com reposição programada."),
     faq: (n) => [...faqBase(n, "equip"), { q: "Qual a diferença entre térmica direta e transferência térmica?", a: "Na térmica direta, o calor escurece o próprio papel, sem ribbon. Na transferência térmica, o calor transfere a tinta do ribbon para a etiqueta, com maior durabilidade." }],
   },
+  "impressoras-epson": {
+    segments: ["hospitalar-e-saude", "educacao-e-bibliotecas", "orgaos-publicos"],
+    config: [{ title: "Cor", desc: "Monocromática ou colorida.", options: ["Monocromática", "Colorida"] }, { title: "Contratação", desc: "Como ter o equipamento.", options: ["Compra (revenda Camasso)", "Outsourcing"] }],
+    sections: (n) => equip(n, "As impressoras Epson WorkForce Pro imprimem documentos do escritório com jato de tinta PrecisionCore Heat-Free: rápidas, com bolsas de tinta de alto rendimento e baixo consumo de energia.", ["Quantas páginas a equipe imprime por mês?", "Precisa de cores ou só preto e branco?", "Precisa copiar, digitalizar e enviar fax?"], "Bolsas de tinta originais Epson fornecidas pela Camasso no contrato."),
+    faq: (n) => faqBase(n, "equip"),
+  },
   totens: {
     segments: ["hospitalar-e-saude", "orgaos-publicos", "varejo-supermercados-e-conveniencia"],
     config: [{ title: "Aplicação", desc: "Onde o totem atua.", options: ["Triagem e check-in", "Emissão de senha", "Autoatendimento de varejo"] }, { title: "Contratação", desc: "Como ter o equipamento.", options: ["Outsourcing (comodato)", "Compra"] }],

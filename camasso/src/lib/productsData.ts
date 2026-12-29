@@ -168,6 +168,43 @@ const RAW: Product[] = [
       { title: "Apresentação", desc: "Fornecida em folha.", options: ["Folha", "Personalizado"] },
     ],
   ),
+  // Modelos de conscientização da pulseira em folha (catálogo Classificação em Folha, "Outros modelos"): mesma base, com estampa própria
+  bracelet(
+    "Pulseira em Folha Autismo",
+    {
+      slug: "pulseira-folha-autismo",
+      short: "Pulseira em folha com a estampa do quebra-cabeça colorido, para identificar pessoas com autismo (TEA).",
+      description:
+        "A Pulseira em Folha Autismo é a pulseira de classificação em folha da Camasso com a estampa do quebra-cabeça colorido, símbolo mundial da conscientização sobre o transtorno do espectro autista (TEA). Ajuda a equipe a reconhecer de longe quem precisa de um atendimento com mais atenção e prioridade. Tem a mesma base da pulseira em folha: material similar a Tyvek, fechamento com adesivo inviolável, área para QR Code e dados, impressão em lote diretamente da folha e uso de 1 dia.",
+      highlights: ["Estampa do quebra-cabeça colorido, símbolo da conscientização sobre o autismo", "Mesma base da pulseira em folha: leve, flexível e ajustável", "Fechamento com adesivo inviolável", "Impressão em lote diretamente da folha"],
+      image: `${P}/pulseira-classificacao-rolo.jpg`,
+      linha: "Autismo",
+    },
+    [["Fabricante", C], ["Produto", "Pulseira em Folha Autismo"], ["Base", "Pulseira Classificação em Folha"], ["Dimensões da pulseira", "18 x 240 mm"], ["Resistência", "Baixa"], ["Material", "Similar a Tyvek"], ["Tipo de impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Estampa", "Quebra-cabeça colorido"]],
+    [],
+    [
+      { title: "Estampa", desc: "Quebra-cabeça colorido, como no catálogo.", options: ["Autismo (quebra-cabeça)"] },
+      { title: "Apresentação", desc: "Fornecida em folha.", options: ["Folha", "Personalizado"] },
+    ],
+  ),
+  bracelet(
+    "Pulseira em Folha Doenças Ocultas",
+    {
+      slug: "pulseira-folha-doencas-ocultas",
+      short: "Pulseira em folha com a estampa de girassóis, para identificar pessoas com deficiências ocultas.",
+      description:
+        "A Pulseira em Folha Doenças Ocultas é a pulseira de classificação em folha da Camasso com a estampa de girassóis sobre fundo verde, o mesmo desenho do cordão de girassol, símbolo nacional de identificação das pessoas com deficiências ocultas (Lei 14.624/2023). Sinaliza para a equipe que a pessoa pode precisar de mais tempo, paciência ou ajuda, mesmo sem uma deficiência aparente. Tem a mesma base da pulseira em folha: material similar a Tyvek, fechamento com adesivo inviolável, área para QR Code e dados, impressão em lote diretamente da folha e uso de 1 dia.",
+      highlights: ["Estampa de girassóis, o símbolo das deficiências ocultas", "Mesma base da pulseira em folha: leve, flexível e ajustável", "Fechamento com adesivo inviolável", "Impressão em lote diretamente da folha"],
+      image: `${P}/pulseira-classificacao-rolo.jpg`,
+      linha: "Doenças ocultas",
+    },
+    [["Fabricante", C], ["Produto", "Pulseira em Folha Doenças Ocultas"], ["Base", "Pulseira Classificação em Folha"], ["Dimensões da pulseira", "18 x 240 mm"], ["Resistência", "Baixa"], ["Material", "Similar a Tyvek"], ["Tipo de impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Estampa", "Girassóis sobre fundo verde"]],
+    [],
+    [
+      { title: "Estampa", desc: "Girassóis sobre fundo verde, como no catálogo.", options: ["Doenças ocultas (girassol)"] },
+      { title: "Apresentação", desc: "Fornecida em folha.", options: ["Folha", "Personalizado"] },
+    ],
+  ),
   bracelet(
     "Pulseira DIA (Pronto Atendimento)",
     {
@@ -187,6 +224,73 @@ const RAW: Product[] = [
       { title: "Apresentação", desc: "Fornecida em rolo.", options: ["Rolo", "Personalizado"] },
     ],
   ),
+
+  // ================= IMPRESSORAS EPSON (revenda Camasso; fichas: site oficial da Epson, epson.com.br e fichas internacionais) =================
+  ...([
+    {
+      slug: "epson-workforce-pro-wf-m5899",
+      name: "Epson WorkForce Pro WF-M5899",
+      linha: "Monocromática",
+      short: "Multifuncional monocromática A4: imprime, copia, digitaliza e envia fax, a 25 ISO ppm.",
+      description:
+        "A WorkForce Pro WF-M5899 é a multifuncional monocromática da Epson para grupos de trabalho com grande volume de impressão. Imprime, copia, digitaliza e envia fax, tem alimentador automático de 50 folhas, frente e verso automático, tela touch colorida de 4,3 polegadas e tecnologia PrecisionCore Heat-Free, que gasta pouca energia. As bolsas de tinta de reposição rendem até 40.000 páginas ISO sem intervenção. A Camasso revende e oferece em outsourcing.",
+      highlights: ["Imprime, copia, digitaliza e envia fax", "25 ISO ppm em preto, com frente e verso automático", "Bolsa de tinta para até 40.000 páginas ISO", "Até 1.830 folhas com três gavetas opcionais"],
+      specs: [["Fabricante", "Epson"], ["Produto", "Multifuncional monocromática WorkForce Pro WF-M5899"], ["Funções", "Impressão, cópia, digitalização e fax"], ["Tecnologia", "Jato de tinta PrecisionCore Heat-Free"], ["Cor", "Monocromática (preto)"], ["Velocidade de impressão", "25 ISO ppm em preto (até 34 ppm em modo rascunho)"], ["Resolução máxima", "1.200 x 2.400 dpi"], ["Frente e verso", "Automático (impressão, cópia, digitalização e fax)"], ["Alimentador automático (ADF)", "50 folhas"], ["Tela", "Touch colorida de 4,3 polegadas"], ["Volume mensal recomendado", "Até 8.300 páginas"], ["Rendimento da tinta", "Até 40.000 páginas ISO em preto"]],
+      groups: [
+        { title: "Papel", rows: [["Capacidade", "Até 1.830 folhas com três gavetas opcionais"], ["Bandeja de saída", "Até 150 folhas"], ["Gramatura", "64 a 256 g/m²"], ["Tamanho máximo", "A4 / Ofício"]] },
+        { title: "Digitalização e cópia", rows: [["Resolução óptica", "1.200 x 2.400 dpi"], ["Resolução de cópia", "600 x 1.200 dpi"]] },
+        { title: "Conectividade e gerenciamento", rows: [["Interfaces", "USB 2.0, Ethernet, Wi-Fi e Wi-Fi Direct"], ["Linguagens", "PCL e PostScript 3"], ["Segurança", "SSL/TLS, IPsec e acesso controlado por usuário"]] },
+      ],
+      cfg: [{ title: "Funções", desc: "Multifuncional completa.", options: ["Impressão", "Cópia", "Digitalização", "Fax"] }],
+    },
+    {
+      slug: "epson-workforce-pro-wf-m5399",
+      name: "Epson WorkForce Pro WF-M5399",
+      linha: "Monocromática",
+      short: "Impressora monocromática A4, só impressão, a 25 ISO ppm e com frente e verso automático.",
+      description:
+        "A WorkForce Pro WF-M5399 é a impressora monocromática (só impressão) da Epson para quem imprime muito em preto e branco. Imprime a 25 ISO ppm, faz frente e verso automático e usa a tecnologia PrecisionCore Heat-Free, que gasta pouca energia. As bolsas de tinta de reposição rendem até 40.000 páginas ISO sem intervenção, e a capacidade chega a 1.830 folhas com três gavetas opcionais. A Camasso revende e oferece em outsourcing.",
+      highlights: ["Impressora monocromática, só impressão", "25 ISO ppm em preto, com frente e verso automático", "Bolsa de tinta para até 40.000 páginas ISO", "Até 1.830 folhas com três gavetas opcionais"],
+      specs: [["Fabricante", "Epson"], ["Produto", "Impressora monocromática WorkForce Pro WF-M5399"], ["Funções", "Impressão"], ["Tecnologia", "Jato de tinta PrecisionCore Heat-Free"], ["Cor", "Monocromática (preto)"], ["Velocidade de impressão", "25 ISO ppm em preto (16 ISO ppm em frente e verso)"], ["Resolução máxima", "1.200 x 2.400 dpi"], ["Frente e verso", "Automático"], ["Volume mensal recomendado", "Até 8.300 páginas"], ["Rendimento da tinta", "Até 40.000 páginas ISO em preto"]],
+      groups: [
+        { title: "Papel", rows: [["Capacidade padrão", "330 folhas (gaveta de 250 + bandeja traseira de 80)"], ["Capacidade máxima", "Até 1.830 folhas com três gavetas opcionais de 500"], ["Bandeja de saída", "Até 150 folhas"], ["Gramatura", "64 a 256 g/m²"], ["Tamanho máximo", "A4 / Ofício"]] },
+        { title: "Conectividade", rows: [["Interfaces", "USB 2.0, Ethernet, Wi-Fi e Wi-Fi Direct"]] },
+      ],
+      cfg: [{ title: "Funções", desc: "Impressora de função única.", options: ["Impressão"] }],
+    },
+    {
+      slug: "epson-workforce-pro-wf-c5890",
+      name: "Epson WorkForce Pro WF-C5890",
+      linha: "Colorida",
+      short: "Multifuncional colorida A4: imprime, copia, digitaliza e envia fax, a 25 ISO ppm em preto e em cores.",
+      description:
+        "A WorkForce Pro WF-C5890 é a multifuncional colorida da Epson para escritórios. Imprime, copia, digitaliza e envia fax, a 25 ISO ppm em preto e em cores, com alimentador automático de 50 folhas, frente e verso automático e tela touch colorida de 4,3 polegadas. A tecnologia PrecisionCore Heat-Free gasta pouca energia, e as bolsas de tinta rendem até 10.000 páginas ISO em preto e 5.000 em cores. A Camasso revende e oferece em outsourcing.",
+      highlights: ["Imprime, copia, digitaliza e envia fax, em cores", "25 ISO ppm em preto e em cores, com frente e verso automático", "Bolsas de tinta para até 10.000 páginas em preto e 5.000 em cores", "Até 1.830 folhas com três gavetas opcionais"],
+      specs: [["Fabricante", "Epson"], ["Produto", "Multifuncional colorida WorkForce Pro WF-C5890"], ["Funções", "Impressão, cópia, digitalização e fax"], ["Tecnologia", "Jato de tinta PrecisionCore Heat-Free"], ["Cor", "Colorida"], ["Velocidade de impressão", "25 ISO ppm em preto e em cores (até 34 ppm em modo rascunho)"], ["Resolução máxima", "4.800 x 1.200 dpi"], ["Frente e verso", "Automático"], ["Alimentador automático (ADF)", "50 folhas, frente e verso"], ["Tela", "Touch colorida de 4,3 polegadas"], ["Volume mensal recomendado", "Até 8.300 páginas"], ["Rendimento da tinta", "Até 10.000 páginas ISO em preto e 5.000 em cores"]],
+      groups: [
+        { title: "Papel", rows: [["Capacidade padrão", "330 folhas (gaveta de 250 + bandeja multiuso de 80)"], ["Capacidade máxima", "Até 1.830 folhas com três gavetas opcionais de 500"], ["Bandeja de saída", "Até 150 folhas"], ["Gramatura", "64 a 256 g/m²"], ["Tamanho máximo", "A4 / Ofício"]] },
+        { title: "Digitalização e cópia", rows: [["Resolução óptica", "1.200 x 2.400 dpi"], ["Resolução de cópia", "600 x 1.200 dpi"], ["Redução e ampliação", "25% a 400%"]] },
+        { title: "Conectividade e gerenciamento", rows: [["Interfaces", "USB 2.0, Ethernet, Wi-Fi e Wi-Fi Direct"], ["Gerenciamento", "Epson Remote Services, Device Admin e Print Admin"]] },
+      ],
+      cfg: [{ title: "Funções", desc: "Multifuncional completa.", options: ["Impressão", "Cópia", "Digitalização", "Fax"] }],
+    },
+  ].map((e): Product => ({
+    slug: e.slug,
+    category: "impressoras-epson",
+    name: e.name,
+    short: e.short,
+    description: e.description,
+    image: `/img/p/${e.slug}-1.webp`,
+    linha: e.linha,
+    marca: "Epson",
+    highlights: e.highlights,
+    specs: e.specs as [string, string][],
+    groups: e.groups as Product["groups"],
+    config: [
+      ...e.cfg,
+      { title: "Contratação", desc: "Revenda Camasso ou outsourcing com manutenção.", options: ["Compra", "Outsourcing (estado de São Paulo)"] },
+    ],
+  }))),
 
   // ================= ETIQUETAS (catálogo Etiquetas) =================
   ...(["BOPP", "Couché", "Poliéster"] as const).map((m): Product => {
@@ -233,6 +337,62 @@ const RAW: Product[] = [
       ],
     };
   }),
+
+  // ================= ETIQUETAS POR APLICAÇÃO (tabela "Finalidade da aplicação" do catálogo Etiquetas) =================
+  ...([
+    {
+      slug: "etiqueta-aviso", name: "Etiqueta de Aviso", linha: "Aviso",
+      short: "Etiqueta de aviso e sinalização de risco para tambores, embalagens e frascos de produtos químicos.",
+      desc: "A etiqueta de aviso sinaliza riscos e cuidados em tambores, embalagens e frascos, como produtos químicos, corrosivos e perigosos ao meio ambiente. Para contato com líquidos, o catálogo indica o poliéster, com subtipos como polietileno e tag couché BOPP contracolado PE, impresso com ribbon de resina para durabilidade alta. A arte e os símbolos seguem o seu projeto.",
+      hl: ["Sinalização de risco em tambores, embalagens e frascos", "Poliéster para contato com líquidos", "Durabilidade alta, com ribbon de resina", "Arte e símbolos conforme o seu projeto"],
+      mat: "Poliéster", sub: "Polietileno, tag couché BOPP contracolado PE", amb: "Contato com líquidos", dur: "Alta", rib: "Resina", app: "Produtos químicos",
+    },
+    {
+      slug: "etiqueta-inflamavel", name: "Etiqueta Inflamável", linha: "Inflamável",
+      short: "Etiqueta com o símbolo de inflamável para identificar líquidos e produtos inflamáveis.",
+      desc: "A etiqueta inflamável identifica embalagens, tambores e frascos de líquidos e produtos inflamáveis com o losango vermelho e o símbolo da chama. Para contato com líquidos, o catálogo indica o poliéster, com subtipos como polietileno e tag couché BOPP contracolado PE, impresso com ribbon de resina para durabilidade alta. A arte segue o seu projeto.",
+      hl: ["Símbolo de inflamável em destaque", "Poliéster para contato com líquidos", "Durabilidade alta, com ribbon de resina", "Arte conforme o seu projeto"],
+      mat: "Poliéster", sub: "Polietileno, tag couché BOPP contracolado PE", amb: "Contato com líquidos", dur: "Alta", rib: "Resina", app: "Produtos químicos",
+    },
+    {
+      slug: "etiqueta-medicamentos", name: "Etiqueta para Medicamentos", linha: "Medicamentos",
+      short: "Etiqueta em BOPP para frascos e embalagens de medicamentos e farmácia.",
+      desc: "A etiqueta para medicamentos identifica frascos e embalagens com nome, dosagem, lote, validade e código de barras. Para farmácia, o catálogo indica o BOPP, com subtipos como fosco borracha e prata brilho, em ambiente seco, impresso com ribbon misto para durabilidade média.",
+      hl: ["Nome, lote, validade e código de barras", "BOPP: fosco borracha ou prata brilho", "Para ambiente seco", "Impressão com ribbon misto"],
+      mat: "BOPP", sub: "Fosco borracha, prata brilho", amb: "Ambiente seco", dur: "Média", rib: "Misto", app: "Farmácia",
+    },
+    {
+      slug: "etiqueta-tag-de-mala", name: "Tag de Mala", linha: "Tag",
+      short: "Tag para identificar malas, bagagens e volumes, em BOPP térmico ou couché 150g.",
+      desc: "A tag de mala identifica bagagens e volumes com nome, destino e código de barras, e vai presa na alça. O catálogo traz o tag BOPP térmico, indicado para remessa, com exposição a manuseio e umidade e ribbon misto, e o tag couché 150g, para ambiente interno e seco, com ribbon de cera.",
+      hl: ["Identificação de malas, bagagens e volumes", "Tag BOPP térmico ou tag couché 150g", "BOPP aguenta manuseio e umidade", "Nome, destino e código de barras"],
+      mat: "Tag BOPP térmico ou Tag couché 150g", sub: "Tag BOPP térmico, tag couché 150g", amb: "Exposição a manuseio e umidade (BOPP)", dur: "Média", rib: "Misto (BOPP) ou cera (couché)", app: "Remessa",
+    },
+    {
+      slug: "etiqueta-vestuario", name: "Etiqueta de Vestuário", linha: "Vestuário",
+      short: "Etiqueta de roupa em nylon resinado, que aguenta lavagens e calor.",
+      desc: "A etiqueta de vestuário vai costurada na roupa com composição, tamanho e instruções de lavagem. O catálogo indica o nylon resinado, que aguenta lavagens e calor, impresso com ribbon de resina para durabilidade alta.",
+      hl: ["Composição, tamanho e instruções de lavagem", "Nylon resinado", "Aguenta lavagens e calor", "Durabilidade alta, com ribbon de resina"],
+      mat: "Nylon resinado", sub: "Nylon resinado", amb: "Lavagens e calor", dur: "Alta", rib: "Resina", app: "Vestuário",
+    },
+  ].map((e): Product => ({
+    slug: e.slug,
+    category: "etiquetas",
+    name: e.name,
+    short: e.short,
+    description: e.desc,
+    image: `/img/p/${e.slug}-1.webp`,
+    linha: e.linha,
+    marca: C,
+    highlights: e.hl,
+    specs: [["Fabricante", C], ["Produto", e.name], ["Aplicação no catálogo", e.app], ["Material", e.mat], ["Subtipos", e.sub], ["Acondicionamento", e.amb], ["Durabilidade", e.dur], ["Ribbon", e.rib], ["Personalização", "Medidas, cores e arte conforme o projeto"]],
+    groups: [],
+    config: [
+      { title: "Material", desc: "Indicado no catálogo para esta aplicação.", options: e.mat.split(" ou ") },
+      { title: "Ribbon", desc: "Conforme o material.", options: [e.rib] },
+      { title: "Formato", desc: "Medida e arte sob demanda.", options: ["Rolo", "Personalizado"] },
+    ],
+  }))),
 
   // ================= RIBBONS =================
   ...(["Cera", "Misto", "Resina"] as const).map((t): Product => {
@@ -590,7 +750,14 @@ const EXTRA: Record<string, { usosExtra?: string[]; segmentos: string[]; mercado
   "pulseira-cartucho": { segmentos: [SEG.hosp], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-cartucho.pdf" }] },
   "pulseira-classificacao-em-rolo": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Unidades de pronto atendimento (UPAs)", "Setores de emergência hospitalar", "Clínicas de pronto-socorro", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-rolo.pdf" }] },
   "pulseira-em-folhas": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-folha.pdf" }] },
+  "pulseira-folha-autismo": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-folha.pdf" }] },
+  "pulseira-folha-doencas-ocultas": { segmentos: [SEG.hosp, SEG.hot, SEG.lab, SEG.ind], mercados: ["Hospitais e clínicas de grande porte", "Laboratórios de análises clínicas", "Ambulatórios empresariais", "Eventos, festivais e shows", "Parques, piscinas e controle de acesso", "Indústria (controle de visitantes)"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-classificacao-folha.pdf" }] },
   "pulseira-pronto-atendimento": { segmentos: [SEG.hosp], mercados: ["Unidades de pronto atendimento (UPAs)", "Setores de emergência hospitalar", "Clínicas de pronto-socorro"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-pulseira-dia.pdf" }] },
+  "etiqueta-aviso": { segmentos: [SEG.ind, SEG.lab, SEG.log], mercados: ["Produtos químicos", "Industrial", "Laboratório", "Logística"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
+  "etiqueta-inflamavel": { segmentos: [SEG.ind, SEG.lab, SEG.log], mercados: ["Produtos químicos", "Industrial", "Laboratório", "Logística"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
+  "etiqueta-medicamentos": { segmentos: [SEG.farm, SEG.hosp], mercados: ["Farmácia", "Medicamentos", "Hospitalar"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
+  "etiqueta-tag-de-mala": { segmentos: [SEG.hot, SEG.log], mercados: ["Remessa", "Hotelaria e turismo", "Logística"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
+  "etiqueta-vestuario": { segmentos: [SEG.var, SEG.ind], mercados: ["Vestuário", "Confecção", "Varejo"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
   "etiqueta-bopp": { segmentos: [SEG.ali, SEG.farm, SEG.hosp, SEG.lab], mercados: ["Alimentos", "Bebidas", "Cosméticos", "Farmácia", "Hospitalar", "Laboratório", "Remessa"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
   "etiqueta-couche": { segmentos: [SEG.log, SEG.var], mercados: ["Código de barras", "Controle interno", "Logística", "Promocional"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
   "etiqueta-poliester": { segmentos: [SEG.ativ, SEG.ind, SEG.lab], mercados: ["Ativo fixo", "Patrimônio", "Industrial", "Produtos químicos"], catalogos: [{ label: "Baixar catálogo", file: "Catalogo_-_Etiquetas.pdf" }] },
@@ -604,6 +771,9 @@ const EXTRA: Record<string, { usosExtra?: string[]; segmentos: string[]; mercado
   // usosExtra: etiqueta também no hospital (identificação de medicamentos), aprovado pelo Marcos (v132)
   "impressora-de-etiqueta-ga2408t": { usosExtra: ["Hospital e clínica"], segmentos: [SEG.log, SEG.ind, SEG.var, SEG.lab, SEG.farm], mercados: ["Logística e armazéns", "Indústria", "Varejo", "Laboratórios", "Farmacêutico", "Distribuição"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-impressora-etiqueta-ga2408t.pdf" }] },
   "impressora-industrial-gi2408t": { segmentos: [SEG.ind, SEG.log], mercados: ["Indústria pesada", "Logística e centros de distribuição", "Produção em larga escala", "Automotivo", "Químico"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-impressora-industrial-gi2408t.pdf" }] },
+  "epson-workforce-pro-wf-m5899": { segmentos: [SEG.hosp, SEG.edu, SEG.ind, SEG.var], mercados: ["Escritórios e grupos de trabalho", "Hospitalar", "Escolas e universidades", "Órgãos públicos", "Indústria (setor administrativo)", "Varejo (back office)"], catalogos: [] },
+  "epson-workforce-pro-wf-m5399": { segmentos: [SEG.hosp, SEG.edu, SEG.ind, SEG.var], mercados: ["Escritórios e grupos de trabalho", "Hospitalar", "Escolas e universidades", "Órgãos públicos", "Indústria (setor administrativo)", "Varejo (back office)"], catalogos: [] },
+  "epson-workforce-pro-wf-c5890": { segmentos: [SEG.hosp, SEG.edu, SEG.ind, SEG.var], mercados: ["Escritórios e grupos de trabalho", "Hospitalar", "Escolas e universidades", "Órgãos públicos", "Indústria (setor administrativo)", "Varejo (back office)"], catalogos: [] },
   "impressora-de-cupom-wp80c": { segmentos: [SEG.var, SEG.ali, SEG.farm], mercados: ["Varejo", "Restaurantes", "Farmácias", "Supermercados", "Conveniência"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-impressora-cupom-wp80c_1.pdf" }] },
   "totem-pro": { segmentos: [SEG.var, SEG.farm, SEG.hosp, SEG.ali, SEG.hot, SEG.edu], mercados: ["Varejo", "Supermercados", "Farmácias", "Hospitais", "Fast-food e restaurantes", "Hotelaria", "Bibliotecas"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-totem-pro_1.pdf" }] },
   "totem-smart": { segmentos: [SEG.var, SEG.farm, SEG.hosp, SEG.ali, SEG.hot, SEG.edu], mercados: ["Varejo", "Supermercados", "Farmácias", "Hospitais", "Fast-food e restaurantes", "Hotelaria", "Bibliotecas"], catalogos: [{ label: "Baixar catálogo", file: "catalogo-totem-smart_1.pdf" }] },

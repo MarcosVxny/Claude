@@ -208,6 +208,47 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ],
     sustain: false,
   },
+  "impressoras-epson": {
+    intro: {
+      title: "Impressoras Epson para o escritório,",
+      green: "na compra ou no outsourcing",
+      text: "A Camasso revende as impressoras e multifuncionais Epson WorkForce Pro e também as oferece em outsourcing: você usa o equipamento, paga uma mensalidade previsível e conta com manutenção, suporte técnico e reposição das bolsas de tinta no mesmo contrato.",
+    },
+    uses: [
+      { icon: "impressora", title: "Imprime documentos", text: "Contratos, relatórios e formulários em A4, com frente e verso automático." },
+      { icon: "equipe", title: "Atende grupos de trabalho", text: "Bolsas de tinta de alto rendimento para quem imprime muito." },
+      { icon: "conexao", title: "Copia, digitaliza e envia fax", text: "Nas multifuncionais WF-M5899 e WF-C5890, com alimentador automático." },
+      { icon: "cores", title: "Preto ou colorida", text: "Monocromáticas para o volume e colorida para o que precisa de cor." },
+    ],
+    chooser: {
+      title: "Qual Epson é a certa",
+      green: "para você?",
+      text: "Escolha pelo que a sua equipe precisa fazer: só imprimir, ou também copiar, digitalizar e enviar fax, em preto ou em cores.",
+      options: [
+        { label: "WF-M5899", tagline: "Multifuncional monocromática", text: "Imprime, copia, digitaliza e envia fax em preto, com alimentador de 50 folhas e frente e verso automático.", facts: [["Velocidade", "25 ISO ppm"], ["Tinta", "Até 40.000 páginas"]], fit: ["Escritórios e grupos de trabalho", "Hospitalar", "Órgãos públicos"], product: "epson-workforce-pro-wf-m5899" },
+        { label: "WF-M5399", tagline: "Impressora monocromática", text: "Só impressão, em preto, para alto volume com frente e verso automático.", facts: [["Velocidade", "25 ISO ppm"], ["Tinta", "Até 40.000 páginas"]], fit: ["Escritórios e grupos de trabalho", "Escolas e universidades", "Back office"], product: "epson-workforce-pro-wf-m5399" },
+        { label: "WF-C5890", tagline: "Multifuncional colorida", text: "Imprime, copia, digitaliza e envia fax em cores, com alimentador de 50 folhas e frente e verso automático.", facts: [["Velocidade", "25 ISO ppm em cores"], ["Tinta", "10.000 preto / 5.000 cores"]], fit: ["Escritórios", "Marketing e comercial", "Escolas"], product: "epson-workforce-pro-wf-c5890" },
+      ],
+    },
+    why: {
+      title: "Por que contratar a Epson",
+      green: "com a Camasso",
+      items: [
+        { icon: "carteira", title: "Compra ou outsourcing", text: "Revenda Camasso ou mensalidade previsível, sem custo de aquisição." },
+        MANUT,
+        { icon: "reposicao", title: "Tinta no mesmo contrato", text: "Reposição das bolsas de tinta no outsourcing." },
+        { icon: "atualizado", title: "Baixo consumo de energia", text: "Tecnologia PrecisionCore Heat-Free, que não aquece para imprimir." },
+        SUPORTE,
+      ],
+    },
+    sectors: ["hospitalar-e-saude", "educacao-e-bibliotecas", "laboratorios-e-diagnostico", "industria", "logistica-armazens-distribuicao-e-transporte", "varejo-supermercados-e-conveniencia"],
+    faq: [
+      { q: "A Camasso fabrica essas impressoras?", a: "Não. As impressoras são da Epson. A Camasso faz a revenda e o outsourcing, com manutenção e suporte técnico." },
+      { q: "Posso comprar em vez de contratar o outsourcing?", a: "Sim. Você pode comprar a impressora pela Camasso ou contratar o outsourcing, com manutenção e tinta no contrato." },
+      FAQ_SP,
+    ],
+    sustain: false,
+  },
   notebooks: {
     intro: {
       title: "Computadores para a sua equipe,",

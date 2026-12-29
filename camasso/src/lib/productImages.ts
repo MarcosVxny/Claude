@@ -112,6 +112,9 @@ export const GALLERY: Record<string, string[]> = {
     "/img/p/pulseira-classificacao-em-rolo-9.webp",
     "/img/p/pulseira-classificacao-em-rolo-10.webp"
   ],
+  // montadas a partir da estampa do catálogo (v133); trocar por fotos reais quando chegarem
+  "pulseira-folha-autismo": ["/img/p/pulseira-folha-autismo-1.webp", "/img/p/pulseira-folha-autismo-2.webp", "/img/p/pulseira-folha-autismo-3.webp"],
+  "pulseira-folha-doencas-ocultas": ["/img/p/pulseira-folha-doencas-ocultas-1.webp", "/img/p/pulseira-folha-doencas-ocultas-2.webp", "/img/p/pulseira-folha-doencas-ocultas-3.webp"],
   "pulseira-em-folhas": [
     "/img/p/pulseira-em-folhas-1.webp",
     "/img/p/pulseira-em-folhas-2.webp",
@@ -142,23 +145,46 @@ export const GALLERY: Record<string, string[]> = {
     "/img/p/ribbon-resina-1.webp",
     "/img/p/ribbon-resina-2.webp"
   ],
+  // Epson: fotos enviadas pela Camasso (a frontal da pasta M5899 era a da C5890 e ficou de fora)
+  "epson-workforce-pro-wf-m5899": ["/img/p/epson-workforce-pro-wf-m5899-1.webp", "/img/p/epson-workforce-pro-wf-m5899-2.webp", "/img/p/epson-workforce-pro-wf-m5899-3.webp", "/img/p/epson-workforce-pro-wf-m5899-4.webp"],
+  "epson-workforce-pro-wf-m5399": ["/img/p/epson-workforce-pro-wf-m5399-1.webp", "/img/p/epson-workforce-pro-wf-m5399-2.webp", "/img/p/epson-workforce-pro-wf-m5399-3.webp", "/img/p/epson-workforce-pro-wf-m5399-4.webp", "/img/p/epson-workforce-pro-wf-m5399-5.webp"],
+  "epson-workforce-pro-wf-c5890": ["/img/p/epson-workforce-pro-wf-c5890-1.webp", "/img/p/epson-workforce-pro-wf-c5890-2.webp", "/img/p/epson-workforce-pro-wf-c5890-3.webp", "/img/p/epson-workforce-pro-wf-c5890-4.webp", "/img/p/epson-workforce-pro-wf-c5890-5.webp"],
+  // etiquetas por aplicação (fotos enviadas pela Camasso, v133)
+  "etiqueta-aviso": ["/img/p/etiqueta-aviso-1.webp"],
+  "etiqueta-inflamavel": ["/img/p/etiqueta-inflamavel-1.webp"],
+  "etiqueta-medicamentos": ["/img/p/etiqueta-medicamentos-1.webp"],
+  "etiqueta-tag-de-mala": ["/img/p/etiqueta-tag-de-mala-1.webp"],
+  "etiqueta-vestuario": ["/img/p/etiqueta-vestuario-1.webp"],
   "etiqueta-bopp": [
     "/img/p/etiqueta-bopp-1.webp",
     "/img/p/etiqueta-bopp-2.webp",
     "/img/p/etiqueta-bopp-3.webp",
-    "/img/p/etiqueta-bopp-4.webp"
+    "/img/p/etiqueta-bopp-4.webp",
+    "/img/p/etiqueta-bopp-5.webp",
+    "/img/p/etiqueta-bopp-6.webp",
+    "/img/p/etiqueta-bopp-7.webp",
+    "/img/p/etiqueta-bopp-8.webp",
+    "/img/p/etiqueta-bopp-9.webp"
   ],
   "etiqueta-couche": [
     "/img/p/etiqueta-couche-1.webp",
     "/img/p/etiqueta-couche-2.webp",
     "/img/p/etiqueta-couche-3.webp",
-    "/img/p/etiqueta-couche-4.webp"
+    "/img/p/etiqueta-couche-4.webp",
+    "/img/p/etiqueta-couche-5.webp",
+    "/img/p/etiqueta-couche-6.webp",
+    "/img/p/etiqueta-couche-7.webp",
+    "/img/p/etiqueta-couche-8.webp",
+    "/img/p/etiqueta-couche-9.webp"
   ],
   "etiqueta-poliester": [
     "/img/p/etiqueta-poliester-1.webp",
     "/img/p/etiqueta-poliester-2.webp",
     "/img/p/etiqueta-poliester-3.webp",
-    "/img/p/etiqueta-poliester-4.webp"
+    "/img/p/etiqueta-poliester-4.webp",
+    "/img/p/etiqueta-poliester-5.webp",
+    "/img/p/etiqueta-poliester-6.webp",
+    "/img/p/etiqueta-poliester-7.webp"
   ],
   "embalagem-unitarizacao": [
     "/img/p/embalagem-unitarizacao-1.webp",
