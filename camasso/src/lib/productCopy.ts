@@ -53,7 +53,7 @@ const insumo = (name: string, uso: string, escolha: string[], comp: string): Blo
   {
     h: "Fabricação própria e qualidade",
     p: [
-      "Produzimos em Barueri (SP), em operação certificada ISO 9001, com controle de qualidade e prazo previsível.",
+      "Produzimos em Barueri (SP), com controle de qualidade e prazo previsível.",
       "Medidas, cores e personalização podem ser definidas sob demanda. Fale com a nossa equipe para receber uma proposta.",
     ],
   },
@@ -81,10 +81,6 @@ const faqBase = (name: string, tipo: "equip" | "insumo") => [
   tipo === "equip"
     ? { q: "O que está incluído no outsourcing?", a: "Equipamento em comodato, manutenção preventiva e corretiva, substituição de peças e equipamentos e suporte técnico, no estado de São Paulo." }
     : { q: "Dá para personalizar medidas e cores?", a: "Sim, sob demanda. Informe a aplicação e a quantidade e a nossa equipe indica a melhor configuração." },
-  {
-    q: "Quais certificações a Camasso possui?",
-    a: "ISO 9001 (qualidade), ISO 14001 (meio ambiente) e ISO 45001 (segurança do trabalho). Veja os certificados na página de Certificações.",
-  },
 ];
 
 export const COPY: Record<string, Copy> = {

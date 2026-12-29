@@ -302,7 +302,6 @@ export const MENU: MenuGroup[] = [
       {
         links: [
           { label: "Quem somos", href: "/quem-somos/" },
-          { label: "Certificações", href: "/certificacoes/" },
           { label: "Trabalhe conosco", href: "https://www.linkedin.com/company/camasso/jobs/", external: true },
         ],
       },
@@ -310,12 +309,13 @@ export const MENU: MenuGroup[] = [
   },
   {
     label: "Conteúdos",
-    href: "/#blog",
+    href: "/blog/",
     cols: [
       {
         links: [
-          { label: "Blog", href: "/#blog" },
+          { label: "Blog", href: "/blog/" },
           { label: "YouTube", href: "https://www.youtube.com/@camassosolucoes7538", external: true },
+          { label: "Instagram", href: "https://www.instagram.com/camasso_do_brasil/", external: true },
         ],
       },
     ],

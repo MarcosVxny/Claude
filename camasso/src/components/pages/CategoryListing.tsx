@@ -5,13 +5,15 @@ import { Search } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { COMPANY } from "@/components/sections/data";
 import type { Category, Product } from "@/lib/catalog";
+import { USOS, usoMatch, usosFor } from "@/lib/usos";
 
 type Sibling = { slug: string; name: string };
 
-/** Listagem da categoria: busca, filtros de linha e marca à esquerda, produtos à direita (como no Simpress). */
+/** Listagem da categoria: busca, filtro por uso (a dor do cliente) e marca à esquerda, produtos à direita. */
 export function CategoryListing({ family, category, products, siblings }: { family: string; category: Category; products: Product[]; siblings: Sibling[] }) {
   const [q, setQ] = useState("");
-  const [linhas, setLinhas] = useState<string[]>([]);
+  const [uso, setUso] = useState<string>("");
+  const usos = useMemo(() => usosFor(products), [products]);
   const [marcas, setMarcas] = useState<string[]>([]);
   const toggle = (set: (f: (v: string[]) => string[]) => void, v: string) => set((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
   void siblings;
@@ -21,10 +23,10 @@ export function CategoryListing({ family, category, products, siblings }: { fami
       products.filter(
         (p) =>
           (!q || p.name.toLowerCase().includes(q.toLowerCase())) &&
-          (!linhas.length || (p.linha && linhas.includes(p.linha))) &&
+          (!uso || usoMatch(p, USOS.find((u) => u.label === uso)!)) &&
           (!marcas.length || (p.marca && marcas.includes(p.marca))),
       ),
-    [products, q, linhas, marcas],
+    [products, q, uso, marcas],
   );
 
   const Check = ({ label, on, onChange }: { label: string; on: boolean; onChange: () => void }) => (
@@ -46,16 +48,18 @@ export function CategoryListing({ family, category, products, siblings }: { fami
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cm-text" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" className="w-full rounded-full bg-cm-muted py-2.5 pl-10 pr-4 text-[15px] outline-none ring-cm-green/40 focus:ring-2" />
           </label>
-                    {category.linhas.length > 0 && (
+          {usos.length > 0 && (
             <>
-              <h2 className="mt-5 text-[16px] font-semibold text-cm-dark">Categoria</h2>
-              <ul className="mt-2 space-y-1">
-                {["Todos", ...category.linhas].map((l) => {
-                  const on = l === "Todos" ? linhas.length === 0 : linhas.includes(l);
+              <h2 className="mt-5 text-[16px] font-semibold text-cm-dark">Onde você vai usar?</h2>
+              <ul className="mt-2 space-y-0.5">
+                {["", ...usos.map((u) => u.label)].map((l) => {
+                  const on = uso === l;
+                  const n = l ? products.filter((p) => usoMatch(p, USOS.find((u) => u.label === l)!)).length : products.length;
                   return (
-                    <li key={l}>
-                      <button type="button" onClick={() => setLinhas(l === "Todos" ? [] : [l])} className={`block py-1 text-left text-[15px] ${on ? "font-semibold text-cm-green-dark" : "text-cm-dark/80 hover:text-cm-green-dark"}`}>
-                        {l}
+                    <li key={l || "todos"}>
+                      <button type="button" onClick={() => setUso(l)} aria-pressed={on} className={`flex w-full items-center justify-between gap-3 rounded-[10px] px-2.5 py-1.5 text-left text-[15px] transition-colors ${on ? "bg-cm-green/10 font-semibold text-cm-green-dark" : "text-cm-dark/80 hover:bg-cm-dark/[0.04] hover:text-cm-green-dark"}`}>
+                        <span>{l || "Todos"}</span>
+                        <span className="text-[12.5px] font-medium text-cm-text/70">{n}</span>
                       </button>
                     </li>
                   );

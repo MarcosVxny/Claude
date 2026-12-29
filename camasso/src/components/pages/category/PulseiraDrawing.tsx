@@ -24,25 +24,52 @@ type Model = {
   r2: number;
   neo?: boolean;
   specs: [string, string][];
+  /** cores do catálogo (página "Cores disponíveis") */
+  colors: Cor[];
+  /** onde vai a cor, como no catálogo: ends = lacre + metade final (área de impressão fica branca); body = corpo todo; full = pulseira toda */
+  paint: "ends" | "body" | "full" | "bears";
+  /** onde vão os dados: std = depois do lacre até a metade; compact = bloco curto perto do lacre; neo = só na cabeça quadrada */
+  print: "std" | "compact" | "neo";
 };
+type Cor = { n: string; c: string };
+
+// Cores tiradas das amostras dos catálogos Camasso
+const BASE8: Cor[] = [
+  { n: "Branco", c: "#ffffff" }, { n: "Verde", c: "#00d951" }, { n: "Azul", c: "#004aad" }, { n: "Amarelo", c: "#fffc00" },
+  { n: "Laranja", c: "#ff751f" }, { n: "Vermelho", c: "#ff3131" }, { n: "Roxo", c: "#8c52ff" }, { n: "Cinza", c: "#a6a6a6" },
+];
+const BASE7 = BASE8.slice(0, 7);
+const FOLHA: Cor[] = [
+  { n: "Branco", c: "#ffffff" }, { n: "Amarelo", c: "#ffe61d" }, { n: "Amarelo (flúor)", c: "#e1ff01" }, { n: "Azul Claro", c: "#91d8f8" },
+  { n: "Azul", c: "#2957a4" }, { n: "Azul Flúor", c: "#0098db" }, { n: "Azul Escuro", c: "#27395f" }, { n: "Prata", c: "#aaabaf" },
+  { n: "Cinza", c: "#606062" }, { n: "Preto", c: "#000000" }, { n: "Dourado", c: "#d2ab67" }, { n: "Marrom", c: "#a78b6b" },
+  { n: "Rosa Chiclete", c: "#f16ca7" }, { n: "Pink (flúor)", c: "#eb288f" }, { n: "Verde água", c: "#44b98c" }, { n: "Verde (Flúor)", c: "#64ff01" },
+  { n: "Verde", c: "#6cbe50" }, { n: "Verde Bandeira", c: "#1f5438" }, { n: "Verde Esmeralda", c: "#007f62" }, { n: "Laranja Claro", c: "#f58634" },
+  { n: "Laranja", c: "#ee4e37" }, { n: "Salmão", c: "#f36c59" }, { n: "Laranja (Flúor)", c: "#ff5a01" }, { n: "Roxo", c: "#523e7d" },
+  { n: "Rosa", c: "#f16ca7" }, { n: "Vermelho", c: "#ea0945" }, { n: "Lilás Claro", c: "#8d77b5" }, { n: "Vermelho Flúor", c: "#ea0945" },
+  { n: "Cereja", c: "#a0324f" },
+];
+const SO_FOLHA = ["Rosa Chiclete", "Pink (flúor)", "Lilás Claro", "Vermelho Flúor", "Cereja"];
+const ROLO = FOLHA.filter((c) => !SO_FOLHA.includes(c.n));
+const NEO: Cor[] = [{ n: "Branco", c: "#ffffff" }, { n: "Ursinho rosa", c: "#f08db4" }, { n: "Ursinho azul", c: "#6fa8dc" }];
 
 const MODELS: Model[] = [
   { key: "premium", label: "Premium", slug: "pulseira-premium-adulto", L: 270, W: 24, lac: 25, lw: 0.89, shoulder: "step", pattern: "zig", rows: 5, r1: 1.5, r2: 2.5,
-    specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", "7 opções"]] },
+    specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", `${BASE8.length} opções`]], colors: BASE8, paint: "ends", print: "std" },
   { key: "infantil", label: "Premium Infantil", slug: "pulseira-premium-infantil", L: 210, W: 20, lac: 25, lw: 0.88, shoulder: "step", pattern: "zig", rows: 5, r1: 1.5, r2: 2.5,
-    specs: [["Dimensões", "20 x 210 mm"], ["Área de impressão", "20 x 150 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cor", "Branco"]] },
+    specs: [["Dimensões", "20 x 210 mm"], ["Área de impressão", "20 x 150 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cor", "Branco"]], colors: [BASE8[0]], paint: "ends", print: "compact" },
   { key: "neonatal", label: "Premium Neonatal", slug: "pulseira-premium-neonatal", L: 204, W: 26, lac: 0, lw: 1, shoulder: "none", pattern: "none", r1: 5, r2: 3, neo: true,
-    specs: [["Dimensões", "26 x 204 mm"], ["Área de impressão", "40 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Modelos", "Branco, ursinho rosa e ursinho azul"]] },
+    specs: [["Dimensões", "26 x 204 mm"], ["Área de impressão", "40 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Modelos", "Branco, ursinho rosa e ursinho azul"]], colors: NEO, paint: "bears", print: "neo" },
   { key: "soft", label: "Soft", slug: "pulseira-soft", L: 270, W: 24, lac: 26, lw: 0.81, shoulder: "flare", pattern: "sqray", r1: 1.5, r2: 2.5,
-    specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "5 dias"], ["Resistência", "Média"], ["Cores", "7 opções"]] },
+    specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "5 dias"], ["Resistência", "Média"], ["Cores", `${BASE8.length} opções`]], colors: BASE8, paint: "ends", print: "std" },
   { key: "cartucho", label: "Cartucho", slug: "pulseira-cartucho", L: 279, W: 25, lac: 27.5, lw: 0.94, shoulder: "step", pattern: "zig", rows: 5, r1: 1.5, r2: 2.5,
-    specs: [["Dimensões", "25 x 279 mm (adulto)"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Transferência térmica"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Compatível com", "ZD510 e HC100"]] },
+    specs: [["Dimensões", "25 x 279 mm (adulto)"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Transferência térmica"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Compatível com", "ZD510 e HC100"]], colors: BASE7, paint: "ends", print: "std" },
   { key: "rolo", label: "Classificação em rolo", slug: "pulseira-classificacao-em-rolo", L: 270, W: 15, lac: 26, lw: 0.92, shoulder: "step", pattern: "chev", rows: 4, r1: 1.2, r2: 2,
-    specs: [["Dimensões", "15 x 270 mm"], ["Área de impressão", "12 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", "Mais de 20 cores"]] },
+    specs: [["Dimensões", "15 x 270 mm"], ["Área de impressão", "12 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", `${ROLO.length} opções`]], colors: ROLO, paint: "full", print: "std" },
   { key: "folha", label: "Classificação em folha", slug: "pulseira-em-folhas", L: 240, W: 18, lac: 18, lw: 1, shoulder: "none", pattern: "sq", r1: 2.5, r2: 2.5,
-    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", "29 opções"]] },
+    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${FOLHA.length} opções`]], colors: FOLHA, paint: "full", print: "std" },
   { key: "dia", label: "DIA (pronto atendimento)", slug: "pulseira-pronto-atendimento", L: 270, W: 24, lac: 28, lw: 0.95, shoulder: "step", pattern: "zig", rows: 4, r1: 1.5, r2: 2.5,
-    specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "Papel"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", "7 opções"]] },
+    specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "Papel"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${BASE7.length} opções`]], colors: BASE7, paint: "body", print: "std" },
 ];
 
 type P2 = [number, number];
@@ -156,17 +183,82 @@ function pattern(m: Model): P2[][] {
   return out;
 }
 
+/** meia-largura da pulseira em s (pela borda de cima do contorno) */
+function widthFn(out: P2[]) {
+  const top: P2[] = [];
+  for (const p of out) {
+    if (top.length && p[0] < top[top.length - 1][0] - 1e-6) break;
+    if (p[1] >= 0) top.push(p);
+  }
+  return (s: number) => {
+    for (let i = 1; i < top.length; i++)
+      if (top[i][0] >= s) {
+        const [s0, t0] = top[i - 1], [s1, t1] = top[i];
+        return s1 - s0 < 1e-6 ? Math.max(t0, t1) : t0 + ((t1 - t0) * (s - s0)) / (s1 - s0);
+      }
+    return 0;
+  };
+}
+
+/** faixas da pulseira pintadas na cor escolhida, como na página de cores do catálogo */
+function paintRanges(m: Model): [number, number][] {
+  if (m.paint === "full") return [[0, m.L]];
+  if (m.paint === "body") return [[m.lac, m.L]];
+  if (m.paint === "ends") return [[0, m.lac], [m.L / 2, m.L]];
+  return [];
+}
+
+// código de barras e QR de exemplo (fixos, para o desenho não "piscar")
+const BARS = [1, 0, 2, 1, 1, 0, 3, 1, 2, 0, 1, 1, 0, 2, 1, 3, 0, 1, 2, 1, 1, 0, 2, 2, 1, 0, 1, 3, 1, 0, 2, 1];
+const QR = (() => {
+  const n = 9, g: number[][] = [];
+  for (let i = 0; i < n; i++) {
+    g.push([]);
+    for (let j = 0; j < n; j++) {
+      const f = (a: number, b: number) => i >= a && i < a + 3 && j >= b && j < b + 3;
+      const fin = f(0, 0) || f(0, 6) || f(6, 0);
+      g[i].push(fin ? ((i % 6 === 1 && j % 6 === 1) || !(i % 6 === 1 || j % 6 === 1) ? 1 : 0) : (i * 7 + j * 13 + i * j) % 3 === 0 ? 1 : 0);
+    }
+  }
+  return g;
+})();
+
+/** dados impressos de exemplo: regra Camasso = depois do lacre e nunca passando da metade da pulseira */
+function printLayout(m: Model) {
+  const hw = m.W / 2;
+  if (m.print === "neo") return { s0: 4, s1: 41, lines: ["RN DE MARIA DA SILVA", "Nasc.: 12/05/2025  08:42", "Pront.: 004587  Sexo: F"], size: 2.15, gap: 3.4, t0: hw * 0.42, qr: 8, bars: 0 };
+  if (m.print === "compact") return { s0: m.lac + 3, s1: m.lac + 58, lines: ["JOÃO P. DA SILVA", "Nasc.: 03/09/2019", "Pront.: 004587"], size: 2.5, gap: 4, t0: hw * 0.5, qr: 11, bars: 0 };
+  const narrow = m.W < 17;
+  return {
+    s0: m.lac + 3,
+    s1: m.L / 2 - 2,
+    lines: narrow ? ["MARIA DA SILVA", "Pront.: 004587"] : ["MARIA DA SILVA", "Nasc.: 12/05/1985   Sexo: F", "Mãe: Ana Maria da Silva", "Pront.: 004587"],
+    size: narrow ? 2.4 : 2.45,
+    gap: narrow ? 4 : 4.1,
+    t0: narrow ? hw * 0.34 : hw * 0.62,
+    qr: narrow ? 9 : 12,
+    bars: narrow ? 22 : 26,
+  };
+}
+
+const sFlatNow = (W: number, H: number, mob: boolean, m: Model) => (mob ? H * (m.neo ? 0.41 : 0.45) : W * 0.43);
+
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 
 export function PulseiraDrawing() {
   const [mi, setMi] = useState(0);
   const [mode, setMode] = useState<"auto" | "flat" | "closed">("auto");
+  const [ci, setCi] = useState(0);
+  const [printOn, setPrintOn] = useState(true);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ mi: 0, mode: "auto" as "auto" | "flat" | "closed", restart: 0 });
+  const state = useRef({ mi: 0, mode: "auto" as "auto" | "flat" | "closed", restart: 0, ci: 0, printOn: true });
   state.current.mi = mi;
   state.current.mode = mode;
+  state.current.ci = ci;
+  state.current.printOn = printOn;
   useEffect(() => {
     state.current.restart++;
+    setCi(0);
   }, [mi]);
   const m = MODELS[mi];
 
@@ -189,7 +281,7 @@ export function PulseiraDrawing() {
     ro.observe(cv);
 
     let k = 0, yaw = 0, pitch = 0, prog = reduce ? 1 : 0, clock = 0, last = performance.now(), seen = -1;
-    let visible = false, raf = 0, dragging = false, cache: { key: string; out: P2[]; pat: P2[][] } | null = null;
+    let visible = false, raf = 0, dragging = false, cache: { key: string; out: P2[]; pat: P2[][]; w: (s: number) => number } | null = null;
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -202,7 +294,10 @@ export function PulseiraDrawing() {
         k = 0;
       }
       const model = MODELS[st.mi];
-      if (!cache || cache.key !== model.key) cache = { key: model.key, out: outline(model), pat: pattern(model) };
+      if (!cache || cache.key !== model.key) {
+        const out = outline(model);
+        cache = { key: model.key, out, pat: pattern(model), w: widthFn(out) };
+      }
       prog = Math.min(1, prog + dt / 2.2);
       if (prog >= 1) clock += dt;
       // automático: aberta 4 s, fecha, gira 6 s, abre de novo
@@ -240,11 +335,52 @@ export function PulseiraDrawing() {
         return [(len - cx) / U, t / U, -(n - cn) / U];
       };
       const flat = (s: number, t: number): V3 => [(s - L / 2) / U, t / U, 0];
-      const polys: Poly[] = [{ pts: cache.out.map(([s, t]) => F(s, t)), closed: true, color: INK, width: 1.5 }];
-      cache.pat.forEach((p) => polys.push({ pts: p.map(([s, t]) => F(s, t)), color: INK, width: 1.1 }));
+      const polys: Poly[] = [];
+      const labels: Label[] = [];
       const mob = W < 640;
       const da = Math.max(0, 1 - e * 4);
-      const labels: Label[] = [];
+      // cor escolhida: faixas em pequenos quadriláteros para acompanhar a pulseira quando ela fecha
+      const cor = model.colors[Math.min(st.ci, model.colors.length - 1)];
+      const wf = cache.w;
+      const quad = (a0: number, a1: number, t0: number, t1: number, fill: string, alpha = 0.95) =>
+        polys.push({ pts: [F(a0, t0), F(a1, t0), F(a1, t1), F(a0, t1)], fill, under: true, alpha });
+      if (cor.c !== "#ffffff")
+        for (const [r0, r1] of paintRanges(model))
+          for (let q = r0; q < r1; q += 3) {
+            const q1 = Math.min(r1, q + 3.2), w = Math.min(wf(q + 0.01), wf(Math.min(q1, model.L - 0.01)));
+            quad(q, q1, -w, w, cor.c);
+          }
+      // neonatal ursinho: ursinhos no corpo, como no catálogo
+      if (model.paint === "bears" && cor.c !== "#ffffff")
+        for (let q = 62, i = 0; q < 172; q += 15, i++) {
+          const ct = i % 2 ? 1.6 : -1.6, circ = (cs: number, cc: number, r: number): V3[] => Array.from({ length: 13 }, (_, j) => F(cs + Math.cos((j / 12) * Math.PI * 2) * r, cc + Math.sin((j / 12) * Math.PI * 2) * r));
+          polys.push({ pts: circ(q, ct, 2.2), fill: cor.c, under: true, alpha: 0.9 });
+          polys.push({ pts: circ(q - 1.6, ct + 1.8, 0.85), fill: cor.c, under: true, alpha: 0.9 });
+          polys.push({ pts: circ(q + 1.6, ct + 1.8, 0.85), fill: cor.c, under: true, alpha: 0.9 });
+        }
+      // dados impressos (exemplo): texto, código de barras e QR, só na área de impressão
+      if (st.printOn) {
+        const pl = printLayout(model);
+        const pxmm = (sFlatNow(W, H, mob, model) + 0) / U;
+        const ta = Math.max(0, 1 - e * 5);
+        pl.lines.forEach((tx, i) =>
+          labels.push({ p: flat(pl.s0, pl.t0 - i * pl.gap), text: tx, align: "left", size: pl.size * pxmm, weight: i === 0 ? 700 : 500, color: "#141414", alpha: ta, rot: mob ? (Math.PI / 2) * (1 - e) : 0 }),
+        );
+        const hwp = Math.min(wf(pl.s1 - pl.qr), model.W / 2) * 0.78;
+        const qrS = pl.s1 - pl.qr, qm = pl.qr / 9;
+        QR.forEach((row, i) => row.forEach((b, j) => b && quad(qrS + j * qm, qrS + (j + 1) * qm, pl.qr / 2 - (i + 1) * qm, pl.qr / 2 - i * qm, "#141414", 1)));
+        if (pl.bars) {
+          let q = qrS - 3 - pl.bars;
+          for (const b of BARS) {
+            const bw = 0.32 + b * 0.32;
+            if (q + bw > qrS - 3) break;
+            quad(q, q + bw, -hwp, hwp, "#141414", 1);
+            q += bw + 0.45;
+          }
+        }
+      }
+      polys.push({ pts: cache.out.map(([s, t]) => F(s, t)), closed: true, color: INK, width: 1.5 });
+      cache.pat.forEach((p) => polys.push({ pts: p.map(([s, t]) => F(s, t)), color: INK, width: 1.1 }));
       if (da > 0) {
         const hw = model.W / 2;
         if (model.neo) polys.push({ pts: [flat(-6, -17), flat(L + 6, -17), flat(L + 6, 17), flat(-6, 17)], closed: true, color: DIMC, width: 1, alpha: da });
@@ -261,7 +397,7 @@ export function PulseiraDrawing() {
         }
       }
       // celular: aberta fica em pé, como no catálogo (lacre em cima); ao fechar volta a deitar
-      const sFlat = mob ? H * (model.neo ? 0.41 : 0.45) : W * 0.43;
+      const sFlat = sFlatNow(W, H, mob, model);
       const sClosed = (Math.min(W, H) * 0.3) / (R / U);
       const cam = { yaw, pitch, D: 4, scale: sFlat + (sClosed - sFlat) * e, cy: mob && model.neo ? H * 0.05 * (1 - e) : 0, roll: mob ? (Math.PI / 2) * (1 - e) : 0 };
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -321,7 +457,7 @@ export function PulseiraDrawing() {
           Desenho técnico das <span className="text-cm-green-dark">nossas pulseiras</span>
         </h2>
         <p className="mt-4 max-w-[720px] text-pretty text-[17px] leading-[27px] text-cm-text">
-          Cada modelo como está no catálogo, com as medidas reais. Veja a pulseira aberta, como sai do rolo, e fechada, como fica no pulso.
+          Cada modelo como está no catálogo, com as medidas e as cores reais. Escolha a cor, veja onde vão os dados impressos e a pulseira aberta, como sai do rolo, ou fechada, como fica no pulso.
         </p>
       </div>
       <div className="cm-container mt-8 flex flex-wrap gap-2" data-reveal>
@@ -352,7 +488,35 @@ export function PulseiraDrawing() {
         </div>
         <div key={m.key} className="tl-card-lite rounded-[24px] bg-white p-6 shadow-[0_2px_14px_rgba(6,31,30,0.06)]">
           <h3 className="text-[21px] font-semibold text-cm-dark">Pulseira {m.label}</h3>
-          <dl className="mt-4 divide-y divide-cm-dark/10">
+          <div className="mt-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[13px] font-medium text-cm-text">Cor</span>
+              <span className="text-[13.5px] font-semibold text-cm-dark">{m.colors[Math.min(ci, m.colors.length - 1)].n}</span>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Cor da pulseira">
+              {m.colors.map((c, i) => (
+                <button
+                  key={c.n}
+                  type="button"
+                  role="radio"
+                  aria-checked={i === ci}
+                  aria-label={c.n}
+                  title={c.n}
+                  onClick={() => setCi(i)}
+                  className={`size-7 rounded-full border transition-transform hover:scale-110 ${i === ci ? "ring-2 ring-cm-green-dark ring-offset-2" : ""} ${c.c === "#ffffff" ? "border-cm-dark/25" : "border-black/10"}`}
+                  style={{ background: c.n.startsWith("Ursinho") ? `radial-gradient(circle at 50% 55%, ${c.c} 0 34%, #fff 36%)` : c.c }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-cm-muted px-3.5 py-2.5">
+            <span className="text-[14px] font-medium text-cm-dark">Com impressão (dados do paciente)</span>
+            <button type="button" role="switch" aria-checked={printOn} aria-label="Com impressão" onClick={() => setPrintOn((v) => !v)} className={`relative h-6 w-11 min-w-11 max-w-11 shrink-0 rounded-full p-0 transition-colors ${printOn ? "bg-cm-green-dark" : "bg-cm-dark/20"}`}>
+              <span className={`absolute left-0 top-0.5 size-5 rounded-full bg-white shadow transition-transform ${printOn ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+            </button>
+          </div>
+          <p className="mt-2 text-[12.5px] leading-[18px] text-cm-text">{m.print === "neo" ? "Na Neonatal os dados vão só na parte quadrada." : m.print === "compact" ? "Na Infantil os dados ficam num bloco curto, logo depois do lacre." : "Os dados vão depois do lacre e nunca passam da metade da pulseira."} Dados de exemplo.</p>
+          <dl className="mt-3 divide-y divide-cm-dark/10">
             {m.specs.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-2.5 text-[14.5px]">
                 <dt className="text-cm-text">{k}</dt>

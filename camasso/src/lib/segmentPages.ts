@@ -58,12 +58,11 @@ export const DIFERENCIAIS = [
   { icon: "seguranca", title: "Outsourcing com manutenção inclusa", text: "Equipamento sem custo de aquisição, com manutenção preventiva e corretiva e troca de peças no mesmo contrato." },
   { icon: "fabrica", title: "Fabricação própria de insumos", text: "Pulseiras, etiquetas e embalagens produzidas em Barueri (SP), com controle de qualidade do início ao fim." },
   { icon: "caminhao", title: "Suporte em SP, entrega no Brasil", text: "Outsourcing com suporte técnico no estado de São Paulo; insumos e equipamentos entregues em todo o Brasil." },
-  { icon: "patrimonio", title: "Operação certificada", text: "ISO 9001 (qualidade), ISO 14001 (meio ambiente) e ISO 45001 (saúde e segurança do trabalho)." },
+  { icon: "patrimonio", title: "Mais de 20 anos de mercado", text: "Desde 2006 em ambientes críticos como hospitais, indústrias e operações logísticas." },
   { icon: "escritorio", title: "Um só parceiro", text: "Equipamento, insumo e suporte com a mesma empresa: menos fornecedores, menos chamados, mais controle." },
 ] as const satisfies readonly { icon: IconKey; title: string; text: string }[];
 
 export const SUSTENTABILIDADE = [
-  { title: "Gestão ambiental certificada", text: "Operação certificada ISO 14001, além de ISO 9001 e ISO 45001." },
   { title: "Logística reversa", text: "No outsourcing, o equipamento volta para a Camasso ao fim do contrato e é reaproveitado ou destinado corretamente." },
   { title: "Impressão sem tinta", text: "A impressão térmica dispensa tinta e toner, e a produção sob demanda reduz sobras e desperdício." },
   { title: "Mais vida útil", text: "Manutenção preventiva e troca de peças prolongam a vida dos equipamentos e reduzem o descarte." },
@@ -345,7 +344,7 @@ export const SEGMENT_CONTENT: Record<string, SegContent> = {
     advantages: [
       { title: "Fornecimento por licitação", text: "Documentação e processos para contratação pública." },
       { title: "Entrega em todo o Brasil", text: "Insumos e equipamentos em qualquer estado; outsourcing no estado de São Paulo." },
-      { title: "Operação certificada", text: "ISO 9001, ISO 14001 e ISO 45001." },
+      { title: "Mais de 20 anos de mercado", text: "Desde 2006 atendendo operações críticas." },
     ],
     solutionsTitle: "O que a Camasso fornece para órgãos públicos",
     solutions: [

@@ -1,7 +1,7 @@
 /** Mini-renderizador de desenho técnico em linha (canvas 2D com projeção 3D). Sem biblioteca. */
 export type V3 = [number, number, number];
-export type Poly = { pts: V3[]; closed?: boolean; color?: string; width?: number; dash?: number[]; fill?: string; alpha?: number; group?: number };
-export type Label = { p: V3; text: string; align?: CanvasTextAlign; color?: string; size?: number; weight?: number; alpha?: number; group?: number; dy?: number };
+export type Poly = { pts: V3[]; closed?: boolean; color?: string; width?: number; dash?: number[]; fill?: string; alpha?: number; group?: number; /** só preenchimento, pintado antes de todos os traços (cor da pulseira, QR) */ under?: boolean };
+export type Label = { p: V3; text: string; align?: CanvasTextAlign; color?: string; size?: number; weight?: number; alpha?: number; group?: number; dy?: number; /** gira o texto (rad), para seguir a pulseira em pé no celular */ rot?: number; font?: string };
 export type Cam = { yaw: number; pitch: number; scale: number; D: number; cy?: number; roll?: number };
 
 export const INK = "#0b7a45";
@@ -29,10 +29,21 @@ export function draw(ctx: CanvasRenderingContext2D, W: number, H: number, polys:
   ctx.clearRect(0, 0, W, H);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  const total = polys.reduce((n, p) => n + p.pts.length, 0);
+  const total = polys.reduce((n, p) => n + (p.under ? 0 : p.pts.length), 0);
   let budget = progress * total;
   const fillA = Math.max(0, (progress - 0.6) / 0.4);
+  if (fillA > 0)
+    for (const pl of polys) {
+      if (!pl.under || !pl.fill) continue;
+      ctx.globalAlpha = (pl.alpha ?? 1) * fillA;
+      ctx.fillStyle = pl.fill;
+      ctx.beginPath();
+      pl.pts.map(P).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+      ctx.fill();
+    }
   for (const pl of polys) {
+    if (pl.under) continue;
     if (budget <= 0) break;
     const n = pl.pts.length;
     const use = Math.min(n, budget);
@@ -75,9 +86,17 @@ export function draw(ctx: CanvasRenderingContext2D, W: number, H: number, polys:
     const [x, y] = P(l.p);
     ctx.globalAlpha = a;
     ctx.fillStyle = hl && l.group === hl ? HL : l.color ?? TXT;
-    ctx.font = `${l.weight ?? 500} ${l.size ?? 12.5}px Inter, system-ui, sans-serif`;
+    ctx.font = `${l.weight ?? 500} ${l.size ?? 12.5}px ${l.font ?? "Inter, system-ui, sans-serif"}`;
     ctx.textAlign = l.align ?? "center";
     ctx.textBaseline = "middle";
+    if (l.rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(l.rot);
+      ctx.fillText(l.text, 0, l.dy ?? 0);
+      ctx.restore();
+      continue;
+    }
     l.text.split("\n").forEach((line, i, arr) => ctx.fillText(line, x, y + (l.dy ?? 0) + (i - (arr.length - 1) / 2) * ((l.size ?? 12.5) * 1.25)));
   }
   ctx.globalAlpha = 1;

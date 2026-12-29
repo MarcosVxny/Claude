@@ -36,7 +36,7 @@ export type CategoryContent = {
 const COMODATO = { icon: "carteira" as const, title: "Sem custo de aquisição", text: "Em comodato: você usa o equipamento e paga uma mensalidade previsível." };
 const MANUT = { icon: "manutencao" as const, title: "Manutenção inclusa", text: "Preventiva e corretiva, com troca de peças e do equipamento quando preciso." };
 const SUPORTE = { icon: "suporte" as const, title: "Suporte técnico em SP", text: "Outsourcing atendido no estado de São Paulo, no local ou à distância." };
-const FABRICA = { icon: "fabrica" as const, title: "Fabricação própria", text: "Produzido em Barueri (SP), em operação certificada ISO 9001, com controle de qualidade." };
+const FABRICA = { icon: "fabrica" as const, title: "Fabricação própria", text: "Produzido em Barueri (SP), com controle de qualidade do início ao fim." };
 const ENTREGA = { icon: "entrega" as const, title: "Entrega em todo o Brasil", text: "Reposição programada para você não ficar sem material." };
 const FAQ_SP = { q: "O outsourcing atende fora de São Paulo?", a: "O outsourcing (comodato com manutenção e suporte técnico) é atendido no estado de São Paulo. Insumos e venda de equipamentos são entregues em todo o Brasil." };
 

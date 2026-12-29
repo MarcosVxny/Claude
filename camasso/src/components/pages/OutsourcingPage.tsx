@@ -32,7 +32,7 @@ function Head({ title, green, text, light = false }: { title: string; green?: st
 
 const TRUST = [
   { big: "Desde 2006", small: "20 anos em ambientes críticos" },
-  { big: "ISO 9001 · 14001 · 45001", small: "operação certificada" },
+  { big: "Fabricação própria", small: "insumos produzidos em Barueri (SP)" },
   { big: "Estado de São Paulo", small: "suporte técnico local" },
   { big: "1 contrato", small: "equipamento, insumo e suporte" },
 ];
@@ -84,7 +84,7 @@ const WHY: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Truck, title: "Importação direta e competitividade", text: "Controle da cadeia de fornecimento, com importação direta de equipamentos e insumos." },
   { icon: Factory, title: "Fabricação própria de insumos", text: "Pulseiras, etiquetas e embalagens produzidas em Barueri (SP), com controle de qualidade." },
   { icon: Cpu, title: "Gestão completa de outsourcing", text: "Modelo que une equipamento, tecnologia e operação, com controle total e menos falhas." },
-  { icon: ShieldCheck, title: "Operação certificada", text: "ISO 9001 (qualidade), ISO 14001 (meio ambiente) e ISO 45001 (saúde e segurança do trabalho)." },
+  { icon: ShieldCheck, title: "Um só parceiro", text: "Equipamento, insumo e suporte com a mesma empresa: menos fornecedores, menos chamados e mais controle." },
 ];
 
 const OUT_FAQ = [

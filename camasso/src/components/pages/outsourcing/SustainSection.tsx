@@ -9,7 +9,7 @@ export function SustainSection({ className = "py-[clamp(64px,8vw,120px)]" }: { c
           Eficiência que também <span className="text-cm-green-dark">reduz desperdício</span>
         </h2>
         <p className="mx-auto mt-4 max-w-[680px] text-pretty text-[17px] leading-[27px] text-cm-text">
-          Menos troca de equipamento, menos insumo desperdiçado e mais controle sobre o impacto. Operação certificada ISO 14001.
+          Menos troca de equipamento, menos insumo desperdiçado e mais controle sobre o impacto.
         </p>
       </div>
       <SustainCycle />

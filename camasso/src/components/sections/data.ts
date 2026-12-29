@@ -70,7 +70,7 @@ export const HERO = {
     },
     {
       pain: "Insegurança na identificação de pacientes e produtos?",
-      benefit: "Rastreabilidade e identificação segura, com operação certificada ISO.",
+      benefit: "Rastreabilidade e identificação segura, do cadastro à baixa.",
     },
   ],
 };
@@ -78,7 +78,7 @@ export const HERO = {
 export const TRUST = [
   { big: `Desde ${COMPANY.since}`, small: "no mercado de identificação e impressão" },
   { big: "+10 mil", small: "produtos por mês" },
-  { big: "ISO 9001 · 14001 · 45001", small: "operação certificada" },
+  { big: "Fabricação própria", small: "insumos produzidos em Barueri (SP)" },
   { big: "Todo o Brasil", small: "entrega de insumos e equipamentos" },
 ];
 
@@ -338,12 +338,6 @@ export const ABOUT = {
   ],
 };
 
-export const CERTS = [
-  { code: "ISO 9001", label: "Quality Assurance Management", img: "/certificacoes/iso_9001.png", pdf: "/certificacoes/certificado-filial-9001.pdf" },
-  { code: "ISO 14001", label: "Environmental Management", img: "/certificacoes/iso_14001.png", pdf: "/certificacoes/certificado-filial-14001.pdf" },
-  { code: "ISO 45001", label: "Occupational Health & Safety", img: "/certificacoes/iso_45001.png", pdf: "/certificacoes/certificado-filial-18001.pdf" },
-];
-
 export const FAQ = [
   {
     q: "A Camasso atende em todo o Brasil?",
@@ -405,7 +399,7 @@ export const FOOTER_COLS = [
     title: "Institucional",
     links: [
       { label: "Quem somos", href: "/quem-somos/" },
-      { label: "Certificações", href: "/certificacoes/" },
+      { label: "Blog", href: "/blog/" },
       { label: "Política de privacidade", href: LINKS.privacidade },
       { label: "Termos de uso", href: LINKS.termos },
       { label: "Trabalhe conosco", href: LINKS.trabalheConosco },
