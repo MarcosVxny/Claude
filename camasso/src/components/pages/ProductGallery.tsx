@@ -13,7 +13,9 @@ type Item = { kind: "img"; src: string; cover: boolean } | { kind: "video"; v: P
  * Vídeo 9:16 fica centralizado, sem cortar. A variação escolhida (evento "cm-variant") abre o vídeo com o mesmo rótulo.
  */
 export function ProductGallery({ images, alt, cover = [], videos = [] }: { images: string[]; alt: string; cover?: boolean[]; videos?: ProductVideo[] }) {
-  const items: Item[] = [...images.map((src, k) => ({ kind: "img" as const, src, cover: !!cover[k] })), ...videos.map((v) => ({ kind: "video" as const, v }))];
+  const imgs: Item[] = images.map((src, k) => ({ kind: "img" as const, src, cover: !!cover[k] }));
+  // vídeos logo depois da foto principal, para a miniatura ficar sempre na primeira linha
+  const items: Item[] = [...imgs.slice(0, 1), ...videos.map((v) => ({ kind: "video" as const, v })), ...imgs.slice(1)];
   const [i, setI] = useState(0);
   const [tick, setTick] = useState(0);
   const [hover, setHover] = useState(false);

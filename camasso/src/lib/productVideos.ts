@@ -10,25 +10,24 @@ import path from "node:path";
 export type ProductVideo = { src: string; poster?: string; vertical?: boolean; label?: string };
 
 const DIR = "/video/produtos";
+// Todos os vídeos recebidos são 9:16 (em pé): ficam centralizados na galeria, sem cortar.
+const V = (file: string, label?: string) => ({ file, vertical: true, label });
 const PLAN: Record<string, { file: string; vertical?: boolean; label?: string }[]> = {
-  "impressora-de-etiqueta-ga2408t": [
-    { file: "impressora-de-etiqueta-ga2408t--com-cutter.mp4", label: "Com cutter" },
-    { file: "impressora-de-etiqueta-ga2408t--sem-cutter.mp4", label: "Sem cutter" },
-    { file: "impressora-de-etiqueta-ga2408t.mp4" },
-  ],
-  "impressora-de-pulseira-gs2208d": [{ file: "impressora-de-pulseira-gs2208d.mp4" }],
-  "pdv-hd780pro": [{ file: "pdv-hd780pro.mp4", vertical: true }],
-  "totem-pro": [{ file: "totem-pro.mp4" }],
-  "totem-smart": [{ file: "totem-smart.mp4" }],
+  "impressora-de-etiqueta-ga2408t": [V("impressora-de-etiqueta-ga2408t--com-cutter.mp4", "Com cutter"), V("impressora-de-etiqueta-ga2408t--sem-cutter.mp4", "Sem cutter")],
+  "impressora-de-pulseira-gs2208d": [V("impressora-de-pulseira-gs2208d.mp4")],
+  "pdv-hd780pro": [V("pdv-hd780pro.mp4")],
+  "totem-pro": [V("totem-pro.mp4")],
+  "totem-smart": [V("totem-smart.mp4")],
+  // o vídeo mostra a Pulseira Premium (resistência mínima de 10 dias)
+  "pulseira-premium-adulto": [V("pulseira-premium.mp4")],
+  // vídeo geral de etiquetas (vários tamanhos e materiais)
+  "etiqueta-bopp": [V("etiquetas.mp4")],
+  "etiqueta-couche": [V("etiquetas.mp4")],
+  "etiqueta-poliester": [V("etiquetas.mp4")],
+  // telas interativas: aguardando o vídeo (tela-interativa-43.mp4 / tela-interativa-4k-65-75-86.mp4)
   "tela-interativa-43": [{ file: "tela-interativa-43.mp4" }],
   "tela-interativa-4k-65-75-86": [{ file: "tela-interativa-4k-65-75-86.mp4" }],
 };
-/** Insumos com vídeo (pulseiras e etiquetas): mesmo padrão, <slug>.mp4 */
-const INSUMOS = [
-  "pulseira-premium-adulto", "pulseira-premium-infantil", "pulseira-premium-neonatal", "pulseira-soft", "pulseira-cartucho",
-  "pulseira-classificacao-em-rolo", "pulseira-em-folhas", "pulseira-pronto-atendimento", "etiqueta-bopp", "etiqueta-couche", "etiqueta-poliester",
-];
-INSUMOS.forEach((s) => (PLAN[s] = [{ file: `${s}.mp4` }]));
 
 const exists = (rel: string) => fs.existsSync(path.join(process.cwd(), "public", rel));
 
