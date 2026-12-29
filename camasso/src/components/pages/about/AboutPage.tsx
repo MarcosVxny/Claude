@@ -14,13 +14,10 @@ import { HistoryLine, type Milestone } from "./HistoryLine";
 const H2 = "text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.025em] text-cm-dark sm:text-[40px] lg:text-[48px]";
 const SUB = "mx-auto mt-4 max-w-[720px] text-pretty text-[17px] leading-[27px] text-cm-text lg:text-[19px] lg:leading-[30px]";
 
-// fotos de cada marco (só fotos reais da Camasso ou dos próprios produtos)
+// fotos só nos marcos aprovados pelo Marcos (v132): hospitalar, 2018 (pulseira), Barueri e Feira Hospitalar
 const PHOTO: Record<string, { image: string; alt: string }> = {
-  "2010": { image: "/img/produtos/etiqueta-bopp.jpg", alt: "Etiquetas produzidas pela Camasso" },
-  "2014–2015": { image: "/img/valores/fabrica-selfie.webp", alt: "Equipe da fábrica da Camasso" },
   "2016–2017": { image: "/img/produtos/pulseira-premium.jpg", alt: "Pulseira hospitalar Camasso" },
-  "2018": { image: "/img/solucoes/impressoras.jpg", alt: "Impressoras térmicas" },
-  "2019": { image: "/img/valores/escritorio-azul.webp", alt: "Equipe do escritório da Camasso" },
+  "2018": { image: "/img/p/pulseira-premium-adulto-3.webp", alt: "Pulseira Camasso no pulso do paciente" },
   "2022": { image: "/img/valores/fachada-drone.webp", alt: "Sede da Camasso em Barueri (SP)" },
   "2025": { image: "/img/valores/feira-estande.webp", alt: "Estande da Camasso na Feira Hospitalar" },
 };

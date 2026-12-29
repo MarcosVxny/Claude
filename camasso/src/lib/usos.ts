@@ -3,7 +3,7 @@ import type { Product } from "./catalog";
 /**
  * Filtro "Onde você vai usar?" da listagem de modelos: a dor do cliente, não a linha do produto.
  * Cada opção casa com os mercados que o CATÁLOGO de cada produto lista (campo `mercados`); sem mercados,
- * usa o resumo e a descrição (também tirados do catálogo). Na página só aparecem as opções que separam produtos.
+ * usa o resumo e a descrição (também tirados do catálogo). Na página aparecem as opções que casam com ao menos um produto.
  */
 export type Uso = { label: string; re: RegExp };
 
@@ -30,12 +30,11 @@ export const USOS: Uso[] = [
 ];
 
 const text = (p: Product) => (p.mercados?.length ? p.mercados.join(" | ") : `${p.short} ${p.description}`);
-export const usoMatch = (p: Product, u: Uso) => u.re.test(text(p));
+export const usoMatch = (p: Product, u: Uso) => u.re.test(text(p)) || !!p.usosExtra?.includes(u.label);
 
-/** Opções da lista: as que casam com ao menos 1 produto. Se nenhuma separa produtos (ex.: totens com os mesmos mercados), o filtro não aparece. */
+/** Opções da lista: as que casam com ao menos 1 produto. Aparece mesmo quando todos os modelos servem para tudo
+ *  (ex.: totens e PDVs): o cliente precisa ver onde pode usar (regra do Marcos, v132). */
 export function usosFor(products: Product[]): Uso[] {
   if (products.length < 2) return [];
-  const count = (u: Uso) => products.filter((p) => usoMatch(p, u)).length;
-  const list = USOS.filter((u) => count(u) > 0);
-  return list.some((u) => count(u) < products.length) ? list : [];
+  return USOS.filter((u) => products.some((p) => usoMatch(p, u)));
 }

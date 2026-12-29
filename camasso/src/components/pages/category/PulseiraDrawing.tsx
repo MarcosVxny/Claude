@@ -28,8 +28,9 @@ type Model = {
   colors: Cor[];
   /** onde vai a cor, como no catálogo: ends = lacre + metade final (área de impressão fica branca); body = corpo todo; full = pulseira toda */
   paint: "ends" | "body" | "full" | "bears";
-  /** onde vão os dados: std = depois do lacre até a metade; compact = bloco curto perto do lacre; neo = só na cabeça quadrada */
-  print: "std" | "compact" | "neo";
+  /** onde vão os dados: std = depois do lacre até a metade; compact = bloco curto perto do lacre; neo = só na cabeça quadrada;
+   *  class = pulseira de classificação: o nome da classificação repetido ao longo da pulseira, como nas fotos do catálogo */
+  print: "std" | "compact" | "neo" | "class";
 };
 type Cor = { n: string; c: string };
 
@@ -51,6 +52,16 @@ const FOLHA: Cor[] = [
 ];
 const SO_FOLHA = ["Rosa Chiclete", "Pink (flúor)", "Lilás Claro", "Vermelho Flúor", "Cereja"];
 const ROLO = FOLHA.filter((c) => !SO_FOLHA.includes(c.n));
+// classificações e cores, como na foto do catálogo (pulseira de classificação em rolo)
+const CLASSES = [
+  { t: "RISCO DE QUEDA", cor: "Amarelo" },
+  { t: "ALERGIA", cor: "Vermelho" },
+  { t: "RESTRIÇÃO DE MEMBRO", cor: "Azul" },
+  { t: "ALERTA", cor: "Verde" },
+  { t: "RISCO NUTRICIONAL", cor: "Laranja" },
+  { t: "NÃO REANIMAR", cor: "Roxo" },
+  { t: "RISCO DE FUGA", cor: "Rosa" },
+];
 const NEO: Cor[] = [{ n: "Branco", c: "#ffffff" }, { n: "Ursinho rosa", c: "#f08db4" }, { n: "Ursinho azul", c: "#6fa8dc" }];
 
 const MODELS: Model[] = [
@@ -65,9 +76,9 @@ const MODELS: Model[] = [
   { key: "cartucho", label: "Cartucho", slug: "pulseira-cartucho", L: 279, W: 25, lac: 27.5, lw: 0.94, shoulder: "step", pattern: "zig", rows: 5, r1: 1.5, r2: 2.5,
     specs: [["Dimensões", "25 x 279 mm (adulto)"], ["Área de impressão", "24 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Transferência térmica"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Compatível com", "ZD510 e HC100"]], colors: BASE7, paint: "ends", print: "std" },
   { key: "rolo", label: "Classificação em rolo", slug: "pulseira-classificacao-em-rolo", L: 270, W: 15, lac: 26, lw: 0.92, shoulder: "step", pattern: "chev", rows: 4, r1: 1.2, r2: 2,
-    specs: [["Dimensões", "15 x 270 mm"], ["Área de impressão", "12 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", `${ROLO.length} opções`]], colors: ROLO, paint: "full", print: "std" },
+    specs: [["Dimensões", "15 x 270 mm"], ["Área de impressão", "12 x 110 mm"], ["Material", "BOPP"], ["Impressão", "Térmica direta"], ["Duração mínima", "10 dias"], ["Resistência", "Alta"], ["Cores", `${ROLO.length} opções`]], colors: ROLO, paint: "full", print: "class" },
   { key: "folha", label: "Classificação em folha", slug: "pulseira-em-folhas", L: 240, W: 18, lac: 18, lw: 1, shoulder: "none", pattern: "sq", r1: 2.5, r2: 2.5,
-    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${FOLHA.length} opções`]], colors: FOLHA, paint: "full", print: "std" },
+    specs: [["Dimensões", "18 x 240 mm"], ["Material", "Similar a Tyvek"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${FOLHA.length} opções`]], colors: FOLHA, paint: "full", print: "class" },
   { key: "dia", label: "DIA (pronto atendimento)", slug: "pulseira-pronto-atendimento", L: 270, W: 24, lac: 28, lw: 0.95, shoulder: "step", pattern: "zig", rows: 4, r1: 1.5, r2: 2.5,
     specs: [["Dimensões", "24 x 270 mm"], ["Área de impressão", "24 x 110 mm"], ["Material", "Papel"], ["Impressão", "Transferência térmica"], ["Duração mínima", "1 dia"], ["Resistência", "Baixa"], ["Cores", `${BASE7.length} opções`]], colors: BASE7, paint: "body", print: "std" },
 ];
@@ -250,17 +261,31 @@ export function PulseiraDrawing() {
   const [mode, setMode] = useState<"auto" | "flat" | "closed">("auto");
   const [ci, setCi] = useState(0);
   const [printOn, setPrintOn] = useState(true);
+  const [cls, setCls] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ mi: 0, mode: "auto" as "auto" | "flat" | "closed", restart: 0, ci: 0, printOn: true });
+  const state = useRef({ mi: 0, mode: "auto" as "auto" | "flat" | "closed", restart: 0, ci: 0, printOn: true, cls: 0 });
   state.current.mi = mi;
   state.current.mode = mode;
   state.current.ci = ci;
   state.current.printOn = printOn;
+  state.current.cls = cls;
+  const m = MODELS[mi];
+  const colorIdx = (name: string) => Math.max(0, MODELS[mi].colors.findIndex((c) => c.n === name));
   useEffect(() => {
     state.current.restart++;
-    setCi(0);
+    // classificação: começa em "Risco de queda" na cor amarela, como na foto do catálogo
+    setCls(0);
+    setCi(MODELS[mi].print === "class" ? Math.max(0, MODELS[mi].colors.findIndex((c) => c.n === CLASSES[0].cor)) : 0);
   }, [mi]);
-  const m = MODELS[mi];
+  const pickClass = (i: number) => {
+    setCls(i);
+    setCi(colorIdx(CLASSES[i].cor));
+  };
+  const pickColor = (i: number) => {
+    setCi(i);
+    const k = CLASSES.findIndex((c) => c.cor === m.colors[i].n);
+    if (m.print === "class" && k >= 0) setCls(k);
+  };
 
   useEffect(() => {
     const cv = canvas.current;
@@ -359,7 +384,15 @@ export function PulseiraDrawing() {
           polys.push({ pts: circ(q + 1.6, ct + 1.8, 0.85), fill: cor.c, under: true, alpha: 0.9 });
         }
       // dados impressos (exemplo): texto, código de barras e QR, só na área de impressão
-      if (st.printOn) {
+      if (st.printOn && model.print === "class") {
+        // nome da classificação repetido ao longo da pulseira (depois do lacre), como nas fotos do catálogo
+        const pxmm = sFlatNow(W, H, mob, model) / U;
+        const ta = Math.max(0, 1 - e * 5);
+        const tx = CLASSES[st.cls].t, size = model.W * 0.3, len = tx.length * size * 0.66;
+        const color = "#141414"; // impressão térmica é sempre preta, como no catálogo
+        for (let c = model.lac + 6 + len / 2; c + len / 2 < model.L - 4; c += len + 14)
+          labels.push({ p: flat(c, 0), text: tx, align: "center", size: size * pxmm, weight: 800, color, alpha: ta, rot: mob ? (Math.PI / 2) * (1 - e) : 0 });
+      } else if (st.printOn) {
         const pl = printLayout(model);
         const pxmm = (sFlatNow(W, H, mob, model) + 0) / U;
         const ta = Math.max(0, 1 - e * 5);
@@ -502,7 +535,7 @@ export function PulseiraDrawing() {
                   aria-checked={i === ci}
                   aria-label={c.n}
                   title={c.n}
-                  onClick={() => setCi(i)}
+                  onClick={() => pickColor(i)}
                   className={`size-7 rounded-full border transition-transform hover:scale-110 ${i === ci ? "ring-2 ring-cm-green-dark ring-offset-2" : ""} ${c.c === "#ffffff" ? "border-cm-dark/25" : "border-black/10"}`}
                   style={{ background: c.n.startsWith("Ursinho") ? `radial-gradient(circle at 50% 55%, ${c.c} 0 34%, #fff 36%)` : c.c }}
                 />
@@ -510,12 +543,35 @@ export function PulseiraDrawing() {
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-cm-muted px-3.5 py-2.5">
-            <span className="text-[14px] font-medium text-cm-dark">Com impressão (dados do paciente)</span>
+            <span className="text-[14px] font-medium text-cm-dark">{m.print === "class" ? "Com impressão (classificação)" : "Com impressão (dados do paciente)"}</span>
             <button type="button" role="switch" aria-checked={printOn} aria-label="Com impressão" onClick={() => setPrintOn((v) => !v)} className={`relative h-6 w-11 min-w-11 max-w-11 shrink-0 rounded-full p-0 transition-colors ${printOn ? "bg-cm-green-dark" : "bg-cm-dark/20"}`}>
               <span className={`absolute left-0 top-0.5 size-5 rounded-full bg-white shadow transition-transform ${printOn ? "translate-x-[22px]" : "translate-x-0.5"}`} />
             </button>
           </div>
-          <p className="mt-2 text-[12.5px] leading-[18px] text-cm-text">{m.print === "neo" ? "Na Neonatal os dados vão só na parte quadrada." : m.print === "compact" ? "Na Infantil os dados ficam num bloco curto, logo depois do lacre." : "Os dados vão depois do lacre e nunca passam da metade da pulseira."} Dados de exemplo.</p>
+          {m.print === "class" && printOn && (
+            <div className="mt-3">
+              <span className="text-[13px] font-medium text-cm-text">Classificação</span>
+              <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Classificação impressa">
+                {CLASSES.map((c, i) => {
+                  const cc = m.colors[colorIdx(c.cor)].c;
+                  return (
+                    <button
+                      key={c.t}
+                      type="button"
+                      role="radio"
+                      aria-checked={i === cls}
+                      onClick={() => pickClass(i)}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${i === cls ? "border-cm-green-dark bg-cm-green-dark text-white" : "border-cm-dark/15 bg-white text-cm-dark hover:border-cm-green"}`}
+                    >
+                      <span aria-hidden className="size-2.5 rounded-full border border-black/10" style={{ background: cc }} />
+                      {c.t.charAt(0) + c.t.slice(1).toLowerCase()}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          <p className="mt-2 text-[12.5px] leading-[18px] text-cm-text">{m.print === "class" ? "A classificação vai impressa ao longo da pulseira, depois do lacre; cada cor tem a sua, como no catálogo." : m.print === "neo" ? "Na Neonatal os dados vão só na parte quadrada." : m.print === "compact" ? "Na Infantil os dados ficam num bloco curto, logo depois do lacre." : "Os dados vão depois do lacre e nunca passam da metade da pulseira."} Dados de exemplo.</p>
           <dl className="mt-3 divide-y divide-cm-dark/10">
             {m.specs.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-2.5 text-[14.5px]">

@@ -10,13 +10,13 @@ export function CatalogHub({ family }: { family: Family }) {
         {cats.map((c, idx) => {
           const n = productsOf(c.slug).length;
           const title = (
-            <h2 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-cm-dark/55 sm:text-[38px] lg:text-[45px]">
+            <h2 className="text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.03em] text-cm-dark/55 sm:text-[54px] xl:text-[68px]">
               <span className="text-cm-green-dark">{c.name.split(" ")[0]}</span>
               {c.name.includes(" ") ? ` ${c.name.slice(c.name.indexOf(" ") + 1)}` : ""}
             </h2>
           );
           const titleOnDark = (
-            <h2 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[38px] lg:text-[45px]">
+            <h2 className="text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-[54px] xl:text-[68px]">
               <span className="text-cm-green">{c.name.split(" ")[0]}</span>
               {c.name.includes(" ") ? ` ${c.name.slice(c.name.indexOf(" ") + 1)}` : ""}
             </h2>
@@ -43,7 +43,7 @@ export function CatalogHub({ family }: { family: Family }) {
                 <div aria-hidden className="absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(180deg,#000_0%,#000_38%,transparent_62%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_calc(var(--cm-gx)+30%),transparent_calc(var(--cm-gx)+52%))]" />
                 {/* camada verde (a mesma do topo do Outsourcing, #012a27): forte atrás do texto e mais leve sobre a foto */}
                 <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(1,42,39,.92)_0%,rgba(1,42,39,.78)_40%,rgba(1,42,39,.42)_70%,rgba(1,42,39,.55)_100%)] md:bg-[linear-gradient(90deg,rgba(1,42,39,.9)_0%,rgba(1,42,39,.78)_calc(var(--cm-gx)+32%),rgba(1,42,39,.45)_calc(var(--cm-gx)+58%),rgba(1,42,39,.4)_100%)]" />
-                <div className={`relative flex items-start md:aspect-[2000/730] md:min-h-0 md:items-center ${first ? "min-h-[175vw] pt-[108px] md:pt-[92px]" : "min-h-[150vw] pt-9 md:pt-0"}`}>
+                <div className={`relative flex items-start md:aspect-[2000/730] md:min-h-[460px] md:items-center ${first ? "min-h-[175vw] pt-[108px] md:pt-[92px]" : "min-h-[150vw] pt-9 md:pt-0"}`}>
                   <div className="w-full px-5 md:ml-[var(--cm-gx)] md:w-[42%] md:max-w-[600px] md:px-0">
                     <div data-reveal style={d(0)}>{titleOnDark}</div>
                     <p data-reveal style={d(120)} className="mt-3 text-pretty text-[17px] leading-[25px] text-white/85 lg:text-[20px] lg:leading-[29px]">{c.headline}</p>
