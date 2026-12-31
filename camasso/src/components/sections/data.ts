@@ -49,7 +49,9 @@ export const HERO = {
   text: "Pulseiras, etiquetas, impressoras, PDVs e totens com fabricação própria e entrega em todo o Brasil. Outsourcing com suporte técnico no estado de São Paulo.",
   cta: { label: "Conhecer soluções", href: "#solucoes" },
   video: "/video/camasso-hero.mp4",
-  poster: "/video/camasso-hero-poster.jpg",
+  videoSmall: "/video/camasso-hero-720.mp4",
+  poster: "/video/camasso-hero-poster.webp",
+  posterSmall: "/video/camasso-hero-poster-m.webp",
   // Dor do cliente (linha pequena) e benefício (título). Textos de rascunho, baseados no site atual: revisar.
   messages: [
     {

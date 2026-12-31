@@ -72,6 +72,17 @@ ExpiresByType image/png "access plus 1 year"
 ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType application/javascript "access plus 1 year"
 ExpiresByType text/css "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+ExpiresByType model/gltf-binary "access plus 1 year"
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType model/gltf-binary .glb
+AddType font/woff2 .woff2
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml model/gltf-binary
 </IfModule>
 `;
 

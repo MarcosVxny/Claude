@@ -5,8 +5,8 @@ import { SectionTitle } from "./SectionTitle";
 import "./manutencao.css";
 
 /** Animação 3D do Outsourcing, controlada pelo scroll: o carro da Camasso chega à empresa e o técnico faz a
- *  manutenção de impressora, totem, PDV e tela. A cena (three.js) fica em /outsourcing/manutencao.js e só é
- *  carregada quando a seção está perto da tela. O progresso (0 a 15s da cena) segue a rolagem dentro de #track. */
+ *  manutenção de impressora, totem, PDV e tela. A cena (three.js) fica em /outsourcing/manutencao.js e começa a
+ *  ser preparada no primeiro sinal de uso (mouse, toque, rolagem), para estar pronta antes de a seção aparecer. O progresso (0 a 15s da cena) segue a rolagem dentro de #track. */
 type Props = { id?: string; lead?: string; description?: string };
 
 export function OutsourcingAnimation({
@@ -24,7 +24,7 @@ export function OutsourcingAnimation({
       if (loaded) return;
       loaded = true;
       const s = document.createElement("script");
-      s.src = "/outsourcing/manutencao.js";
+      s.src = "/outsourcing/manutencao.js?v=142"; // trocar o número sempre que o arquivo mudar (fica 1 ano em cache)
       s.async = true;
       document.body.appendChild(s);
     };
@@ -38,7 +38,18 @@ export function OutsourcingAnimation({
       { rootMargin: "100% 0px" },
     );
     near.observe(el);
-    return () => near.disconnect();
+    // Primeiro sinal de uso da página: prepara a cena quando o navegador estiver livre.
+    const EV = ["pointermove", "touchstart", "scroll", "keydown"] as const;
+    const early = () => {
+      EV.forEach((e) => removeEventListener(e, early));
+      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1500 });
+      else setTimeout(load, 300);
+    };
+    EV.forEach((e) => addEventListener(e, early, { passive: true }));
+    return () => {
+      near.disconnect();
+      EV.forEach((e) => removeEventListener(e, early));
+    };
   }, []);
 
   return (

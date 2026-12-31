@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { SectionTitle } from "./SectionTitle";
+import { SnapTrack } from "./SnapTrack";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
@@ -30,7 +31,9 @@ export function AppleCarousel({
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
+    const start = el.scrollLeft < 8;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+    setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
   }, []);
 
   useEffect(() => {
@@ -48,14 +51,9 @@ export function AppleCarousel({
   return (
     <section id={id} className={`cm-section ${bg} !pt-[56px] lg:!pt-[72px]`}>
       <SectionTitle lead={lead} rest={rest} />
-      <ul
-        ref={track}
-        onScroll={update}
-        className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-2 lg:gap-5"
-        style={{ scrollPaddingInline: "var(--cm-gx)" }}
-      >
+      <SnapTrack ref={track} onScroll={update}>
         {children}
-      </ul>
+      </SnapTrack>
       <div className="cm-container mt-2 hidden h-10 justify-end gap-3 lg:-mb-12 lg:flex">
         <button aria-label="Anterior" onClick={() => move(-1)} disabled={edge.start} className="cm-arrow disabled:opacity-35">
           <ChevronLeft size={18} />

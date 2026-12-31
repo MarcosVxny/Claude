@@ -56,7 +56,7 @@ export function Header() {
       >
         <div className={`cm-container flex ${hh} items-center transition-[height] duration-500 ${compact ? "!px-6" : ""}`}>
           <a href="/" className="flex shrink-0 items-center" aria-label="Camasso, página inicial">
-            <img src="/img/brand/logo-camasso.png" alt="Camasso" className={`h-[34px] w-auto transition-[filter] duration-300 xl:h-[38px] ${light ? "brightness-0 invert" : ""}`} />
+            <img src="/img/brand/logo-camasso.png" alt="Camasso" width={409} height={157} className={`h-[34px] w-auto transition-[filter] duration-300 xl:h-[38px] ${light ? "brightness-0 invert" : ""}`} />
           </a>
           <nav className="ml-auto hidden items-center gap-5 xl:flex" aria-label="Principal">
             <ul className="flex gap-[22px]">

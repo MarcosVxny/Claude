@@ -10,7 +10,9 @@ const AUTOPLAY_MS = 6500;
 const segSlug = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Versão horizontal da imagem (telas largas); a vertical 4:5 é usada no celular.
+const webp = (src: string, suf = "") => src.replace(/\.jpg$/, `${suf}.webp`);
 const wide = (src: string) => src.replace("/img/segmentos/", "/img/segmentos-wide/");
+const wideSet = (src: string) => `${webp(wide(src), "-1280")} 1280w, ${webp(wide(src))} 2048w`;
 
 /**
  * Segmentos em destaque, no estilo "slides da Apple TV": slide central grande, vizinhos aparecendo
@@ -51,11 +53,21 @@ export function Segments() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
   }, []);
 
+  // Fora da tela o carrossel para (não gasta processamento enquanto a pessoa vê outra parte da página).
+  const box = useRef<HTMLUListElement>(null);
+  const [inView, setInView] = useState(false);
   useEffect(() => {
-    if (paused) return;
+    if (!box.current) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView) return;
     const t = setTimeout(() => setI((v) => (v >= max ? 0 : v + 1)), AUTOPLAY_MS);
     return () => clearTimeout(t);
-  }, [i, paused, max]);
+  }, [i, paused, inView, max]);
 
   return (
     <section id="segmentos" className="cm-section overflow-hidden">
@@ -67,6 +79,7 @@ export function Segments() {
       />
 
       <ul
+        ref={box}
         data-reveal
         onTouchStart={(e) => {
           const t = e.touches[0];
@@ -108,8 +121,8 @@ export function Segments() {
               } ${active ? "opacity-100" : Math.abs(o) === 1 ? "cursor-pointer opacity-45 hover:opacity-70" : "pointer-events-none opacity-0"}`}
             >
               <picture>
-                <source media="(min-width: 640px)" srcSet={wide(s.image)} />
-                <img src={s.image} alt={s.title} loading={n < 2 || n === N - 1 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
+                <source media="(min-width: 640px)" srcSet={wideSet(s.image)} sizes="(min-width: 1536px) 64vw, 68vw" />
+                <img src={webp(s.image)} alt={s.title} loading="lazy" decoding="async" width={900} height={1125} className="absolute inset-0 size-full object-cover" />
               </picture>
               <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#061f1e]/85 via-[#061f1e]/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-white sm:flex-row sm:items-center sm:gap-5 sm:p-8">
@@ -131,16 +144,19 @@ export function Segments() {
       </ul>
 
       <div className="cm-container relative mt-6 flex h-10 items-center justify-center">
-        <ul className="flex items-center gap-2" role="tablist" aria-label="Escolher segmento">
+        {/* Área de toque de 24px em cada ponto (o ponto visível continua pequeno) */}
+        <ul className="flex items-center pr-11 sm:pr-0" aria-label="Escolher segmento">
           {SEGMENTS.map((s, n) => (
             <li key={s.title}>
               <button
-                role="tab"
-                aria-selected={n === i}
+                type="button"
+                aria-current={n === i}
                 aria-label={s.title}
                 onClick={() => setI(n)}
-                className={`block rounded-full transition-all duration-300 ${n === i ? "h-2 w-7 bg-cm-dark" : "size-2 bg-cm-dark/25 hover:bg-cm-dark/50"}`}
-              />
+                className={`group flex h-6 items-center justify-center ${n === i ? "w-9" : "w-6"}`}
+              >
+                <span className={`block h-2 rounded-full transition-all duration-300 ${n === i ? "w-7 bg-cm-dark" : "w-2 bg-cm-dark/25 group-hover:bg-cm-dark/50"}`} />
+              </button>
             </li>
           ))}
         </ul>

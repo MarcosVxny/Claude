@@ -103,7 +103,7 @@ export function ContactForm({ heading, intro, origem = "site-home", defaultTipo 
             </h2>
             <p className="mx-auto mt-3 max-w-[560px] text-pretty text-center text-[17px] leading-[26px] text-cm-text">{intro ?? "Conte quem você é e o que procura. Nosso time responde pelo WhatsApp em horário comercial."}</p>
             {/* etapas */}
-            <div className="mt-7 flex justify-center gap-1.5" aria-label={`Etapa ${step} de 2`}>
+            <div role="img" className="mt-7 flex justify-center gap-1.5" aria-label={`Etapa ${step} de 2`}>
               {[1, 2].map((n) => (
                 <span key={n} className={`h-[4px] w-14 rounded-full transition-colors ${n <= step ? "bg-cm-green" : "bg-black/10"}`} />
               ))}

@@ -419,8 +419,9 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.hero-video { animation: cm-fade 1.4s ease both; }
-.hero-cta { animation: cm-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both; }
+/* Só sobe, nunca começa invisível: é o elemento principal da página para o Google (LCP) */
+@keyframes hero-rise { from { transform: translateY(18px); } to { transform: none; } }
+.hero-cta { animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .header-in { animation: cm-fade 0.8s ease 0.2s both; }
 
 /* Cards: entrada mais marcada (sobem, crescem e a imagem "assenta") */
@@ -478,7 +479,7 @@
   .reveal-ready [data-reveal="card"] img { transform: none !important; }
   .reveal-ready [data-reveal] { transition: opacity 0.5s ease var(--d, 0ms) !important; }
   .reveal-ready [data-reveal="card"] img { transition: none !important; }
-  .hero-video, .hero-cta, .header-in, .tl-dot-next { animation: none; }
+  .hero-cta, .header-in, .tl-dot-next { animation: none; }
   .reveal-ready [data-reveal="line"].is-in .tl-run { animation: none; opacity: 0; }
 }
 
@@ -513,12 +514,13 @@
   z-index: -1;
   pointer-events: none;
   background-size: 64px 64px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 320px);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 320px);
 }
 .cm-zone-light { background-color: #f4f8f6; }
+/* O grid entra aos poucos por um degradê da cor do fundo (máscara numa área de ~8000px custava caro a cada quadro) */
 .cm-zone-light::before {
-  background-image: var(--grid-dark);
+  background-image: linear-gradient(to bottom, #f4f8f6, rgb(244 248 246 / 0)), var(--grid-dark);
+  background-size: 100% 320px, 64px 64px, 64px 64px;
+  background-repeat: no-repeat, repeat, repeat;
 }
 .cm-band { background-color: #012a27; }
 /* O grid escuro começa no topo do card do Quem somos e segue pela linha do tempo; some antes da foto da empresa */

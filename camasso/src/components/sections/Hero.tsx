@@ -19,10 +19,13 @@ export function Hero() {
   // Ao rolar, o vídeo "encolhe": ganha margens laterais, cantos arredondados e desce abaixo do menu.
   useEffect(() => {
     let raf = 0;
+    let last = "";
     const update = () => {
       raf = 0;
-      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.55)));
-      sectionRef.current?.style.setProperty("--p", p.toFixed(3));
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.55))).toFixed(3);
+      if (p === last) return; // já recolheu: não mexe em nada no resto da página
+      last = p;
+      sectionRef.current?.style.setProperty("--p", p);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -35,6 +38,17 @@ export function Hero() {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
+  }, []);
+
+  // O vídeo só começa a baixar depois que a página carregou; até lá aparece a foto (o primeiro quadro).
+  const [src, setSrc] = useState<string>();
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => setSrc(window.innerWidth < 1024 ? HERO.videoSmall : HERO.video);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
 
   // Fora da tela o vídeo pausa (libera CPU/GPU para o resto da página), a menos que a pessoa tenha pausado.
@@ -65,6 +79,7 @@ export function Hero() {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
+      if (!src) v.src = HERO.video;
       v.play().catch(() => {});
       userPaused.current = false;
       setPaused(false);
@@ -84,16 +99,20 @@ export function Hero() {
       <div
         className="hero-clip relative isolate flex min-h-0 flex-1 items-end overflow-hidden bg-cm-footer text-white"
       >
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcSet={HERO.posterSmall} />
+        <img src={HERO.poster} alt="" fetchPriority="high" width={1534} height={1080} className="absolute inset-0 -z-20 size-full object-cover" />
+      </picture>
       <video
         ref={videoRef}
-        className="hero-video absolute inset-0 -z-20 size-full object-cover"
-        src={HERO.video}
-        poster={HERO.poster}
+        className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
+        src={src}
+        onPlaying={() => setPlaying(true)}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061f1e]/80 via-[#061f1e]/10 to-[#061f1e]/35" />

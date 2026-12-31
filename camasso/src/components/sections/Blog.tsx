@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
+import { SnapTrack } from "./SnapTrack";
 import { BLOG_CATS, POSTS as LATEST } from "@/lib/blog";
 
 const CARD_W = "w-[78vw] shrink-0 snap-start sm:w-[300px] lg:w-[340px] 2xl:w-[calc((100%-3*20px)/4.25)]";
@@ -15,7 +16,7 @@ export function Blog() {
         rest="Conteúdo para a sua operação."
         description="Guias práticos sobre identificação, etiquetas, ribbons e autoatendimento."
       />
-      <ul className="cm-container no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-smooth pb-2 lg:gap-5" style={{ scrollPaddingInline: "var(--cm-gx)" }}>
+      <SnapTrack>
         {POSTS.map((p) => (
           <li key={p.title} className={CARD_W} data-reveal="card" style={{ ["--d" as string]: `${POSTS.indexOf(p) * 80}ms` }}>
             <a href={p.href} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
@@ -33,7 +34,7 @@ export function Blog() {
             </a>
           </li>
         ))}
-      </ul>
+      </SnapTrack>
       <div className="cm-container mt-8 flex justify-center">
         <a href="/blog/" className="cm-btn cm-btn-primary inline-flex items-center gap-2">
           Ver todos os artigos <ArrowRight size={16} />
