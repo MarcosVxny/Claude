@@ -5,6 +5,8 @@ import {
 import { ContactForm } from "@/components/sections/ContactForm";
 import { SEGMENT_LIST } from "@/lib/catalog";
 import { FaqList } from "./FaqList";
+import { guidesFor } from "@/lib/blog";
+import { Guides } from "./blog/Guides";
 import { ExpandCards } from "./outsourcing/ExpandCards";
 import { HeroSlides } from "./outsourcing/HeroSlides";
 import { StepsTimeline } from "./outsourcing/StepsTimeline";
@@ -343,6 +345,8 @@ export function OutsourcingPage() {
           <FaqList items={OUT_FAQ} className="mx-auto max-w-[900px]" />
         </div>
       </section>
+
+      <Guides posts={guidesFor("/solucoes/outsourcing/")} all title="Guias sobre outsourcing e aluguel." className="pb-[clamp(56px,7vw,110px)]" />
 
       {/* 11. Formulário */}
       <ContactForm heading="Vamos desenhar o seu outsourcing?" intro="Conte como é a sua operação e um especialista monta uma proposta sob medida. Outsourcing atendido no estado de São Paulo." origem="pagina-outsourcing" defaultTipo="outsourcing" />

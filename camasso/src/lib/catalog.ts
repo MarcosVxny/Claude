@@ -46,6 +46,8 @@ export type Category = {
   family: Family;
   slug: string;
   name: string;
+  /** Título da página (h1), quando diferente do nome do menu */
+  h1?: string;
   intro: string;
   image: string;
   /** Banner de fundo do bloco na página-mãe (1920×738) e lado do texto */
@@ -69,14 +71,16 @@ export type Category = {
 const P = "/img/produtos";
 const CONSULT = "Sob consulta";
 
-export const FAMILIES: Record<Family, { name: string; title: string; description: string }> = {
+export const FAMILIES: Record<Family, { name: string; h1: string; title: string; description: string }> = {
   equipamentos: {
     name: "Equipamentos",
+    h1: "Impressoras térmicas, totens, PDVs, telas e notebooks",
     title: "Equipamentos para a sua operação.",
     description: "Impressoras térmicas, impressoras Epson, totens, PDVs, notebooks e telas interativas, em compra ou comodato. Outsourcing com suporte técnico no estado de São Paulo.",
   },
   insumos: {
     name: "Insumos",
+    h1: "Pulseiras, etiquetas, ribbons e unitarização de fábrica",
     title: "Insumos de fabricação própria.",
     description: "Pulseiras, etiquetas, ribbons e embalagens de unitarização produzidas em Barueri (SP) e entregues em todo o Brasil.",
   },
@@ -88,6 +92,7 @@ export const CATEGORIES: Category[] = [
     family: "insumos",
     slug: "pulseiras",
     name: "Pulseiras",
+    h1: "Pulseiras hospitalares e de identificação",
     intro: "Pulseiras de identificação para hospitais, eventos, festivais, shows, parques e controle de acesso, com impressão de nome, prontuário, código de barras e QR Code e fechamento adesivo inviolável. O tipo certo depende de quanto tempo a pulseira precisa durar.",
     image: `${P}/pulseira-premium.jpg`,
     photo: "/img/banners/foto-pulseiras.webp",
@@ -104,6 +109,7 @@ export const CATEGORIES: Category[] = [
     family: "insumos",
     slug: "etiquetas",
     name: "Etiquetas",
+    h1: "Etiquetas térmicas adesivas",
     intro: "Etiquetas térmicas autoadesivas em Couché, BOPP e Poliéster para varejo, indústria e saúde. Fabricação própria.",
     image: `${P}/etiqueta-bopp.jpg`,
     photo: "/img/banners/foto-etiquetas.webp",
@@ -120,7 +126,8 @@ export const CATEGORIES: Category[] = [
     family: "insumos",
     slug: "ribbons",
     name: "Ribbons",
-    intro: "Ribbons de transferência térmica em Cera, Misto e Resina, compatíveis com as impressoras Camasso.",
+    h1: "Ribbons de cera, misto e resina",
+    intro: "Ribbons de transferência térmica em Cera, Misto e Resina, para etiquetas e pulseiras de papel ou plástico, em diversas impressoras térmicas.",
     image: `${P}/ribbon-resina.jpg`,
     photo: "/img/banners/foto-ribbons.webp",
     photoPos: "object-[62%_center]",
@@ -136,6 +143,7 @@ export const CATEGORIES: Category[] = [
     family: "insumos",
     slug: "unitarizacao",
     name: "Unitarização",
+    h1: "Embalagens para unitarização",
     intro: "Embalagens para dispensação unitária de medicamentos, compatíveis com Opuspac, SisnacMed e Mea Modul.",
     image: `${P}/unitarizacao-embalagem.jpg`,
     photo: "/img/banners/foto-unitarizacao.webp",
@@ -216,7 +224,7 @@ export const CATEGORIES: Category[] = [
     family: "equipamentos",
     slug: "telas-interativas",
     name: "Telas interativas",
-    intro: "Telas interativas 4K com touch screen para salas de reunião, treinamento e educação, de 43 a 86 polegadas.",
+    intro: "Telas interativas com touch screen para salas de reunião, treinamento e educação: 43 polegadas em Full HD e 65, 75 ou 86 polegadas em 4K.",
     image: "/img/banners/telas.webp",
     photo: "/img/banners/foto-telas-interativas.webp",
     tag: "Reuniões, treinamentos e aulas",
@@ -225,7 +233,7 @@ export const CATEGORIES: Category[] = [
     bannerText: "right",
     linhas: ['43"', '65" a 86"'],
     marcas: ["Camasso"],
-    headline: "Telas 4K para reunir, treinar e ensinar.",
+    headline: "Telas para reunir, treinar e ensinar.",
     benefits: ["4K com touch screen", "De 43 a 86 polegadas", "Reuniões, treinamento e educação", "Em comodato, com suporte em SP"],
   },
   {

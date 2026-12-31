@@ -56,7 +56,7 @@ export function OutsourcingAnimation({
                     <polyline id="done" />
                   </svg>
                   <div id="client">Sua empresa</div>
-                  <h1 id="headline" />
+                  <div id="headline" />
                   <div id="cap">
                     <span id="capt" />
                     <small>Manutenção preventiva e corretiva</small>

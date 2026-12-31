@@ -1,11 +1,12 @@
 import { CtaBand } from "./CtaBand";
-import { categoriesOf, productsOf, type Family } from "@/lib/catalog";
+import { FAMILIES, categoriesOf, productsOf, type Family } from "@/lib/catalog";
 
 /** Página-mãe de Equipamentos ou Insumos: abertura com texto que troca e um bloco grande por categoria (estilo Apple). */
 export function CatalogHub({ family }: { family: Family }) {
   const cats = categoriesOf(family);
   return (
     <>
+      <h1 className="sr-only">{FAMILIES[family].h1}</h1>
       <section id="categorias" className={`cm-nogrid space-y-3 px-0 pb-3 lg:space-y-3 ${cats[0]?.banner || cats[0]?.photo ? "" : "pt-[84px] lg:pt-[92px]"}`}>
         {cats.map((c, idx) => {
           const n = productsOf(c.slug).length;

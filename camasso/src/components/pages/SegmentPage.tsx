@@ -41,7 +41,7 @@ export function SegmentPage({ seg }: { seg: Seg }) {
     <>
       {/* Hero: foto do segmento à direita, texto sobre o verde escuro */}
       <section className="relative isolate overflow-hidden bg-[#012a27] text-white">
-        <img src={seg.image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[center_30%] md:left-auto md:right-0 md:w-[60%]" />
+        <img src={seg.image} alt={seg.title} className="absolute inset-0 -z-20 size-full object-cover object-[center_30%] md:left-auto md:right-0 md:w-[60%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(1,42,39,.55)_0%,rgba(1,42,39,.8)_45%,#012a27_80%)] md:bg-[linear-gradient(90deg,#012a27_0%,#012a27_40%,rgba(1,42,39,.6)_58%,rgba(1,42,39,.05)_100%)]" />
         <div className="cm-container flex min-h-[620px] flex-col justify-end pb-14 pt-[140px] md:min-h-[600px] md:justify-center md:pb-20 lg:min-h-[660px]">
           <div className="max-w-[620px]">
@@ -66,7 +66,7 @@ export function SegmentPage({ seg }: { seg: Seg }) {
             return (
               <li key={st.title} data-reveal className="grid items-center gap-6 lg:grid-cols-2 lg:gap-0">
                 <div className={`relative ${odd ? "lg:order-2" : ""}`}>
-                  <img src={st.image} alt="" loading="lazy" className={`aspect-[16/11] w-full rounded-[26px] object-cover lg:w-[80%] ${odd ? "lg:ml-auto" : ""}`} />
+                  <img src={st.image} alt={st.title} loading="lazy" className={`aspect-[16/11] w-full rounded-[26px] object-cover lg:w-[80%] ${odd ? "lg:ml-auto" : ""}`} />
                   <div className={`relative mx-4 -mt-20 rounded-[20px] bg-white p-6 shadow-[0_10px_40px_rgba(6,31,30,0.12)] sm:mx-8 lg:absolute lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[58%] lg:-translate-y-1/2 lg:p-7 ${odd ? "lg:left-0" : "lg:right-[-6%]"}`}>
                     <p className="text-[16px] font-semibold leading-[24px] text-cm-dark">{st.lead}</p>
                     <ul className="mt-4 space-y-2">

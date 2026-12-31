@@ -5,18 +5,18 @@ import { Play } from "lucide-react";
 import type { ProductVideo } from "@/lib/productVideos";
 
 const MS = 4000;
-type Item = { kind: "img"; src: string; cover: boolean; tag?: string } | { kind: "video"; v: ProductVideo };
+type Item = { kind: "img"; src: string; alt: string; cover: boolean; tag?: string } | { kind: "video"; v: ProductVideo };
 
 /**
  * Galeria: imagem principal e miniaturas; avança sozinha em loop (cronômetro na miniatura ativa) e aceita clique.
  * Vídeos do produto entram como mais um card (miniatura com ▶). Vídeo ativo não avança sozinho.
  * Vídeo 9:16 fica centralizado, sem cortar. A variação escolhida (evento "cm-variant") abre o vídeo com o mesmo rótulo.
  */
-export function ProductGallery({ images, alt, cover = [], videos = [], imageVariant = [], defaultVariant }: { images: string[]; alt: string; cover?: boolean[]; videos?: ProductVideo[]; imageVariant?: (string | undefined)[]; defaultVariant?: string }) {
+export function ProductGallery({ images, alt, alts = [], cover = [], videos = [], imageVariant = [], defaultVariant }: { images: string[]; alt: string; alts?: string[]; cover?: boolean[]; videos?: ProductVideo[]; imageVariant?: (string | undefined)[]; defaultVariant?: string }) {
   // versão escolhida (ex.: com/sem cutter): fotos e vídeos de outra versão somem da galeria
   const [variant, setVariant] = useState(defaultVariant);
   const ok = (tag?: string) => !variant || !tag || tag === variant;
-  const imgs: Item[] = images.map((src, k) => ({ kind: "img" as const, src, cover: !!cover[k], tag: imageVariant[k] })).filter((it) => ok(it.tag));
+  const imgs: Item[] = images.map((src, k) => ({ kind: "img" as const, src, alt: alts[k] ?? alt, cover: !!cover[k], tag: imageVariant[k] })).filter((it) => ok(it.tag));
   const vs: Item[] = videos.filter((v) => ok(v.label)).map((v) => ({ kind: "video" as const, v }));
   // vídeos logo depois da foto principal, para a miniatura ficar sempre na primeira linha
   const items: Item[] = [...imgs.slice(0, 1), ...vs, ...imgs.slice(1)];
@@ -63,7 +63,7 @@ export function ProductGallery({ images, alt, cover = [], videos = [], imageVari
       <div className="relative aspect-[5/4] overflow-hidden rounded-[18px] bg-white">
         {items.map((it, k) =>
           it.kind === "img" ? (
-            <img key={it.src} src={it.src} alt={k === i ? alt : ""} aria-hidden={k !== i} className={`absolute inset-0 size-full ${it.cover ? "object-cover" : "object-contain"} transition-opacity duration-700 ${k === i ? "z-[1] opacity-100" : "pointer-events-none opacity-0"}`} />
+            <img key={it.src} src={it.src} alt={it.alt} aria-hidden={k !== i} className={`absolute inset-0 size-full ${it.cover ? "object-cover" : "object-contain"} transition-opacity duration-700 ${k === i ? "z-[1] opacity-100" : "pointer-events-none opacity-0"}`} />
           ) : (
             <video
               key={it.v.src}

@@ -17,11 +17,9 @@ export function ProductTabs({ description, faq }: { description: ReactNode; faq:
         {T("d", "Descrição completa")}
         {T("f", "FAQ")}
       </div>
-      {tab === "d" ? (
-        <div className="mt-8">{description}</div>
-      ) : (
-        <FaqList items={faq} className="mt-6" />
-      )}
+      {/* as duas abas ficam no HTML (o Google lê), só uma aparece */}
+      <div className="mt-8" hidden={tab !== "d"}>{description}</div>
+      <div className="mt-6" hidden={tab !== "f"}><FaqList items={faq} /></div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/seo";
 import { PageShell } from "@/components/pages/PageShell";
 import { ProductDetail } from "@/components/pages/ProductDetail";
 import { PRODUCTS, categoryBy, productBy } from "@/lib/catalog";
@@ -11,7 +12,7 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }: { params: Promise<{ categoria: string; produto: string }> }): Promise<Metadata> {
   const { categoria, produto } = await params;
   const p = productBy(categoria, produto);
-  return p ? { title: `${p.name} | Camasso`, description: p.short, alternates: { canonical: `/insumos/${categoria}/${p.slug}/` } } : {};
+  return p ? pageMeta(`/insumos/${categoria}/${p.slug}/`, p.image) : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ categoria: string; produto: string }> }) {

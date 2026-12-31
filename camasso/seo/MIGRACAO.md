@@ -2,7 +2,9 @@
 
 Levantamento feito em 29/12/2026 a partir dos sitemaps do site oficial (`sitemap-pages.xml` e `sitemap-services.xml`): **119 URLs** nos sitemaps, sendo a home, 40 páginas de produto e institucionais, e 78 páginas de palavra-chave em `/servicos/...`.
 
-Em 31/12/2026 o zip do site atual foi conferido e apareceram **mais 114 endereços** que não estão em sitemap nenhum: redirecionamentos de versões mais antigas do site (ex.: `/outsourcing`, `/pulseira-hospitalar`, `/sobre`) e páginas soltas. Quase todos ainda respondem no ar, então também entraram no de-para. Total: **232 endereços antigos** (fora a home).
+Em 31/12/2026 o zip do site atual foi conferido e apareceram **mais 114 endereços** que não estão em sitemap nenhum: redirecionamentos de versões mais antigas do site (ex.: `/outsourcing`, `/pulseira-hospitalar`, `/sobre`) e páginas soltas. Quase todos ainda respondem no ar, então também entraram no de-para. Total: 232 endereços antigos (fora a home).
+
+Na v141, com a exportação do Search Console (12 meses, 308 URLs), entraram mais 39: páginas e PDFs que o Google ainda mostrava e que não estavam em lista nenhuma. Total: **271 endereços antigos**.
 
 ## A estratégia
 
@@ -13,7 +15,7 @@ Em 31/12/2026 o zip do site atual foi conferido e apareceram **mais 114 endereç
 5. **Arquivos antigos também:** PDF de catálogo que não existe mais → página Catálogos; `/help-desk/*` (drivers antigos) → Suporte > Drivers; `/certificacoes/*` → Quem somos.
 6. **Canonical em todas as páginas novas** (já incluído), apontando para o endereço oficial de cada uma.
 
-Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects.json` com `node scripts/redirects.mjs`. O script também confere se cada destino existe no build. Testado num Apache local: os 232 endereços antigos fazem um único 301 e chegam numa página que abre.
+Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects.json` com `node scripts/redirects.mjs`. O script também confere se cada destino existe no build. Testado num Apache local: os 271 endereços antigos fazem um único 301 e chegam numa página que abre.
 
 ## Passo a passo no dia da troca
 
@@ -280,3 +282,44 @@ Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects
 | `/solucoes/software` | `/` |
 
 Pastas: `/imagens/pdf/*` e `/certificacoes/*` → `/quem-somos/`; `/pdf/*` → `/catalogos/`; `/informacoes/*` → `/blog/`.
+
+
+---
+
+# Plano de SEO (v141)
+
+## O que aconteceu com o tráfego
+
+Números do Search Console: janeiro/2026 teve 674 cliques e 46.780 impressões; março teve 293 cliques e 4.104 impressões; de abril a novembro ficou em 5 a 6 mil impressões por mês.
+
+As páginas que mais apareciam (`/pulseira-classificacao-risco`, com 19 mil impressões, `/pulseira-hospitalar-branca`, com 10 mil, e outras) hoje respondem com uma cópia da home, sem redirecionamento, e dizem ao Google que o endereço oficial é a home. O conteúdo que rankeava deixou de existir. Essa é a causa provável: a queda bate com a troca, mas a data exata da troca não foi confirmada.
+
+## O que entrou no site
+
+| Frente | O que foi feito |
+|---|---|
+| Endereços antigos | 271 com 301 de um salto. Cobrem 99,9% das impressões da exportação; o que sobra são fotos antigas soltas |
+| Guias novos | 22 artigos escritos a partir das buscas reais: branca, cores, roxa, rosa, preta, amarela, protocolo, rolo, térmica, à prova d'água, personalizada, maternidade, fabricante, preço, etiqueta hospitalar, aluguel e outros |
+| Artigos antigos | Os 31 foram ampliados com comparações, passo a passo e perguntas |
+| Produtos | Os 37 têm descrição própria (`productText.ts`), no lugar do modelo repetido |
+| Google | Título e descrição únicos nas 122 páginas, um h1 por página, descrição nas fotos, sitemap com imagens, dados estruturados nos artigos |
+| Ligações internas | Cada categoria e produto leva aos guias do assunto, e os guias levam aos produtos |
+
+`node scripts/seo-check.mjs` confere isso em todo build e barra a entrega se algo quebrar.
+
+## Expectativa realista
+
+O Google costuma mostrar poucos resultados do mesmo site para uma mesma busca, e muitas páginas quase iguais podem ser tratadas como spam. Por isso o plano é ocupar muitas buscas parecidas ("pulseira branca hospital", "pulseira roxa significado", "impressora de pulseira"), cada uma com uma página própria e foto própria, além do Google Imagens. Não há garantia de posição nem de prazo.
+
+## Depois de publicar
+
+1. Enviar o sitemap e pedir indexação das páginas de pulseiras, etiquetas, impressoras, outsourcing e dos 10 primeiros guias.
+2. Semanas 1 a 4: olhar "Páginas > Não encontrada (404)" e "Redirecionamento" no Search Console. URL antiga nova na lista entra no `redirects.json`.
+3. Todo mês: comparar impressões e cliques por página. Página com muita impressão e pouco clique pede título melhor; página na posição 8 a 20 pede texto mais completo.
+4. Todo mês: 2 a 4 guias novos, sempre a partir de buscas da aba "Consultas" que ainda não têm página.
+5. Atualizar `GUIAS_DATE` (blog.ts) e `REVISADO` (sitemap.ts) para a data real da publicação.
+
+## Pendências
+
+- Os guias de cores e de protocolo usam fontes oficiais lidas por resumo de busca, porque os sites não abriram na ferramenta. Um profissional de saúde deve revisar antes de publicar.
+- As tags do Google (Analytics, Ads) ainda não estão no site novo.

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { LegalPage } from "@/components/pages/LegalPage";
 import { COMPANY } from "@/components/sections/data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/politica-de-privacidade/" },
-  title: "Política de Privacidade | Camasso",
-  description: "Como a Camasso coleta, usa e protege os dados pessoais enviados pelo site, conforme a LGPD.",
-};
+export const metadata: Metadata = pageMeta("/politica-de-privacidade/");
 
 const C = `${COMPANY.legalName}, CNPJ ${COMPANY.cnpj}, com sede na ${COMPANY.addressLines.join(", ")}`;
 

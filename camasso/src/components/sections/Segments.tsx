@@ -109,7 +109,7 @@ export function Segments() {
             >
               <picture>
                 <source media="(min-width: 640px)" srcSet={wide(s.image)} />
-                <img src={s.image} alt="" loading={n < 2 || n === N - 1 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
+                <img src={s.image} alt={s.title} loading={n < 2 || n === N - 1 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
               </picture>
               <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#061f1e]/85 via-[#061f1e]/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-white sm:flex-row sm:items-center sm:gap-5 sm:p-8">

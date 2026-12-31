@@ -5,7 +5,7 @@ import { BLOG_CATS, POSTS as LATEST } from "@/lib/blog";
 const CARD_W = "w-[78vw] shrink-0 snap-start sm:w-[300px] lg:w-[340px] 2xl:w-[calc((100%-3*20px)/4.25)]";
 
 // na home: o artigo mais recente de cada tema
-const POSTS = BLOG_CATS.map((c) => LATEST.find((p) => p.cat === c)!).map((p) => ({ tag: p.cat, image: p.image, title: p.title, text: p.excerpt, href: `/blog/${p.slug}/` }));
+const POSTS = BLOG_CATS.map((c) => LATEST.find((p) => p.cat === c)!).map((p) => ({ tag: p.cat, image: p.image, alt: p.alt, title: p.title, text: p.excerpt, href: `/blog/${p.slug}/` }));
 
 export function Blog() {
   return (
@@ -20,7 +20,7 @@ export function Blog() {
           <li key={p.title} className={CARD_W} data-reveal="card" style={{ ["--d" as string]: `${POSTS.indexOf(p) * 80}ms` }}>
             <a href={p.href} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)]">
               <div className="aspect-[16/10] overflow-hidden">
-                <img src={p.image} alt="" loading="lazy" className="size-full bg-white object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
+                <img src={p.image} alt={p.alt ?? p.title} loading="lazy" className="size-full bg-white object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
               </div>
               <div className="p-5">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-cm-green-dark">{p.tag}</p>

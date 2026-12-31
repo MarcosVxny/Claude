@@ -9,7 +9,7 @@ export function PostCard({ post, big = false }: { post: BlogPost; big?: boolean 
       className={`group flex h-full overflow-hidden rounded-[24px] bg-white shadow-[0_2px_14px_rgba(6,31,30,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(6,31,30,0.14)] ${big ? "flex-col lg:flex-row" : "flex-col"}`}
     >
       <div className={`relative overflow-hidden bg-white ${big ? "aspect-[16/10] lg:aspect-auto lg:w-[55%]" : "aspect-[16/10]"}`}>
-        <img src={post.image} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
+        <img src={post.image} alt={post.alt ?? post.title} loading="lazy" className="absolute inset-0 size-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
       </div>
       <div className={`flex flex-1 flex-col ${big ? "p-6 lg:justify-center lg:p-10" : "p-5"}`}>
         <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-cm-green-dark">{post.cat}</p>

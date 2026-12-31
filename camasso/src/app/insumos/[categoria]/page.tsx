@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/seo";
+import { guidesFor } from "@/lib/blog";
+import { Guides } from "@/components/pages/blog/Guides";
 import { PageShell } from "@/components/pages/PageShell";
 import { PageHero } from "@/components/pages/PageHero";
 import { CategoryListing } from "@/components/pages/CategoryListing";
@@ -13,7 +16,7 @@ export const generateStaticParams = () => categoriesOf("insumos").map((c) => ({ 
 
 export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
   const c = categoryBy("insumos", (await params).categoria);
-  return c ? { title: `${c.name} | Camasso`, description: c.intro, alternates: { canonical: `/insumos/${c.slug}/` } } : {};
+  return c ? pageMeta(`/insumos/${c.slug}/`, c.photo ?? c.image) : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ categoria: string }> }) {
@@ -21,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
   if (!c) notFound();
   return (
     <PageShell>
-      <PageHero image={c.photo ?? c.image} title={c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.insumos.name, href: "/insumos/" }, { label: c.name }]} />
+      <PageHero image={c.photo ?? c.image} title={c.h1 ?? c.name} description={c.intro} crumbs={[{ label: "Home", href: "/" }, { label: FAMILIES.insumos.name, href: "/insumos/" }, { label: c.name }]} />
       <ModelsHeading category={c} />
       <CategoryListing
         family="insumos"
@@ -31,6 +34,7 @@ export default async function Page({ params }: { params: Promise<{ categoria: st
       />
       <CategoryInfoTop category={c} />
       <CategoryInfoBottom category={c} />
+      <Guides all posts={guidesFor(`/insumos/${c.slug}/`)} title="Guias para escolher e usar." className="pb-[clamp(56px,7vw,110px)]" />
       <CtaBand origem={`categoria-${c.slug}`} tipo="insumos" />
     </PageShell>
   );

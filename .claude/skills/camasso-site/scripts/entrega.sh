@@ -8,6 +8,7 @@ cd "$ROOT/camasso"
 npx tsc --noEmit
 npx next build 2>&1 | grep -iE "compiled|error|failed" || true
 node scripts/redirects.mjs
+node scripts/seo-check.mjs
 cd "$ROOT"
 ZIP="$OUT/camasso-site-fase1-$V.zip"
 rm -f "$ZIP"

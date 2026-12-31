@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageShell } from "@/components/pages/PageShell";
 import { CtaBand } from "@/components/pages/CtaBand";
 import { BlogIndex } from "@/components/pages/blog/BlogIndex";
 import { POSTS } from "@/lib/blog";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/" },
-  title: "Blog | Camasso",
-  description: "Guias práticos sobre pulseiras de identificação, etiquetas, ribbons, unitarização, impressoras térmicas, autoatendimento e outsourcing.",
-};
+export const metadata: Metadata = pageMeta("/blog/");
 
 export default function Page() {
   return (

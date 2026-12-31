@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Solutions } from "@/components/sections/Solutions";
@@ -14,7 +15,7 @@ import { ExpandPanel } from "@/components/sections/ExpandPanel";
 import { Footer } from "@/components/sections/Footer";
 import { COMPANY, SOCIAL } from "@/components/sections/data";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMeta("/");
 
 // Dados da empresa para o Google (o site antigo já tinha; sem certificações).
 const BASE = "https://www.camasso.com.br";

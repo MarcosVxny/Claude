@@ -1,3 +1,7 @@
+import { PRODUCT_TEXT } from "@/lib/productText";
+import { guidesFor } from "@/lib/blog";
+import { Guides } from "./blog/Guides";
+import { altOf } from "@/lib/imageAlt";
 import { Check, Leaf, Download, Zap, Recycle, Factory, BadgeCheck } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { ProductGallery } from "./ProductGallery";
@@ -41,7 +45,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       name: product.name,
       description: product.description,
       url,
-      image: `${base}${product.image}`,
+      image: galleryAll.map((g) => base + g),
       category: category.name,
       ...(isEquip ? {} : { brand: { "@type": "Brand", name: "Camasso" }, manufacturer: { "@type": "Organization", name: "Camasso" } }),
     },
@@ -63,7 +67,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="pt-[100px] lg:pt-[112px]">
         <div className="cm-container grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
-          <ProductGallery images={galleryAll} alt={product.name} cover={galleryAll.map((g) => COVER.has(g))} videos={videosOf(product.slug)} imageVariant={galleryTag} defaultVariant={product.variants?.options[0]?.label} />
+          <ProductGallery images={galleryAll} alt={product.name} alts={galleryAll.map((g) => altOf(g, product.name))} cover={galleryAll.map((g) => COVER.has(g))} videos={videosOf(product.slug)} imageVariant={galleryTag} defaultVariant={product.variants?.options[0]?.label} />
           <div className="flex flex-col justify-between gap-8">
             <div>
             <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-cm-dark sm:text-[38px]">{product.name}</h1>
@@ -167,7 +171,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
               description={
                 <div className="space-y-5">
                   <p className="text-[17px] leading-[28px] text-cm-text">{product.description}</p>
-                  {copy.sections(product.name).map((b) => (
+                  {(PRODUCT_TEXT[product.slug] ?? copy.sections(product.name)).map((b) => (
                     <div key={b.h}>
                       <h3 className="mt-8 text-[22px] font-semibold leading-[28px] tracking-[-0.01em] text-cm-dark">{b.h}</h3>
                       {b.p.map((t) => (
@@ -206,6 +210,7 @@ export function ProductDetail({ family, category, product }: { family: Family; c
           </div>
         </section>
       )}
+      <Guides posts={guidesFor(`/${family}/${category.slug}/${product.slug}/`)} title="Leia antes de escolher." className="pb-[clamp(48px,6vw,96px)]" />
       <ContactForm
         heading={isEquip ? `Quer ${product.name} na sua operação?` : `Quer receber ${product.name}?`}
         intro={isEquip ? "Conte como é a sua operação e um especialista monta uma proposta de outsourcing. Outsourcing atendido no estado de São Paulo." : "Conte o que você precisa e um especialista envia a proposta. Entregamos em todo o Brasil."}

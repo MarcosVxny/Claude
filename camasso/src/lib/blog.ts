@@ -3,7 +3,12 @@
  * nunca valores inventados. Equipamentos não são fabricados pela Camasso (só os insumos).
  * Imagens: fotos dos próprios produtos (public/img/p) ou dos segmentos.
  */
-export type BlogSection = { h: string; p?: string[]; list?: string[] };
+import { GUIAS } from "./blogGuias";
+import { EXTRA } from "./blogExtra";
+import { BLOG_SEO } from "./seo";
+import { altOf } from "./imageAlt";
+
+export type BlogSection = { h: string; p?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] }; img?: { src: string; alt: string } };
 export type BlogPost = {
   slug: string;
   title: string;
@@ -14,6 +19,14 @@ export type BlogPost = {
   min: number;
   body: BlogSection[];
   links: { label: string; href: string }[];
+  /** Título e descrição do Google (o h1 continua sendo `title`) */
+  seoTitle?: string;
+  seoDesc?: string;
+  /** Descrição da foto principal */
+  alt?: string;
+  faq?: { q: string; a: string }[];
+  /** Fontes externas (obrigatório em assunto de saúde) */
+  fontes?: { label: string; href: string }[];
 };
 export const BLOG_CATS = ["Pulseiras", "Etiquetas", "Ribbons", "Unitarização", "Impressoras", "Autoatendimento", "Outsourcing"] as const;
 export type BlogCat = (typeof BLOG_CATS)[number];
@@ -113,10 +126,17 @@ const RAW: Omit<BlogPost, "date">[] = [
     min: 4,
     body: [
       { h: "A cor fala antes do nome", p: ["Na classificação de risco, cada cor indica uma prioridade de atendimento. Com a cor no pulso, qualquer pessoa da equipe sabe a prioridade do paciente só de olhar, sem consultar o sistema."] },
-      { h: "Classificação em rolo", p: ["A Pulseira de Classificação em Rolo mede 15 x 270 mm, é feita em BOPP, impressa por térmica direta e dura no mínimo 10 dias. São mais de 20 cores, o suficiente para o protocolo do hospital e para usos fora dele."] },
+      { h: "As cores do protocolo de Manchester", p: ["É o protocolo mais conhecido de classificação de risco. São cinco cores, cada uma com um tempo de referência para o atendimento médico:"], table: { head: ["Cor", "Prioridade", "Tempo de referência"], rows: [["Vermelha", "Emergência", "Imediato"], ["Laranja", "Muito urgente", "10 minutos"], ["Amarela", "Urgente", "60 minutos"], ["Verde", "Pouco urgente", "120 minutos"], ["Azul", "Não urgente", "240 minutos"]] } },
+      { h: "Quem classifica", p: ["A classificação é feita por um profissional de saúde treinado, a partir da queixa e dos sinais do paciente. Não é a ordem de chegada que decide. Se o quadro piora na espera, o paciente é avaliado de novo e a pulseira pode mudar de cor."] },
+      { h: "Classificação em rolo", img: { src: `${IP}/pulseira-classificacao-em-rolo-7.webp`, alt: "Rolos de pulseira de classificação nas cores vermelha, amarela, verde, azul, laranja e roxa" }, p: ["A Pulseira de Classificação em Rolo mede 15 x 270 mm, é feita em BOPP, impressa por térmica direta e dura no mínimo 10 dias. São mais de 20 cores, o suficiente para o protocolo do hospital e para usos fora dele."] },
       { h: "Além da emergência", p: ["As mesmas cores servem para eventos, festivais, parques, piscinas e controle de visitantes na indústria: cada cor libera uma área ou um tipo de acesso."] },
     ],
-    links: [{ label: "Pulseira de Classificação em Rolo", href: `${PUL}/pulseira-classificacao-em-rolo/` }],
+    faq: [
+      { q: "Pulseira de classificação substitui a de identificação?", a: "Não. A de classificação mostra a prioridade. O nome do paciente vai na pulseira de identificação, que costuma ser branca." },
+      { q: "Rolo ou folha para a triagem?", a: "O rolo é impresso um a um e dura no mínimo 10 dias. A folha tem 29 cores, sai em lote e é para um dia de uso." },
+    ],
+    links: [{ label: "Pulseira de Classificação em Rolo", href: `${PUL}/pulseira-classificacao-em-rolo/` }, { label: "Pulseira em folha", href: `${PUL}/pulseira-em-folhas/` }],
+    fontes: [{ label: "Secretaria da Saúde de SP: Classificação de Risco", href: "https://homocdr.saude.sp.gov.br/wp-content/uploads/2022/08/CLASSIFICACAO-DE-RISCO-12.8.22.pdf" }],
   },
   {
     slug: "pulseira-soft-conforto-na-internacao",
@@ -484,9 +504,37 @@ const RAW: Omit<BlogPost, "date">[] = [
   },
 ];
 
-// datas: um artigo por semana, do mais novo para o mais antigo
+// Artigos antigos: um por semana. Guias da v141: data em que foram escritos.
 const start = new Date("2026-12-22T12:00:00Z");
-export const POSTS: BlogPost[] = RAW.map((p, i) => ({ ...p, date: new Date(start.getTime() - i * 7 * 864e5).toISOString().slice(0, 10) })).sort((a, b) => (a.date < b.date ? 1 : -1));
+const GUIAS_DATE = "2026-12-31";
+const OLD: BlogPost[] = RAW.map((p, i) => ({
+  ...p,
+  // complemento (blogExtra.ts) no fim do texto, seguido das perguntas
+  body: [...p.body, ...(EXTRA[p.slug]?.body ?? [])],
+  faq: p.faq ?? EXTRA[p.slug]?.faq,
+  min: Math.max(p.min, EXTRA[p.slug]?.body.length ? 3 : 0),
+  date: new Date(start.getTime() - i * 7 * 864e5).toISOString().slice(0, 10),
+  seoTitle: BLOG_SEO[p.slug]?.[0],
+  seoDesc: BLOG_SEO[p.slug]?.[1],
+}));
+export const POSTS: BlogPost[] = [...GUIAS.map((p) => ({ ...p, date: GUIAS_DATE })), ...OLD].map((p) => ({ ...p, alt: p.alt ?? altOf(p.image, p.title) })).sort((a, b) => b.date.localeCompare(a.date));
 
 export const postBy = (slug: string) => POSTS.find((p) => p.slug === slug);
+
+/** Leia também: primeiro quem cita os mesmos produtos, depois quem é do mesmo tema. */
+export function relatedTo(post: BlogPost, n = 3): BlogPost[] {
+  const mine = new Set(post.links.map((l) => l.href));
+  const at = POSTS.indexOf(post);
+  const score = (p: BlogPost) => p.links.filter((l) => mine.has(l.href)).length * 2 + (p.cat === post.cat ? 3 : 0);
+  // no empate, os vizinhos na lista: assim todo artigo recebe links, e não só os primeiros
+  const dist = (p: BlogPost) => (POSTS.indexOf(p) - at + POSTS.length) % POSTS.length;
+  return POSTS.filter((p) => p !== post).sort((a, b) => score(b) - score(a) || dist(a) - dist(b)).slice(0, n);
+}
+
+/** Guias que citam uma página de categoria ou de produto (caminho com barra no fim). */
+export function guidesFor(path: string): BlogPost[] {
+  // primeiro os que têm esta página como assunto principal (1º link)
+  const at = (p: BlogPost) => p.links.findIndex((l) => l.href.startsWith(path));
+  return POSTS.filter((p) => at(p) >= 0).sort((a, b) => at(a) - at(b));
+}
 export const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });

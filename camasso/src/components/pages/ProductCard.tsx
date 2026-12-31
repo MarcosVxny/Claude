@@ -1,5 +1,6 @@
 import { ArrowUpRight, Play } from "lucide-react";
 import type { Product } from "@/lib/catalog";
+import { altOf } from "@/lib/imageAlt";
 
 export function ProductCard({ p, href }: { p: Product; href: string }) {
   return (
@@ -10,7 +11,7 @@ export function ProductCard({ p, href }: { p: Product; href: string }) {
             <Play size={11} fill="currentColor" /> Vídeo
           </span>
         )}
-        <img src={p.image} alt={p.name} loading="lazy" className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
+        <img src={p.image} alt={altOf(p.image, p.name)} loading="lazy" className="size-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-[17px] font-semibold leading-[22px] tracking-[-0.01em] text-cm-dark">{p.name}</h3>
