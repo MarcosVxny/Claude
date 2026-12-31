@@ -21,6 +21,8 @@ Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects
 
 25 endereços antigos (48 mil impressões em 12 meses, 27% do site) respondem 200 no ar, sem conteúdo e com canonical para a home. O pacote `seo/correcao-site-atual/` põe um bloco de 301 no topo do `.htaccess` do site ATUAL, levando cada um à página equivalente que já existe nele. Quando o site novo entrar, o `.htaccess` novo substitui este e leva os mesmos endereços direto às páginas novas (não juntar os dois).
 
+**Aplicada pelo Marcos em 31/12/2026 e conferida no site real:** 25 de 25 com um único 301 até uma página que abre; os outros 315 endereços testados continuam iguais. Comparar no Search Console a partir desta data.
+
 ## Passo a passo no dia da troca
 
 1. **Antes:** baixar pelo FTP uma cópia inteira do `public_html` atual (inclusive o `.htaccess` antigo). É a volta de segurança.
