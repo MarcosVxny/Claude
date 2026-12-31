@@ -1,0 +1,34 @@
+﻿CORREÇÃO DOS ENDEREÇOS ANTIGOS - camasso.com.br (site que está no ar hoje)
+
+O QUE FAZ
+25 endereços antigos que o Google ainda mostra hoje abrem sem conteúdo.
+A correção leva cada um para a página certa do site atual (lista em
+lista-de-enderecos.csv). Nenhuma página é criada, apagada ou alterada: só
+entra um bloco no topo do arquivo .htaccess.
+
+COMO APLICAR (Windows)
+1. Extraia o zip inteiro para uma pasta.
+2. Abra 1-APLICAR.bat. Se o Windows avisar, clique em "Mais informações" e
+   "Executar assim mesmo".
+3. Digite a senha do FTP. Ela não fica gravada.
+4. Espere aparecer "PRONTO". O script guarda uma cópia do .htaccess nesta
+   pasta e, se alguma página principal falhar, devolve o original sozinho.
+Para voltar atrás: 2-DESFAZER.bat.
+
+COMO APLICAR À MÃO (gerenciador de arquivos da Locaweb)
+1. Em public_html, baixe o .htaccess (é arquivo oculto) e guarde uma cópia.
+2. Abra no Bloco de Notas e cole o conteúdo de bloco-htaccess.txt no TOPO,
+   antes de tudo. Não apague nada do que já está lá.
+3. Salve, suba e abra a home. Se der erro, suba a cópia de volta.
+
+DEPOIS, NO SEARCH CONSOLE
+Em "Inspeção de URL", cole cada endereço e clique em "Solicitar indexação":
+  https://www.camasso.com.br/servicos/pulseira-classificacao-de-risco
+  https://www.camasso.com.br/servicos/pulseira-hospitalar-branca
+  https://www.camasso.com.br/servicos/pulseira-de-identificacao-personalizada-sao-paulo
+  https://www.camasso.com.br/servicos/pulseira-hospitalar-em-rolo
+  https://www.camasso.com.br/servicos/impressora-para-pulseira-de-identificacao-hospitalar
+
+QUANDO O SITE NOVO ENTRAR
+O .htaccess do site novo substitui este e já leva esses mesmos endereços
+direto para as páginas novas. Não precisa juntar os dois.
