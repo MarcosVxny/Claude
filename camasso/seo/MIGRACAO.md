@@ -1,6 +1,8 @@
 # Migração do camasso.com.br para o site novo, sem perder o Google
 
-Levantamento feito em 29/12/2026 a partir dos sitemaps do site oficial (`sitemap-pages.xml` e `sitemap-services.xml`): **119 URLs**, sendo a home, 40 páginas de produto e institucionais, e 78 páginas de palavra-chave em `/servicos/...`.
+Levantamento feito em 29/12/2026 a partir dos sitemaps do site oficial (`sitemap-pages.xml` e `sitemap-services.xml`): **119 URLs** nos sitemaps, sendo a home, 40 páginas de produto e institucionais, e 78 páginas de palavra-chave em `/servicos/...`.
+
+Em 31/12/2026 o zip do site atual foi conferido e apareceram **mais 114 endereços** que não estão em sitemap nenhum: redirecionamentos de versões mais antigas do site (ex.: `/outsourcing`, `/pulseira-hospitalar`, `/sobre`) e páginas soltas. Quase todos ainda respondem no ar, então também entraram no de-para. Total: **232 endereços antigos** (fora a home).
 
 ## A estratégia
 
@@ -11,13 +13,13 @@ Levantamento feito em 29/12/2026 a partir dos sitemaps do site oficial (`sitemap
 5. **Arquivos antigos também:** PDF de catálogo que não existe mais → página Catálogos; `/help-desk/*` (drivers antigos) → Suporte > Drivers; `/certificacoes/*` → Quem somos.
 6. **Canonical em todas as páginas novas** (já incluído), apontando para o endereço oficial de cada uma.
 
-Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects.json` com `node scripts/redirects.mjs`. O script também confere se cada destino existe no build. Testado num Apache local: as 118 URLs antigas fazem um único 301 e chegam numa página que abre.
+Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects.json` com `node scripts/redirects.mjs`. O script também confere se cada destino existe no build. Testado num Apache local: os 232 endereços antigos fazem um único 301 e chegam numa página que abre.
 
 ## Passo a passo no dia da troca
 
 1. **Antes:** baixar pelo FTP uma cópia inteira do `public_html` atual (inclusive o `.htaccess` antigo). É a volta de segurança.
 2. **Antes:** no Google Search Console, exportar "Desempenho > Páginas" dos últimos 12 meses. Serve para conferir quais URLs antigas trazem cliques e acompanhar depois.
-3. Gerar o build (`npx next build` e `node scripts/redirects.mjs`) e subir **o conteúdo da pasta `out/`** para o `public_html`, substituindo o site antigo. O `.htaccess` novo vai junto.
+3. Gerar o build (`npx next build` e `node scripts/redirects.mjs`) e subir **o conteúdo da pasta `out/`** para o `public_html`, substituindo o site antigo. O `.htaccess` novo vai junto (é arquivo oculto: conferir se subiu). **Não apagar a pasta `assinaturas/`**: ela guarda as 29 fotos usadas nas assinaturas de e-mail da equipe, e apagar quebraria as fotos em todos os e-mails. Apagar do servidor `nginx-camasso.conf` e `SEO_OTIMIZACOES.md`, que são arquivos internos e hoje abrem para qualquer pessoa.
 4. Testar na hora, no navegador: a home, 3 ou 4 URLs antigas (ex.: `/pulseira-premium`, `/servicos/aluguel-impressoras-sp`, `/catalogos`) e o formulário.
 5. No Search Console: enviar o sitemap novo (`https://www.camasso.com.br/sitemap.xml`) e remover os antigos (`sitemap-pages.xml` e `sitemap-services.xml`). Usar "Inspecionar URL" nas páginas principais e pedir indexação.
 6. **Manter o `.htaccess` com os 301 para sempre** (no mínimo 1 ano). Tirar os redirecionamentos devolve as URLs antigas como erro 404.
@@ -27,7 +29,8 @@ Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects
 
 - **`/solucoes`, `/produtos` e `/faq` vão para a home.** No site antigo eram vitrines gerais e não há uma página nova equivalente. Se preferir, dá para criar uma página de FAQ e uma vitrine com todos os produtos.
 - **`/certificacoes` vai para Quem somos**, porque as certificações saíram do site.
-- **As páginas `/servicos/...` deixam de existir** (viram 301). No site antigo o texto delas é carregado só por JavaScript e é quase igual de uma para outra. Se o Search Console mostrar que alguma traz muitos cliques, ela pode virar um artigo do blog com aquele tema.
+- **As páginas `/servicos/...` deixam de existir** (viram 301). Conferido no zip: **65 das 78 têm texto próprio** (em geral 300 a 400 palavras) e 13 repetem o texto de outra, algumas com o assunto errado (ex.: "empresa de aluguel de impressoras" mostra o texto de distribuidor de pulseiras). O redirecionamento leva a autoridade, mas não o texto. Por isso o relatório do Search Console decide: as que trazem cliques viram artigo do blog com aquele tema **antes** da troca, e o 301 delas passa a apontar para o artigo.
+- **Tags do Google.** O site atual tem Tag Manager (`GTM-NX8Z8K9R`), Analytics (`G-TG20NKBMN8`) e Google Ads (`AW-18086477118`). O site novo ainda não tem nenhuma. Sem elas, a medição e as conversões dos anúncios param no dia da troca. Atenção: hoje o código da home dispara uma conversão do Ads toda vez que ela abre, não só quando alguém pede contato.
 
 ## Páginas principais (40)
 
@@ -156,3 +159,124 @@ Tudo isso está no arquivo `.htaccess`, que é gerado a partir de `seo/redirects
 | `/servicos/impressora-termica-codigo-de-barras` | Impressora Térmica Código de Barras | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
 | `/servicos/impressora-termica-etiqueta` | Impressora Térmica Etiqueta | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
 | `/servicos/impressora-termica-etiqueta-adesiva` | Impressora Térmica Etiqueta Adesiva | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+
+## Endereços fora do sitemap, achados no zip (114)
+
+| URL antiga | Vai para (301) |
+|---|---|
+| `/pulseira-identificacao` | `/insumos/pulseiras/` |
+| `/pulseira-hospitalar` | `/insumos/pulseiras/` |
+| `/pulseira-hospital` | `/insumos/pulseiras/` |
+| `/pulseira-manchester` | `/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/` |
+| `/protocolo-manchester` | `/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/` |
+| `/pulseira-recem-nascido` | `/insumos/pulseiras/pulseira-premium-neonatal/` |
+| `/pulseira-bebe` | `/insumos/pulseiras/pulseira-premium-neonatal/` |
+| `/pulseira-identificacao-hospitalar` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-hospitalar-preco` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-hospitalar-protocolo` | `/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/` |
+| `/pulseira-identificacao-paciente` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-paciente-onde-comprar` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-neonatal` | `/insumos/pulseiras/pulseira-premium-neonatal/` |
+| `/pulseira-identificacao-recem-nascido` | `/insumos/pulseiras/pulseira-premium-neonatal/` |
+| `/pulseira-identificacao-recem-nascido-preco` | `/insumos/pulseiras/pulseira-premium-neonatal/` |
+| `/pulseira-identificacao-bebe` | `/insumos/pulseiras/pulseira-premium-neonatal/` |
+| `/pulseira-identificacao-biomedical` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-medica` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-prova-d-agua` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-preco` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-personalizada` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-personalizada-sao-paulo` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-hospital` | `/insumos/pulseiras/` |
+| `/pulseira-identificacao-atacado` | `/insumos/pulseiras/` |
+| `/pulseiras-identificacao-sp` | `/insumos/pulseiras/` |
+| `/pulseiras-identificacao-onde-comprar-sp` | `/insumos/pulseiras/` |
+| `/pulseira-classificacao-risco-preco` | `/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/` |
+| `/pulseira-hospitalar-colorida` | `/blog/pulseiras-de-classificacao-de-risco-cores-na-triagem/` |
+| `/comprar-pulseira-identificacao-hospitalar` | `/insumos/pulseiras/` |
+| `/distribuidor-pulseiras-identificacao` | `/insumos/pulseiras/` |
+| `/fornecedor-pulseiras-identificacao` | `/insumos/pulseiras/` |
+| `/fabricante-pulseira-identificacao` | `/insumos/pulseiras/` |
+| `/venda-pulseiras-identificacao` | `/insumos/pulseiras/` |
+| `/empresa-pulseiras-identificacao` | `/insumos/pulseiras/` |
+| `/impressora-pulseira-hospitalar` | `/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/` |
+| `/impressora-pulseira-identificacao` | `/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/` |
+| `/impressora-pulseiras` | `/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/` |
+| `/impressora-termica-pulseiras` | `/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/` |
+| `/impressora-imprimir-pulseiras` | `/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/` |
+| `/impressora-imprimir-pulseiras-identificacao` | `/equipamentos/impressoras-termicas/impressora-de-pulseira-gs2208d/` |
+| `/impressao-pulseiras` | `/insumos/pulseiras/` |
+| `/etiqueta-termica` | `/insumos/etiquetas/` |
+| `/etiqueta-identificacao` | `/insumos/etiquetas/` |
+| `/etiqueta-codigo-barras` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/etiqueta-autoadesiva` | `/insumos/etiquetas/` |
+| `/etiquetas-termicas` | `/insumos/etiquetas/` |
+| `/etiquetas-termicas-autoadesivas` | `/insumos/etiquetas/` |
+| `/etiquetas-termicas-preco` | `/insumos/etiquetas/` |
+| `/etiquetas-transferencia-termica` | `/blog/termica-direta-ou-transferencia-termica/` |
+| `/etiqueta-impressora-termica` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/etiqueta-hospitalar` | `/insumos/etiquetas/` |
+| `/fabrica-etiqueta-hospitalar` | `/insumos/etiquetas/` |
+| `/empresa-etiquetas-termicas` | `/insumos/etiquetas/` |
+| `/fabricante-etiquetas-termicas` | `/insumos/etiquetas/` |
+| `/fornecedores-etiquetas-termicas` | `/insumos/etiquetas/` |
+| `/distribuidor-etiquetas-termicas` | `/insumos/etiquetas/` |
+| `/impressao-etiquetas-termicas` | `/insumos/etiquetas/` |
+| `/etiqueta-termica-onde-comprar` | `/insumos/etiquetas/` |
+| `/impressora-etiqueta-termica` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/impressora-termica` | `/equipamentos/impressoras-termicas/` |
+| `/impressora-etiqueta` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/impressora-codigo-barras` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/impressora-locacao` | `/solucoes/outsourcing/` |
+| `/impressora-aluguel` | `/solucoes/outsourcing/` |
+| `/impressora-termica-etiqueta` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/impressora-termica-etiqueta-adesiva` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/impressora-termica-codigo-barras` | `/equipamentos/impressoras-termicas/impressora-de-etiqueta-ga2408t/` |
+| `/impressora-termica-locacao` | `/solucoes/outsourcing/` |
+| `/empresa-impressora-termica` | `/solucoes/outsourcing/` |
+| `/empresa-impressora-termica-sp` | `/solucoes/outsourcing/` |
+| `/locacao-impressora` | `/solucoes/outsourcing/` |
+| `/aluguel-impressora` | `/solucoes/outsourcing/` |
+| `/aluguel-impressoras` | `/solucoes/outsourcing/` |
+| `/locacao-equipamentos-impressao` | `/solucoes/outsourcing/` |
+| `/locacao-impressora-termica` | `/solucoes/outsourcing/` |
+| `/locacao-impressora-etiquetas` | `/solucoes/outsourcing/` |
+| `/locacao-impressora-preco` | `/solucoes/outsourcing/` |
+| `/aluguel-impressora-termica` | `/solucoes/outsourcing/` |
+| `/aluguel-impressoras-preco` | `/solucoes/outsourcing/` |
+| `/aluguel-impressoras-sp` | `/solucoes/outsourcing/` |
+| `/aluguel-impressoras-empresas` | `/solucoes/outsourcing/` |
+| `/aluguel-impressora-laser` | `/solucoes/outsourcing/` |
+| `/empresa-aluguel-impressoras` | `/solucoes/outsourcing/` |
+| `/empresas-locacao-impressoras` | `/solucoes/outsourcing/` |
+| `/venda-locacao-impressoras` | `/solucoes/outsourcing/` |
+| `/outsourcing` | `/solucoes/outsourcing/` |
+| `/outsourcing-impressao` | `/solucoes/outsourcing/` |
+| `/outsourcing-impressora-termica` | `/solucoes/outsourcing/` |
+| `/outsourcing-impressao-sp` | `/solucoes/outsourcing/` |
+| `/outsourcing-impressao-preco` | `/solucoes/outsourcing/` |
+| `/empresas-outsourcing-impressao` | `/solucoes/outsourcing/` |
+| `/terceirizacao-servicos-impressao` | `/solucoes/outsourcing/` |
+| `/sobre` | `/quem-somos/` |
+| `/certificados` | `/quem-somos/` |
+| `/contato` | `/` |
+| `/a` | `/` |
+| `/empresa` | `/quem-somos/` |
+| `/informacoes` | `/blog/` |
+| `/software` | `/` |
+| `/download` | `/suporte/drivers/` |
+| `/drives` | `/suporte/drivers/` |
+| `/utilitarios` | `/suporte/drivers/` |
+| `/suportes` | `/suporte/` |
+| `/videos` | `/` |
+| `/impressoes` | `/solucoes/outsourcing/` |
+| `/mapa-site` | `/sitemap.xml` |
+| `/whatsapp-button-send.php` | `/` |
+| `/Catalogo_GS-2406T.pdf` | `/catalogos/` |
+| `/embalagem-opuspac` | `/insumos/unitarizacao/embalagem-unitarizacao/` |
+| `/servicos` | `/` |
+| `/hardware` | `/equipamentos/` |
+| `/solucoes/pulseiras` | `/insumos/pulseiras/` |
+| `/solucoes/etiquetas` | `/insumos/etiquetas/` |
+| `/solucoes/software` | `/` |
+
+Pastas: `/imagens/pdf/*` e `/certificacoes/*` → `/quem-somos/`; `/pdf/*` → `/catalogos/`; `/informacoes/*` → `/blog/`.

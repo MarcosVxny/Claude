@@ -23,8 +23,10 @@ for (const { de, para } of redirects) {
   const sameDir = para === `${de}/`;
   rules.push(`RewriteRule ^${esc(from)}${sameDir ? "" : "/?"}$ ${HOST}${para} [R=301,L,NE]`);
   if (existsSync(join(ROOT, "out"))) {
-    const file = para === "/" ? "out/index.html" : `out${para}index.html`;
+    const file = para.endsWith("/") ? `out${para}index.html` : `out${para}`;
     if (!existsSync(join(ROOT, file))) errors.push(`destino não existe no build: ${de} -> ${para}`);
+    // uma URL antiga não pode engolir uma página do site novo
+    if (!sameDir && existsSync(join(ROOT, `out${de}/index.html`)) && de !== "/solucoes") errors.push(`${de} é uma página do site novo e está sendo redirecionada`);
   }
 }
 
@@ -44,7 +46,9 @@ ${rules.join("\n")}
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^catalogos/.+\\.pdf$ ${HOST}/catalogos/ [R=301,L]
 RewriteRule ^help-desk/ ${HOST}/suporte/drivers/ [R=301,L]
-RewriteRule ^certificacoes/ ${HOST}/quem-somos/ [R=301,L]
+RewriteRule ^(certificacoes|imagens/pdf)/ ${HOST}/quem-somos/ [R=301,L]
+RewriteRule ^pdf/ ${HOST}/catalogos/ [R=301,L]
+RewriteRule ^informacoes/ ${HOST}/blog/ [R=301,L]
 
 # 3. Pasta sem barra no fim (/insumos/pulseiras) -> com barra, já em https://www (o DirectorySlash do
 #    Apache faria isso passando por http, por trás do nginx da Locaweb)
